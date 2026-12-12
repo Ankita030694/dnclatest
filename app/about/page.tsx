@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import Navbar from "../components/Navbar";
@@ -143,6 +143,57 @@ const CREW_MEMBERS = [
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
+}
+
+/**
+ * Hero animation with a transparent background. Chrome, Edge and Firefox play
+ * the VP9-alpha WebM. Safari (and every iOS browser, which all run on WebKit)
+ * ignores WebM alpha and paints the background black, so they get an animated
+ * WebP with transparency instead. Until the browser is known, an empty box of
+ * the same size holds the space so nothing jumps.
+ */
+const noSubscribe = () => () => {};
+
+function heroAnimationMode(): "video" | "image" {
+  const ua = navigator.userAgent;
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isSafari = /^((?!chrome|chromium|crios|fxios|edg|android).)*safari/i.test(ua);
+  return isIOS || isSafari ? "image" : "video";
+}
+
+function AlphaHeroAnimation() {
+  // "pending" on the server and during hydration, then the real answer in the browser.
+  const mode = useSyncExternalStore(noSubscribe, heroAnimationMode, () => "pending" as const);
+
+  if (mode === "pending") {
+    return <div aria-hidden="true" className="aspect-video w-full" />;
+  }
+
+  if (mode === "image") {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- animated WebP; next/image would not add anything here
+      <img
+        src="/about-hero-animation.webp"
+        alt=""
+        aria-hidden="true"
+        className="block aspect-video h-auto w-full object-contain"
+      />
+    );
+  }
+
+  return (
+    <video
+      src="/6a92bee351d97c29d2ac5654_cluma-hero-animation-alpha.webm"
+      autoPlay
+      loop
+      muted
+      playsInline
+      aria-hidden="true"
+      className="block aspect-video h-auto w-full object-contain"
+    />
+  );
 }
 
 export default function AboutPage() {
@@ -301,14 +352,7 @@ export default function AboutPage() {
           {/* Right: Large Alpha Hero Animation Video */}
           <div className="flex items-center justify-center lg:col-span-6 lg:justify-end">
             <div className="w-full max-w-[660px] translate-x-3 scale-[1.15] lg:max-w-[780px] lg:translate-x-12 xl:max-w-[860px] xl:translate-x-16">
-              <video
-                src="/6a92bee351d97c29d2ac5654_cluma-hero-animation-alpha.webm"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="block h-auto w-full object-contain"
-              />
+              <AlphaHeroAnimation />
             </div>
           </div>
         </div>

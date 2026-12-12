@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -10,51 +10,9 @@ import Navbar from "../components/Navbar";
 import BlurText from "../components/BlurText";
 import FaqSection from "../components/FaqSection";
 import Footer from "../components/Footer";
+import NumbersSection from "../components/NumbersSection";
 import ServicesHero from "../components/ServicesHero";
 import { type ServiceDetail, SERVICES_DATA } from "../lib/services";
-
-interface ServiceHighlight {
-  id: string;
-  eyebrow: string;
-  titleTop: string;
-  titleBottom: string;
-  description: string;
-}
-
-const SERVICE_HIGHLIGHTS: ServiceHighlight[] = [
-  {
-    id: "specialties",
-    eyebrow: "Full spectrum",
-    titleTop: "20+",
-    titleBottom: "Specialties",
-    description:
-      "From strategy and identity to motion, content, and launch support.",
-  },
-  {
-    id: "delivery",
-    eyebrow: "Fast track",
-    titleTop: "2",
-    titleBottom: "Week Delivery",
-    description:
-      "Focused engagements designed to create clarity and momentum without a sprawling timeline.",
-  },
-  {
-    id: "ways-to-work",
-    eyebrow: "Your call",
-    titleTop: "3",
-    titleBottom: "Ways to work",
-    description:
-      "Choose a focused sprint, full project, or ongoing creative support.",
-  },
-  {
-    id: "custom",
-    eyebrow: "One system",
-    titleTop: "100%",
-    titleBottom: "Custom",
-    description:
-      "Every engagement is shaped around the brand, audience, and problem at hand.",
-  },
-];
 
 interface CarouselProject {
   id: string;
@@ -102,95 +60,68 @@ const CAROUSEL_PROJECTS: CarouselProject[] = [
   },
 ];
 
+// Site palette, one per service, repeated if there are more services than colours.
+// `title` is the colour the giant service name turns on hover (readable on white).
+const SERVICE_THEMES = [
+  { bg: "#263BBF", fg: "#FFFFFF", accent: "#FFD23F", title: "#263BBF" },
+  { bg: "#F2A7C8", fg: "#141619", accent: "#263BBF", title: "#C2417A" },
+  { bg: "#D8E66B", fg: "#143728", accent: "#CF3F18", title: "#143728" },
+  { bg: "#CF3F18", fg: "#FFFFFF", accent: "#FFD23F", title: "#CF3F18" },
+  { bg: "#143728", fg: "#FFFFFF", accent: "#D8E66B", title: "#143728" },
+];
+
 function ServiceCard({ service, idx }: { service: ServiceDetail; idx: number }) {
-  const cardThemes = [
-    {
-      card: "bg-[#143728] text-white border-white/10",
-      accent: "text-[#D8E66B]",
-      dot: "bg-[#D8E66B]",
-      pill: "border-white/15 bg-white/[0.08] text-white/85",
-      divider: "border-white/10",
-      body: "text-white/80",
-    },
-    {
-      card: "bg-[#263BBF] text-white border-white/10",
-      accent: "text-[#6EE7B7]",
-      dot: "bg-[#6EE7B7]",
-      pill: "border-white/15 bg-white/[0.08] text-white/85",
-      divider: "border-white/10",
-      body: "text-white/85",
-    },
-    {
-      card: "bg-[#DC4A20] text-white border-white/10",
-      accent: "text-[#FEF08A]",
-      dot: "bg-[#FEF08A]",
-      pill: "border-white/20 bg-white/[0.12] text-white",
-      divider: "border-white/15",
-      body: "text-white/90",
-    },
-    {
-      card: "bg-[#26171C] text-white border-white/10",
-      accent: "text-[#EE9EC3]",
-      dot: "bg-[#EE9EC3]",
-      pill: "border-white/15 bg-white/[0.08] text-white/85",
-      divider: "border-white/10",
-      body: "text-white/80",
-    },
-    {
-      card: "bg-[#E5E9EE] text-slate-950 border-slate-950/10",
-      accent: "text-[#143728]",
-      dot: "bg-[#143728]",
-      pill: "border-slate-950/15 bg-white/70 text-slate-800",
-      divider: "border-slate-950/10",
-      body: "text-slate-700",
-    },
-  ];
-  const theme = cardThemes[idx % cardThemes.length];
+  const theme = SERVICE_THEMES[idx % SERVICE_THEMES.length];
 
   return (
     <div
-      className={`rounded-2xl border p-5 shadow-[0_16px_40px_rgba(15,23,42,0.16)] ${theme.card}`}
+      className="overflow-hidden rounded-[22px] p-2"
+      style={{ background: theme.bg, color: theme.fg }}
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[16px]" style={{ background: theme.fg }}>
+        <Image
+          src={service.image}
+          alt=""
+          fill
+          sizes="(max-width: 768px) 92vw, 320px"
+          className="object-cover"
+        />
         <span
-          className={`text-[11px] font-semibold tracking-[0.12em] ${theme.accent}`}
-        >
-          {service.num}
-        </span>
-        <span
-          className={`rounded-full border px-2.5 py-0.5 text-[10px] font-medium tracking-[0.08em] uppercase ${theme.pill}`}
+          className="absolute top-2.5 left-2.5 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] uppercase"
+          style={{ background: theme.accent, color: theme.bg === "#FFFFFF" ? "#141619" : theme.bg }}
         >
           {service.timeline}
         </span>
       </div>
 
-      <h3 className="mt-3.5 text-lg font-semibold tracking-tight sm:text-xl">
-        {service.title}
-      </h3>
+      <div className="px-3 pt-3.5 pb-3">
+        <div className="flex items-baseline gap-2.5">
+          <span className="text-xs font-bold tracking-[0.12em]" style={{ color: theme.accent }}>
+            {service.num}
+          </span>
+          <h3 className="text-xl leading-tight font-semibold tracking-[-0.02em]">
+            {service.title}
+          </h3>
+        </div>
 
-      <ul
-        className={`mt-3 space-y-1.5 border-t pt-3 ${theme.divider}`}
-      >
-        {service.deliverables.slice(0, 3).map((item) => (
-          <li
-            key={item}
-            className={`flex items-start gap-2 text-xs leading-snug ${theme.body}`}
-          >
-            <span
-              aria-hidden="true"
-              className={`mt-1.5 h-1 w-1 shrink-0 rounded-full ${theme.dot}`}
-            />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
+        <ul className="mt-3 flex flex-wrap gap-1.5">
+          {service.deliverables.slice(0, 3).map((item) => (
+            <li
+              key={item}
+              className="rounded-full border px-2.5 py-1 text-[11px] leading-tight font-medium"
+              style={{ borderColor: `color-mix(in srgb, ${theme.fg} 35%, transparent)` }}
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
 
 export default function ServicesPage() {
-  const whiteSheetRef = useRef<HTMLElement>(null);
-  const lastPointerType = useRef("mouse");
+  const whiteSheetRef = useRef<HTMLDivElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
   const serviceCardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -244,137 +175,125 @@ export default function ServicesPage() {
         }
       />
 
-      {/* 4-Card Service Highlights */}
-      <section
-        ref={whiteSheetRef}
-        className="relative z-10 mb-[15px] bg-white px-4 pt-[80px] pb-10 sm:px-6 sm:pt-[95px] sm:pb-12 lg:px-10 lg:pt-[105px]"
-      >
-        <div className="mx-auto w-full max-w-[1320px]">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SERVICE_HIGHLIGHTS.map((item, idx) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 28, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{
-                  duration: 0.55,
-                  delay: idx * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{
-                  y: -6,
-                  transition: { type: "spring", stiffness: 320, damping: 22 },
-                }}
-                whileTap={{ scale: 0.985 }}
-              >
-                <Link
-                  href="/contact"
-                  className="group flex min-h-[340px] flex-col justify-between rounded-[32px] bg-[#E5E9EE] p-7 transition-colors duration-300 hover:bg-[#DCE2E8] sm:min-h-[390px] sm:p-8"
-                >
-                  <div className="flex items-center gap-2 text-xs font-medium tracking-[-0.01em] text-slate-900">
-                    <span
-                      aria-hidden="true"
-                      className="inline-block transition-transform duration-300 group-hover:scale-x-125"
-                    >
-                      —
-                    </span>
-                    <span>{item.eyebrow}</span>
-                  </div>
+      {/* Studio numbers (shared with the homepage). The top padding leaves white
+          space for the hero's wavy drip edge to hang over. */}
+      <div ref={whiteSheetRef} className="pt-[80px] sm:pt-[95px] lg:pt-[105px]">
+        <NumbersSection showRibbons={false} backdrop="#FFFFFF" />
+      </div>
 
-                  <div className="mt-16">
-                    <h2 className="text-[clamp(1.75rem,2.3vw,2.2rem)] leading-[1.08] font-medium tracking-[-0.03em] text-slate-950 transition-transform duration-300 group-hover:translate-x-1">
-                      <span className="block">{item.titleTop}</span>
-                      <span className="block">{item.titleBottom}</span>
-                    </h2>
-
-                    <p className="mt-3.5 text-[13px] leading-[1.5] text-slate-600 sm:text-sm">
-                      {item.description}
-                    </p>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services Spotlight: hover (or tap / focus) a service to pop up its card */}
+      {/* Services Spotlight: hover (desktop) or tap (mobile) a service to see its card */}
       <section className="relative mt-[15px] mb-[15px] w-full bg-white">
         <div
           ref={spotlightRef}
-          className="relative flex h-screen min-h-[760px] w-full md:min-h-[600px] flex-col items-center justify-between overflow-hidden bg-white px-4 pt-24 pb-10 sm:px-8 sm:pt-28 sm:pb-12"
+          className="relative flex w-full flex-col items-center overflow-hidden bg-white px-4 pt-14 pb-10 sm:px-8 md:h-screen md:min-h-[640px] md:justify-between md:pt-28 md:pb-12"
         >
-          {/* Top Eyebrow */}
           <p className="relative z-10 text-[11px] font-medium tracking-[0.14em] text-slate-600 uppercase">
             (SERVICES WE OFFER)
           </p>
 
-          {/* Center Stacked Giant Service Titles */}
+          {/* Mobile: numbered list; tapping a row opens its card in place */}
+          <ul className="mt-6 w-full border-t-2 border-slate-950 md:hidden">
+            {SERVICES_DATA.map((service, idx) => {
+              const open = activeServiceIdx === idx;
+              const theme = SERVICE_THEMES[idx % SERVICE_THEMES.length];
+              return (
+                <li key={service.slug} className="border-b-2 border-slate-950">
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={`svc-panel-${idx}`}
+                    onClick={() => setActiveServiceIdx(open ? null : idx)}
+                    className="flex w-full cursor-pointer items-center gap-3 py-4 text-left"
+                  >
+                    <span className="w-6 shrink-0 text-[11px] font-bold tracking-[0.1em] text-slate-500">
+                      {service.num}
+                    </span>
+                    <span className="flex-1 text-[clamp(1.5rem,7vw,2.1rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-slate-950 uppercase">
+                      {service.title}
+                    </span>
+                    <motion.span
+                      aria-hidden="true"
+                      animate={{ rotate: open ? 135 : 0 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
+                      style={{ background: theme.bg, color: theme.fg }}
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="h-4 w-4">
+                        <path d="M12 4v16M4 12h16" />
+                      </svg>
+                    </motion.span>
+                  </button>
+                  <motion.div
+                    id={`svc-panel-${idx}`}
+                    initial={false}
+                    animate={open ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                    inert={!open}
+                  >
+                    <div className="pb-4">
+                      <ServiceCard service={service} idx={idx} />
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="mt-3 flex items-center justify-between rounded-full bg-[#141619] px-5 py-3 text-sm font-semibold text-white"
+                      >
+                        <span>Explore {service.title}</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                  </motion.div>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Desktop: giant stacked titles; hovering one pops its card up beside it */}
           <div
             onPointerLeave={(e) => {
               if (e.pointerType === "mouse") setActiveServiceIdx(null);
             }}
-            className="relative z-10 mt-8 mb-auto flex w-full max-w-5xl flex-col items-center justify-center text-center md:my-0"
+            className="relative z-10 hidden w-full max-w-5xl flex-col items-center justify-center text-center md:flex"
           >
             {SERVICES_DATA.map((service, idx) => (
-              <Fragment key={service.slug}>
               <Link
+                key={service.slug}
                 href={`/services/${service.slug}`}
                 onPointerEnter={(e) => {
-                  if (e.pointerType === "mouse")
-                    showService(idx, e.currentTarget);
-                }}
-                onPointerDown={(e) => {
-                  lastPointerType.current = e.pointerType;
+                  if (e.pointerType === "mouse") showService(idx, e.currentTarget);
                 }}
                 onFocus={(e) => {
-                  if (e.currentTarget.matches(":focus-visible"))
-                    showService(idx, e.currentTarget);
+                  if (e.currentTarget.matches(":focus-visible")) showService(idx, e.currentTarget);
                 }}
                 onBlur={() => setActiveServiceIdx(null)}
-                onKeyDown={() => {
-                  lastPointerType.current = "keyboard";
-                }}
-                onClick={(e) => {
-                  // Touch has no hover: first tap opens the card, second follows the link.
-                  if (
-                    lastPointerType.current === "touch" &&
-                    activeServiceIdx !== idx
-                  ) {
-                    e.preventDefault();
-                    showService(idx, e.currentTarget);
+                data-service-title
+                className="relative py-1 text-[clamp(2.2rem,5vw,4.35rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-slate-950 uppercase"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-[0.45em] right-full mr-3 text-xs font-bold tracking-[0.1em] transition-opacity duration-300 ${
+                    activeServiceIdx === idx ? "opacity-100" : "opacity-0"
+                  }`}
+                  style={{ color: SERVICE_THEMES[idx % SERVICE_THEMES.length].title }}
+                >
+                  {service.num}
+                </span>
+                <span
+                  className={`transition-[opacity,color] duration-300 ${
+                    activeServiceIdx === null || activeServiceIdx === idx ? "opacity-100" : "opacity-15"
+                  }`}
+                  style={
+                    activeServiceIdx === idx
+                      ? { color: SERVICE_THEMES[idx % SERVICE_THEMES.length].title }
+                      : undefined
                   }
-                }}
-                className={`py-0.5 text-[clamp(1.85rem,5vw,4.35rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-slate-950 uppercase transition-opacity duration-300 sm:py-1 ${
-                  activeServiceIdx === null || activeServiceIdx === idx
-                    ? "opacity-100"
-                    : "opacity-20"
-                }`}
-              >
-                {service.title}
+                >
+                  {service.title}
+                </span>
               </Link>
-              {/* Mobile: card opens directly under its service name */}
-              <motion.div
-                aria-hidden={activeServiceIdx !== idx}
-                initial={false}
-                animate={
-                  activeServiceIdx === idx
-                    ? { height: "auto", opacity: 1 }
-                    : { height: 0, opacity: 0 }
-                }
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full overflow-hidden md:hidden"
-              >
-                <div className="mx-auto w-[290px] max-w-full py-3 text-left">
-                  <ServiceCard service={service} idx={idx} />
-                </div>
-              </motion.div>
-              </Fragment>
             ))}
           </div>
 
-          {/* Desktop: card pops up beside its service name (placed by showService) */}
+          {/* Desktop card layer (placed by showService) */}
           <div className="pointer-events-none absolute inset-0 z-20 hidden md:block">
             {SERVICES_DATA.map((service, idx) => (
               <div
@@ -382,22 +301,17 @@ export default function ServicesPage() {
                 ref={(el) => {
                   serviceCardRefs.current[idx] = el;
                 }}
-                className="absolute w-[265px] min-[1600px]:w-[320px]"
+                className="absolute w-[280px] min-[1600px]:w-[330px]"
               >
                 <motion.div
                   aria-hidden={activeServiceIdx !== idx}
                   initial={false}
                   animate={
                     activeServiceIdx === idx
-                      ? { opacity: 1, x: 0, scale: 1, rotate: idx % 2 === 0 ? -2 : 2 }
-                      : { opacity: 0, x: idx % 2 === 0 ? 40 : -40, scale: 0.85, rotate: 0 }
+                      ? { opacity: 1, x: 0, y: 0, scale: 1, rotate: idx % 2 === 0 ? -3 : 3 }
+                      : { opacity: 0, x: idx % 2 === 0 ? 30 : -30, y: 16, scale: 0.8, rotate: idx % 2 === 0 ? -10 : 10 }
                   }
-                  transition={{
-                    type: "spring",
-                    stiffness: 320,
-                    damping: 24,
-                    opacity: { duration: 0.18 },
-                  }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20, opacity: { duration: 0.15 } }}
                 >
                   <ServiceCard service={service} idx={idx} />
                 </motion.div>
@@ -405,10 +319,9 @@ export default function ServicesPage() {
             ))}
           </div>
 
-          {/* Bottom Centered Uppercase Description */}
-          <p className="relative z-10 min-h-10 max-w-xl text-center text-[11px] leading-relaxed font-medium tracking-[0.04em] text-slate-700 uppercase sm:text-xs">
+          <p className="relative z-10 hidden min-h-10 max-w-xl text-center text-xs leading-relaxed font-medium tracking-[0.04em] text-slate-700 uppercase md:block">
             {activeServiceIdx === null
-              ? "Hover or tap a service to see what's included"
+              ? "Hover a service to see what's included"
               : SERVICES_DATA[activeServiceIdx].tagline}
           </p>
         </div>

@@ -181,6 +181,8 @@ interface HeroShellProps extends PageHeroProps {
   bg: string;
   accent: string;
   glow: string;
+  /** Text colour: "light" (white, for dark backgrounds) or "dark" (for pale backgrounds). */
+  ink?: "light" | "dark";
   eyebrow: string;
   /** Accessible headline; `headline` is the decorated visual version. */
   title: string;
@@ -199,6 +201,7 @@ export default function HeroShell({
   bg,
   accent,
   glow,
+  ink = "light",
   eyebrow,
   title,
   headline,
@@ -240,7 +243,9 @@ export default function HeroShell({
 
   useEffect(() => {
     const update = () => {
-      if (heroRef.current)
+      // A pale hero needs the dark navbar too, so it is "light" all the way down.
+      if (ink === "dark") onLightBgChange(true);
+      else if (heroRef.current)
         onLightBgChange(heroRef.current.getBoundingClientRect().bottom <= 88);
     };
     update();
@@ -250,7 +255,7 @@ export default function HeroShell({
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [onLightBgChange]);
+  }, [onLightBgChange, ink]);
 
   useGSAP(
     () => {
@@ -432,15 +437,21 @@ export default function HeroShell({
         rawX.set(0);
         rawY.set(0);
       }}
-      style={{ "--hero-bg": bg, "--hero-accent": accent } as CSSProperties}
-      className="relative z-20 mb-[15px] flex w-full flex-col items-center justify-center overflow-x-clip bg-(--hero-bg) px-5 pt-24 pb-10 text-white sm:px-8 sm:pb-8 lg:px-14"
+      style={
+        {
+          "--hero-bg": bg,
+          "--hero-accent": accent,
+          "--hero-ink": ink === "dark" ? "#141619" : "#FFFFFF",
+        } as CSSProperties
+      }
+      className="relative z-20 mb-[15px] flex w-full flex-col items-center justify-center overflow-x-clip bg-(--hero-bg) px-5 pt-24 pb-10 text-(--hero-ink) sm:px-8 sm:pb-8 lg:px-14"
     >
       {/* Dot grid that lights up around the cursor */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]"
       >
         <motion.div className="absolute inset-0" style={{ background: spotGlow }} />
         <div
-          className="absolute inset-0 text-white/[0.07]"
+          className="absolute inset-0 text-(--hero-ink)/[0.07]"
           style={{ backgroundImage: DOTS, backgroundSize: "26px 26px" }}
         />
         <motion.div
@@ -483,7 +494,7 @@ export default function HeroShell({
             {headline}
           </h1>
 
-          <p className="hero-fade mt-5 max-w-md text-sm leading-relaxed text-white/85 sm:text-base">
+          <p className="hero-fade mt-5 max-w-md text-sm leading-relaxed text-(--hero-ink)/85 sm:text-base">
             {description}
           </p>
 
@@ -503,7 +514,7 @@ export default function HeroShell({
                 rawMagX.set(0);
                 rawMagY.set(0);
               }}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-(--hero-accent) px-5 py-2.5 text-xs font-semibold text-(--hero-bg) transition-colors hover:bg-white"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-(--hero-accent) px-5 py-2.5 text-xs font-semibold text-(--hero-bg) transition-colors hover:bg-(--hero-ink)"
             >
               <span>{cta}</span>
               <motion.span

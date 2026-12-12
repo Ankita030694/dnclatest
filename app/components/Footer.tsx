@@ -1,7 +1,27 @@
 "use client";
 
+import type { ComponentType } from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import BlurText from "./BlurText";
+import { Blocky, Moss, Noodle, Puff, Sunny, Zip } from "./Doodles";
+
+// The doodle crew lined up along the footer floor. Heights are phone / desktop;
+// `ratio` is each creature's viewBox width / height so its box fits it exactly.
+const CREW: {
+  key: string;
+  Creature: ComponentType<{ className?: string; delay?: number }>;
+  ratio: string;
+  size: string;
+  hideOnPhone?: boolean;
+}[] = [
+  { key: "moss", Creature: Moss, ratio: "120 / 130", size: "h-[68px] sm:h-[108px]" },
+  { key: "noodle", Creature: Noodle, ratio: "120 / 170", size: "h-[104px] sm:h-[160px]" },
+  { key: "puff", Creature: Puff, ratio: "1 / 1", size: "h-[66px] sm:h-[104px]" },
+  { key: "blocky", Creature: Blocky, ratio: "120 / 130", size: "h-[74px] sm:h-[116px]" },
+  { key: "zip", Creature: Zip, ratio: "1 / 1", size: "h-[58px] sm:h-[88px]", hideOnPhone: true },
+  { key: "sunny", Creature: Sunny, ratio: "1 / 1", size: "h-[52px] sm:h-[80px]" },
+];
 
 const HELPFUL_LINKS = [
   { label: "Work", href: "/work" },
@@ -87,8 +107,13 @@ export default function Footer() {
             </span>
           </h2>
 
-          {/* Right: Cream Info Card with Blue Looping Scribble */}
-          <div className="relative w-full max-w-[380px] shrink-0 overflow-hidden rounded-2xl bg-[#EFECE4] p-7 text-[#141619] shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:p-9 lg:mt-3 lg:w-[360px]">
+          {/* Right: Cream Info Card with Blue Looping Scribble, and a bug sitting on top */}
+          <div className="relative w-full max-w-[380px] shrink-0 lg:mt-3 lg:w-[360px]">
+          <Zip
+            delay={0.4}
+            className="pointer-events-none absolute -top-[46px] left-8 z-20 h-[54px] w-[54px]"
+          />
+          <div className="relative w-full overflow-hidden rounded-2xl bg-[#EFECE4] p-7 text-[#141619] shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:p-9">
             {/* Top-Right Blue Looping Spiral SVG */}
             <svg
               aria-hidden="true"
@@ -144,10 +169,35 @@ export default function Footer() {
               </div>
             </div>
           </div>
+          </div>
+        </div>
+
+        {/* The doodle crew, standing on the footer floor. Hover or tap one to make it hop. */}
+        <div className="mt-16 flex items-end justify-center gap-2.5 border-b-2 border-white/20 sm:mt-20 sm:gap-6 lg:justify-end lg:gap-8">
+          {CREW.map(({ key, Creature, ratio, size, hideOnPhone }, i) => (
+            <motion.div
+              key={key}
+              className={`relative ${size} ${hideOnPhone ? "hidden sm:block" : ""}`}
+              style={{ aspectRatio: ratio }}
+              whileHover={{ y: -18 }}
+              whileTap={{ y: -18 }}
+              transition={{ type: "spring", stiffness: 420, damping: 11 }}
+            >
+              {key === "puff" && (
+                <Link
+                  href="/contact"
+                  className="font-caveat absolute -top-11 left-1/2 z-10 -translate-x-1/2 -rotate-6 rounded-2xl rounded-bl-none bg-white px-3 py-1 text-lg leading-none whitespace-nowrap text-[#141619] sm:-top-12 sm:text-xl"
+                >
+                  say hi!
+                </Link>
+              )}
+              <Creature delay={i * 0.35} className="h-full w-full" />
+            </motion.div>
+          ))}
         </div>
 
         {/* Bottom Copyright Row */}
-        <div className="mt-14 flex flex-col gap-3 pt-4 text-xs text-white/45 sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 pt-4 text-xs text-white/45 sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <p>© 2026 DesignnCode Studio. Crafted with obsession &amp; soul.</p>
             <Link

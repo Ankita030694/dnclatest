@@ -162,7 +162,7 @@ function MascotArt() {
 
 function RollingNumber({ digits, suffix }: { digits: string; suffix?: string }) {
   return (
-    <p className="text-[clamp(5.5rem,10.5vw,11rem)] leading-none font-bold tracking-[-0.06em]">
+    <p className="text-[clamp(4.25rem,10.5vw,11rem)] leading-none font-bold tracking-[-0.06em]">
       <span className="sr-only">{`${digits}${suffix ?? ""}`}</span>
       <span aria-hidden="true" className="flex h-[1em] items-center">
         {[...digits].map((digit, i) => (
@@ -213,8 +213,9 @@ const PANELS: {
   },
   {
     id: "mascot",
-    digits: "1",
-    caption: "Very round studio mascot keeping a close eye on every pixel",
+    digits: "24",
+    suffix: "h",
+    caption: "Reply time on every message. Our mascot keeps one eye on the inbox",
     className: "bg-[#CF3F18] text-white",
     art: <MascotArt />,
   },
@@ -253,7 +254,15 @@ function Ribbon({ className, trackClass }: { className: string; trackClass: stri
 /* Section                                                             */
 /* ------------------------------------------------------------------ */
 
-export default function NumbersSection() {
+export default function NumbersSection({
+  showRibbons = true,
+  backdrop = "#141619",
+}: {
+  /** The crossing service-name ribbons above the panels. */
+  showRibbons?: boolean;
+  /** Colour behind the panels, seen while they slide in. */
+  backdrop?: string;
+}) {
   const rootRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -277,13 +286,17 @@ export default function NumbersSection() {
           root.querySelector<HTMLElement>(`[data-panel="${id}"]`)!;
 
         /* Ribbons: speed, direction and lean follow the scroll */
-        const loops = [
-          gsap.fromTo(q(".nb-track-a"), { xPercent: 0 }, { xPercent: -50, duration: 26, ease: "none", repeat: -1 }),
-          gsap.fromTo(q(".nb-track-b"), { xPercent: -50 }, { xPercent: 0, duration: 30, ease: "none", repeat: -1 }),
-        ];
+        const loops = showRibbons
+          ? [
+              gsap.fromTo(q(".nb-track-a"), { xPercent: 0 }, { xPercent: -50, duration: 26, ease: "none", repeat: -1 }),
+              gsap.fromTo(q(".nb-track-b"), { xPercent: -50 }, { xPercent: 0, duration: 30, ease: "none", repeat: -1 }),
+            ]
+          : [];
         // Start deep into the loop so it can also run backwards.
         loops.forEach((loop) => loop.totalTime(loop.duration() * 50));
-        const lean = gsap.quickTo(q(".nb-lean"), "skewX", { duration: 0.5, ease: "power3" });
+        const lean = showRibbons
+          ? gsap.quickTo(q(".nb-lean"), "skewX", { duration: 0.5, ease: "power3" })
+          : () => {};
         const flower = gsap.to(q(".nb-flower"), {
           rotate: 360,
           svgOrigin: "0 0",
@@ -316,15 +329,17 @@ export default function NumbersSection() {
           },
         });
 
-        const tilt = window.innerWidth < 640 ? 8 : 4;
-        gsap
-          .timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: { trigger: root, start: "top bottom", end: "top top", scrub: 0.8 },
-          })
-          .fromTo(q(".nb-ribbon-a"), { rotate: 8 }, { rotate: -tilt }, 0)
-          .fromTo(q(".nb-ribbon-b"), { rotate: -8 }, { rotate: tilt }, 0)
-          .fromTo(q(".nb-star"), { rotate: 0 }, { rotate: 270 }, 0);
+        if (showRibbons) {
+          const tilt = window.innerWidth < 640 ? 8 : 4;
+          gsap
+            .timeline({
+              defaults: { ease: "none" },
+              scrollTrigger: { trigger: root, start: "top bottom", end: "top top", scrub: 0.8 },
+            })
+            .fromTo(q(".nb-ribbon-a"), { rotate: 8 }, { rotate: -tilt }, 0)
+            .fromTo(q(".nb-ribbon-b"), { rotate: -8 }, { rotate: tilt }, 0)
+            .fromTo(q(".nb-star"), { rotate: 0 }, { rotate: 270 }, 0);
+        }
 
         /* Panels slide in as solid blocks */
         const layout = gsap.matchMedia();
@@ -567,7 +582,7 @@ export default function NumbersSection() {
 
       return () => mm.revert();
     },
-    { scope: rootRef },
+    { scope: rootRef, dependencies: [showRibbons] },
   );
 
   return (
@@ -577,39 +592,48 @@ export default function NumbersSection() {
       className="relative z-20 mb-[15px] w-full overflow-hidden"
     >
       {/* Crossing service ribbons */}
-      <div className="relative h-[220px] overflow-hidden bg-[#143728] sm:h-[320px]">
-        <Ribbon
-          className="nb-ribbon-b -mt-7 rotate-8 sm:rotate-4 bg-[#F2A7C8] text-[#143728] sm:-mt-10"
-          trackClass="nb-track-b nb-lean"
-        />
-        <Ribbon
-          className="nb-ribbon-a -mt-7 -rotate-8 sm:-rotate-4 bg-[#FFD23F] text-[#143728] sm:-mt-10"
-          trackClass="nb-track-a nb-lean"
-        />
-      </div>
+      {showRibbons && (
+        <div className="relative h-[180px] overflow-hidden bg-[#143728] sm:h-[320px]">
+          <Ribbon
+            className="nb-ribbon-b -mt-7 rotate-8 sm:rotate-4 bg-[#F2A7C8] text-[#143728] sm:-mt-10"
+            trackClass="nb-track-b nb-lean"
+          />
+          <Ribbon
+            className="nb-ribbon-a -mt-7 -rotate-8 sm:-rotate-4 bg-[#FFD23F] text-[#143728] sm:-mt-10"
+            trackClass="nb-track-a nb-lean"
+          />
+        </div>
+      )}
 
       <h2 id="in-numbers" className="sr-only">
         In numbers
       </h2>
 
       {/* Colour panels */}
-      <div className="nb-panels flex flex-col overflow-hidden bg-[#141619] lg:h-[640px] lg:flex-row">
+      <div
+        className="nb-panels flex flex-col overflow-hidden lg:h-[640px] lg:flex-row"
+        style={{ background: backdrop }}
+      >
         {PANELS.map((panel) => (
           <div
             key={panel.id}
-            className="nb-cell h-[540px] overflow-hidden lg:h-full lg:grow lg:basis-0 lg:transition-[flex-grow] lg:duration-700 lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:hover:grow-[1.22]"
+            className="nb-cell h-[290px] overflow-hidden sm:h-[360px] lg:h-full lg:grow lg:basis-0 lg:transition-[flex-grow] lg:duration-700 lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:hover:grow-[1.22]"
           >
             <div
               data-panel={panel.id}
-              className={`nb-panel relative flex h-full flex-col justify-between overflow-hidden px-5 pt-8 pb-8 sm:px-8 lg:px-9 lg:pt-10 lg:pb-10 ${panel.className}`}
+              className={`nb-panel relative flex h-full flex-col justify-between overflow-hidden px-5 pt-6 pb-6 sm:px-8 sm:pt-8 sm:pb-8 lg:px-9 lg:pt-10 lg:pb-10 ${panel.className}`}
             >
-              <div aria-hidden="true" className="flex h-[270px] justify-center lg:h-[300px]">
+              {/* Phones/tablets: art tucked in the top-right corner. Desktop: art on top, centred. */}
+              <div
+                aria-hidden="true"
+                className="absolute top-5 right-4 flex h-[136px] w-[136px] justify-center sm:top-8 sm:right-8 sm:h-[200px] sm:w-[200px] lg:static lg:h-[300px] lg:w-auto"
+              >
                 {panel.art}
               </div>
 
-              <div className="pointer-events-none">
+              <div className="pointer-events-none relative mt-auto">
                 <RollingNumber digits={panel.digits} suffix={panel.suffix} />
-                <p className="nb-caption mt-4 max-w-[330px] text-base leading-snug font-medium lg:text-lg">
+                <p className="nb-caption mt-2 max-w-[250px] text-sm leading-snug font-medium sm:mt-4 sm:max-w-[330px] sm:text-base lg:text-lg">
                   {panel.caption}
                 </p>
               </div>

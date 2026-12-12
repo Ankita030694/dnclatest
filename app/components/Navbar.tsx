@@ -14,6 +14,7 @@ import {
   Mail01Icon,
   Menu01Icon,
 } from "@hugeicons/core-free-icons";
+import { Puff, Zip } from "./Doodles";
 
 const NAV_LINKS = [
   { label: "HOME", href: "/" },
@@ -92,12 +93,19 @@ export default function Navbar({
             onClick={() => setMenuOpen(true)}
             aria-expanded={menuOpen}
             aria-label="Open menu"
-            className={`inline-flex cursor-pointer items-center gap-3.5 rounded-xl bg-[#1C1E20]/95 px-[18px] py-3 text-white shadow-[0_10px_28px_rgba(15,23,42,0.18)] backdrop-blur-md transition-all duration-300 ease-out hover:bg-[#111315] active:scale-[0.98] lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:gap-4 ${
+            className={`relative inline-flex cursor-pointer items-center gap-3.5 rounded-xl bg-[#1C1E20]/95 px-[18px] py-3 text-white shadow-[0_10px_28px_rgba(15,23,42,0.18)] backdrop-blur-md transition-all duration-300 ease-out hover:bg-[#111315] active:scale-[0.98] lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:gap-4 ${
               menuOpen
                 ? "pointer-events-none scale-95 opacity-0"
                 : "pointer-events-auto scale-100 opacity-100"
             }`}
           >
+            {/* Phones/tablets have no talk button, so the little bug stands beside the menu pill */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 right-full mr-2 h-9 w-9 -translate-y-1/2 lg:hidden"
+            >
+              <Zip delay={0.5} className="h-full w-full" />
+            </span>
             <span className="text-[13px] font-semibold tracking-[0.06em] uppercase sm:text-[14px]">
               MENU
             </span>
@@ -120,12 +128,21 @@ export default function Navbar({
               setSubmitted(false);
               setChatOpen(true);
             }}
-            className={`group pointer-events-auto hidden cursor-pointer items-center gap-3.5 rounded-xl p-1.5 pl-4 shadow-[0_8px_24px_rgba(15,23,42,0.14)] transition-colors duration-300 active:scale-[0.98] lg:inline-flex ${
+            className={`group pointer-events-auto relative hidden cursor-pointer items-center gap-3.5 rounded-xl p-1.5 pl-4 shadow-[0_8px_24px_rgba(15,23,42,0.14)] transition-colors duration-300 active:scale-[0.98] lg:inline-flex ${
               isLightBg
                 ? "bg-[#141619] text-white hover:bg-black"
                 : "bg-white text-slate-950 hover:bg-white/95"
             }`}
           >
+            {/* Tiny fluffball standing beside the button; it hops when the button is hovered */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 right-full mr-2.5 h-10 w-10 -translate-y-1/2"
+            >
+              <span className="block h-full w-full transition-transform duration-300 ease-[cubic-bezier(0.34,1.8,0.64,1)] group-hover:-translate-y-2.5">
+                <Puff delay={0.2} className="h-full w-full" />
+              </span>
+            </span>
             <span className="text-[13px] font-semibold tracking-[0.06em] uppercase">
               LET&apos;S TALK
             </span>

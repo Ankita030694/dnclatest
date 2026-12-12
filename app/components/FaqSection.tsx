@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
 import {
   AnimatePresence,
   motion,
@@ -50,14 +49,11 @@ const DEFAULT_FAQS: FaqItem[] = [
   },
 ];
 
-// Card colours, repeated if there are more questions than colours.
-const THEMES = [
-  { card: "bg-[#263BBF] text-white", icon: "bg-[#FFD23F] text-[#141619]" },
-  { card: "bg-[#F2A7C8] text-[#141619]", icon: "bg-[#263BBF] text-white" },
-  { card: "bg-[#D8E66B] text-[#143728]", icon: "bg-[#143728] text-[#D8E66B]" },
-  { card: "bg-[#CF3F18] text-white", icon: "bg-[#F2A7C8] text-[#141619]" },
-  { card: "bg-[#143728] text-white", icon: "bg-[#D8E66B] text-[#143728]" },
-];
+// Every card is plain white with dark text; a border and soft shadow keep the overlapping cards distinct.
+const THEME = {
+  card: "bg-white text-[#141619] border border-slate-200 shadow-[0_-6px_20px_-8px_rgba(20,22,25,0.12)]",
+  icon: "bg-[#141619] text-white",
+};
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** The studio bear, peeking over the card stack. Eyes follow the pointer; it ducks when a card moves. */
@@ -181,7 +177,7 @@ export default function FaqSection({
       <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-x-14 gap-y-2 lg:grid-cols-[0.8fr_1.5fr]">
         {/* Heading + contact prompt (stays in view while the stack scrolls) */}
         <div className="lg:sticky lg:top-28 lg:self-start lg:pt-[96px]">
-          <h2 className="text-[clamp(4.5rem,10vw,9rem)] leading-[0.85] font-semibold tracking-[-0.06em] text-slate-950">
+          <h2 className="text-[clamp(2rem,4.4vw,3.65rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-slate-950">
             <BlurText
               as="span"
               text={title}
@@ -199,32 +195,16 @@ export default function FaqSection({
           <p className="mt-6 max-w-[300px] text-base leading-relaxed text-slate-600">
             Still curious about something? Ask us, we reply within 24 hours.
           </p>
-          <Link
-            href="/contact"
-            className="group relative mt-6 inline-flex items-center gap-3 overflow-hidden rounded-full bg-[#141619] px-6 py-3.5 text-sm font-semibold text-white"
-          >
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 origin-bottom scale-y-0 bg-[#CF3F18] transition-transform duration-300 ease-out group-hover:scale-y-100 group-focus-visible:scale-y-100"
-            />
-            <span className="relative">Ask a question</span>
-            <span
-              aria-hidden="true"
-              className="relative transition-transform duration-300 group-hover:translate-x-1"
-            >
-              →
-            </span>
-          </Link>
         </div>
 
-        {/* Overlapping stack of colour cards */}
+        {/* Overlapping stack of white cards */}
         <div ref={stackRef} className="relative pt-[84px] sm:pt-[96px]">
           <PeekingBear duckKey={duckKey} show={inView} />
 
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             const isLast = idx === items.length - 1;
-            const theme = THEMES[idx % THEMES.length];
+            const theme = THEME;
             return (
               <motion.div
                 key={item.num}
@@ -241,15 +221,15 @@ export default function FaqSection({
                   delay: inView ? idx * 0.08 : 0,
                 }}
                 style={{ zIndex: idx + 1 }}
-                className={`relative ${idx > 0 ? "-mt-10" : ""}`}
+                className={`relative ${idx > 0 ? "-mt-6" : ""}`}
               >
                 <motion.div
                   initial="rest"
                   animate={isOpen ? "open" : "rest"}
                   whileHover={isOpen ? undefined : "hover"}
-                  variants={{ rest: { y: 0 }, hover: { y: -10 }, open: { y: 0 } }}
+                  variants={{ rest: { y: 0 }, hover: { y: -6 }, open: { y: 0 } }}
                   transition={{ type: "spring", stiffness: 380, damping: 24 }}
-                  className={`rounded-t-[28px] ${isLast ? "rounded-b-[28px]" : "pb-10"} ${theme.card}`}
+                  className={`rounded-t-[20px] ${isLast ? "rounded-b-[20px]" : "pb-6"} ${theme.card}`}
                 >
                   <h3>
                     <button
@@ -258,7 +238,7 @@ export default function FaqSection({
                       aria-expanded={isOpen}
                       aria-controls={`${baseId}-a-${idx}`}
                       onClick={() => toggle(idx)}
-                      className="flex w-full cursor-pointer items-center justify-between gap-5 rounded-t-[28px] px-5 py-5 text-left text-[clamp(1.15rem,2vw,1.7rem)] leading-[1.15] font-semibold tracking-[-0.03em] outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 sm:px-8 sm:py-6"
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-t-[20px] px-5 py-3.5 text-left text-[clamp(1rem,1.4vw,1.25rem)] leading-[1.15] font-semibold tracking-[-0.03em] outline-none focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4 sm:px-6 sm:py-4"
                     >
                       <motion.span
                         variants={{
@@ -278,7 +258,7 @@ export default function FaqSection({
                           open: { rotate: 135, scale: 1 },
                         }}
                         transition={{ type: "spring", stiffness: 260, damping: 15 }}
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12 ${theme.icon}`}
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full sm:h-9 sm:w-9 ${theme.icon}`}
                       >
                         <svg
                           viewBox="0 0 24 24"
@@ -286,7 +266,7 @@ export default function FaqSection({
                           stroke="currentColor"
                           strokeWidth="3"
                           strokeLinecap="round"
-                          className="h-5 w-5"
+                          className="h-4 w-4"
                         >
                           <path d="M12 4v16M4 12h16" />
                         </svg>
@@ -310,7 +290,7 @@ export default function FaqSection({
                           initial="hidden"
                           animate="shown"
                           transition={{ delayChildren: 0.12, staggerChildren: 0.012 }}
-                          className="max-w-[620px] px-5 pt-1 pb-9 text-base leading-relaxed sm:px-8 sm:pb-11 sm:text-lg"
+                          className="max-w-[620px] px-5 pt-0 pb-6 text-sm leading-relaxed text-slate-700 sm:px-6 sm:pb-7 sm:text-base"
                         >
                           {item.answer.split(" ").map((word, w) => (
                             <span key={w}>

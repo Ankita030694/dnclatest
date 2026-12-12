@@ -31,7 +31,7 @@ function PostArt({ post }: { post: BlogArticle }) {
       />
       <span
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#26171C]/90 via-[#26171C]/35 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-[#141619]/90 via-[#141619]/35 to-transparent"
       />
       <span className="absolute inset-x-2 bottom-1.5 line-clamp-2 text-left text-[8px] leading-[1.2] font-semibold text-white xl:text-[9.5px]">
         {post.title}
@@ -62,7 +62,7 @@ function NoteCard() {
         <path d="M2 22l1.6-6L16 3.6l4.4 4.4L8 20.4 2 22Z" fill="#FB7185" />
         <path
           d="M14.6 5l4.4 4.4 1.8-1.8a2 2 0 0 0 0-2.8L19.2 3.2a2 2 0 0 0-2.8 0L14.6 5Z"
-          fill="#26171C"
+          fill="#141619"
         />
         <path d="M2 22l1.6-6 4.4 4.4L2 22Z" fill="#FDECC8" />
       </svg>
@@ -138,9 +138,10 @@ export default function BlogsHero(props: PageHeroProps) {
   return (
     <HeroShell
       {...props}
-      bg="#26171C"
-      accent="#FCD34D"
+      bg="#FFD23F"
+      accent="#263BBF"
       glow="rgba(251,113,133,0.22)"
+      ink="dark"
       eyebrow="Journal & Blogs"
       title="Ideas, notes and lessons from shipping boldly."
       description="Honest writing on motion design, brand storytelling, and building digital products people remember."
@@ -189,7 +190,7 @@ export default function BlogsHero(props: PageHeroProps) {
             </span>
             <span className="relative inline-block">
               <span className={heroLineClass}>
-                <span className={`${heroWordClass} text-[#FCD34D]`}>
+                <span className={`${heroWordClass} text-[#263BBF]`}>
                   boldly.
                 </span>
               </span>
@@ -224,7 +225,7 @@ export default function BlogsHero(props: PageHeroProps) {
                       </defs>
                       <circle cx="60" cy="60" r="56" fill="#FB7185" />
                       <text
-                        fill="#26171C"
+                        fill="#141619"
                         fontSize="15"
                         fontWeight="700"
                         letterSpacing="0"
