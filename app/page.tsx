@@ -53,7 +53,7 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   {
     id: "pw-1",
     views: "3.4× ROI",
-    image: "/hero.jpg",
+    image: "/hero%20copy/annapurna.png",
     imageClassName: "object-center",
     fanX: -0.15,
     fanY: 0.04,
@@ -64,7 +64,7 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   {
     id: "pw-2",
     views: "4× CSSDA",
-    image: "/herobg.jpg",
+    image: "/hero%20copy/credsettle.png",
     imageClassName: "object-center",
     fanX: -0.185,
     fanY: 0.055,
@@ -75,7 +75,7 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   {
     id: "pw-3",
     views: "99 Score",
-    image: "/pexels-marek-piwnicki-3907296-13327776.jpg",
+    image: "/hero%20copy/sexsea.png",
     imageClassName: "object-center",
     fanX: -0.22,
     fanY: 0.07,
@@ -86,8 +86,8 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   {
     id: "pw-4",
     views: "100+ Live",
-    image: "/hero.jpg",
-    imageClassName: "object-top contrast-105",
+    image: "/hero%20copy/slay.png",
+    imageClassName: "object-center",
     fanX: -0.255,
     fanY: 0.085,
     fanRotate: -14,
@@ -97,8 +97,8 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   {
     id: "pw-5",
     views: "Series A",
-    image: "/herobg.jpg",
-    imageClassName: "object-bottom",
+    image: "/xcel.png",
+    imageClassName: "object-center",
     fanX: -0.22,
     fanY: 0.06,
     fanRotate: -18,
@@ -108,8 +108,8 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   {
     id: "pw-6",
     views: "Awwwards",
-    image: "/pexels-marek-piwnicki-3907296-13327776.jpg",
-    imageClassName: "object-bottom",
+    image: "/The%20Fat%20Cookie%20Co.%20Hero.png",
+    imageClassName: "object-center",
     fanX: -0.2,
     fanY: 0.05,
     fanRotate: 12,
@@ -119,8 +119,8 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   {
     id: "pw-7",
     views: "60 FPS",
-    image: "/hero.jpg",
-    imageClassName: "object-bottom brightness-95",
+    image: "/bunt.png",
+    imageClassName: "object-center",
     fanX: -0.17,
     fanY: 0.04,
     fanRotate: 16,
@@ -130,8 +130,8 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   {
     id: "pw-8",
     views: "Global",
-    image: "/herobg.jpg",
-    imageClassName: "object-top",
+    image: "/cacti.png",
+    imageClassName: "object-center",
     fanX: -0.24,
     fanY: 0.07,
     fanRotate: -12,

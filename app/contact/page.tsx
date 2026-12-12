@@ -28,31 +28,36 @@ const FIELD_CLASS =
 
 const TESTIMONIALS = [
   {
-    id: "periton",
-    brand: "PERITON FILM",
-    author: "Robin & Laura",
-    role: "Periton Film",
+    id: "xcel-stiro",
+    brand: "XCEL STIRO",
+    author: "Mehul Chawla",
+    role: "Founder, Xcel Stiro",
+    website: "https://www.xcelstiro.com",
     quote:
-      "“DesignnCode doesn't just think in terms of designs or individual functions. They understand the feeling a brand should convey and then find creative and technical solutions to make exactly that feeling digitally tangible.”",
-    image: "/hero.jpg",
+      "“They turned decades of industrial machinery expertise into a sharp, modern digital flagship.”",
+    image: "/Xcel%20logo%20image%202.webp",
   },
   {
-    id: "kove",
-    brand: "KOVE STUDIOS",
-    author: "Elena Vance",
-    role: "Kove Studios",
+    id: "ama-legal",
+    brand: "AMA LEGAL",
+    author: "Adv. Anuj Anand Malik",
+    role: "Founder, AMA Legal Solutions",
+    website: "https://www.amalegalsolutions.com",
     quote:
-      "“From the very first prototype, our team knew this wasn't another template studio. Every scroll interaction feels intentional—and our launch conversion doubled overnight.”",
-    image: "/herobg.jpg",
+      "“DesignnCode built our legal practice a digital presence rooted in clarity, trust, and speed.”",
+    image:
+      "/LOGO%20DESIGNNCODE/WhatsApp_Image_2025-09-30_at_10.44.53_c9d9cf5d-removebg-preview%201.png",
   },
   {
-    id: "atelier",
-    brand: "ATELIER NORD",
-    author: "Jonas Lindqvist",
-    role: "Atelier Nord",
+    id: "delhi-house-cafe",
+    brand: "DELHI HOUSE",
+    author: "Dilpreen Kaur",
+    role: "Founder, Delhi House Cafe",
+    website: "https://www.delhihousecafe.com",
     quote:
-      "“They translated years of physical craftsmanship into a living digital flagship. Clients now bring up our website on the first call before we even pitch.”",
-    image: "/pexels-marek-piwnicki-3907296-13327776.jpg",
+      "“They captured the warmth and vibrancy of our dining rooms in every single scroll.”",
+    image:
+      "/LOGO%20DESIGNNCODE/image_url__2Ftrans-removebg-preview%201.png",
   },
 ];
 
@@ -384,13 +389,13 @@ export default function ContactPage() {
             <div className="mt-4 flex flex-1 flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-[#F9F8F6]">
               <div className="p-6 sm:p-7">
                 <div className="flex items-center gap-3">
-                  <div className="relative h-9 w-9 overflow-hidden rounded-full border border-slate-200">
+                  <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-white">
                     <Image
                       src={currentCase.image}
-                      alt={currentCase.author}
+                      alt={currentCase.role}
                       fill
                       sizes="36px"
-                      className="object-cover"
+                      className="object-contain p-1"
                     />
                   </div>
                   <div>
@@ -399,6 +404,19 @@ export default function ContactPage() {
                     </p>
                     <p className="text-[11px] text-slate-500">
                       {currentCase.role}
+                      {currentCase.website && (
+                        <>
+                          {" · "}
+                          <a
+                            href={currentCase.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-slate-300 underline-offset-2 transition hover:text-slate-950 hover:decoration-slate-950"
+                          >
+                            {currentCase.website.replace(/^https?:\/\//, "")}
+                          </a>
+                        </>
+                      )}
                     </p>
                   </div>
                 </div>
@@ -408,13 +426,13 @@ export default function ContactPage() {
                 </blockquote>
 
                 {/* Framed Showcase Image */}
-                <div className="relative mt-6 aspect-[16/10] w-full overflow-hidden rounded-lg border-4 border-[#141619] bg-[#141619] shadow-[0_18px_40px_rgba(15,23,42,0.14)]">
+                <div className="relative mt-6 aspect-[16/10] w-full overflow-hidden rounded-lg border-4 border-[#141619] bg-white shadow-[0_18px_40px_rgba(15,23,42,0.14)]">
                   <Image
                     src={currentCase.image}
                     alt={currentCase.brand}
                     fill
                     sizes="(max-width: 1024px) 100vw, 420px"
-                    className="object-cover"
+                    className="object-contain p-8"
                   />
                 </div>
               </div>
