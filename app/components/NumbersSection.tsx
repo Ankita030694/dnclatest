@@ -162,16 +162,19 @@ function MascotArt() {
 
 function RollingNumber({ digits, suffix }: { digits: string; suffix?: string }) {
   return (
-    <p className="text-[clamp(4.25rem,10.5vw,11rem)] leading-none font-bold tracking-[-0.06em]">
+    <p className="text-[clamp(3.75rem,8.5vw,8.5rem)] leading-none font-bold tracking-[-0.06em]">
       <span className="sr-only">{`${digits}${suffix ?? ""}`}</span>
       <span aria-hidden="true" className="flex h-[1em] items-center">
         {[...digits].map((digit, i) => (
           <span key={i} className="relative block h-[0.82em] overflow-x-visible overflow-y-clip">
             {/* Sizes the cell to its final digit */}
             <span className="invisible">{digit}</span>
+            {/* Offset in % of the 20-row column (not px/em), so it stays lined up
+                however the font size changes after the animation has run. */}
             <span
               className="nb-digit absolute inset-x-0 top-0 flex flex-col items-center"
-              style={{ transform: `translateY(-${10 + Number(digit) + 0.09}em)` }}
+              data-to={((10 + Number(digit) + 0.09) * 5).toFixed(3)}
+              style={{ transform: `translateY(-${((10 + Number(digit) + 0.09) * 5).toFixed(3)}%)` }}
             >
               {Array.from({ length: 20 }, (_, n) => (
                 <span key={n} className="block h-[1em] shrink-0">
@@ -379,12 +382,18 @@ export default function NumbersSection({
             delay: window.innerWidth >= 1024 ? i * 0.18 : 0,
             scrollTrigger: { trigger: cell, start: "top 55%", once: true },
           });
-          tl.from(cq(".nb-digit"), {
-            y: 0,
-            duration: 1.7,
-            stagger: 0.16,
-            ease: "expo.inOut",
-          })
+          tl.fromTo(
+            cq(".nb-digit"),
+            // y is zeroed too: GSAP reads the inline offset as pixels, which would double it.
+            { y: 0, yPercent: 0 },
+            {
+              y: 0,
+              yPercent: (_i: number, el: HTMLElement) => -Number(el.dataset.to),
+              duration: 1.7,
+              stagger: 0.16,
+              ease: "expo.inOut",
+            },
+          )
             .from(
               cq(".nb-caption"),
               { y: 30, autoAlpha: 0, duration: 0.6, ease: "power3.out" },
@@ -611,13 +620,13 @@ export default function NumbersSection({
 
       {/* Colour panels */}
       <div
-        className="nb-panels flex flex-col overflow-hidden lg:h-[640px] lg:flex-row"
+        className="nb-panels flex flex-col overflow-hidden lg:h-[500px] lg:flex-row"
         style={{ background: backdrop }}
       >
         {PANELS.map((panel) => (
           <div
             key={panel.id}
-            className="nb-cell h-[290px] overflow-hidden sm:h-[360px] lg:h-full lg:grow lg:basis-0 lg:transition-[flex-grow] lg:duration-700 lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:hover:grow-[1.22]"
+            className="nb-cell h-[230px] overflow-hidden sm:h-[290px] lg:h-full lg:grow lg:basis-0 lg:transition-[flex-grow] lg:duration-700 lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:hover:grow-[1.22]"
           >
             <div
               data-panel={panel.id}
@@ -626,7 +635,7 @@ export default function NumbersSection({
               {/* Phones/tablets: art tucked in the top-right corner. Desktop: art on top, centred. */}
               <div
                 aria-hidden="true"
-                className="absolute top-5 right-4 flex h-[136px] w-[136px] justify-center sm:top-8 sm:right-8 sm:h-[200px] sm:w-[200px] lg:static lg:h-[300px] lg:w-auto"
+                className="absolute top-5 right-4 flex h-[108px] w-[108px] justify-center sm:top-7 sm:right-8 sm:h-[160px] sm:w-[160px] lg:static lg:h-[220px] lg:w-auto"
               >
                 {panel.art}
               </div>

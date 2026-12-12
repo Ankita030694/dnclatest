@@ -8,6 +8,7 @@ import BlurText from "../components/BlurText";
 import FaqSection from "../components/FaqSection";
 import TestimonialSection from "../components/TestimonialSection";
 import Footer from "../components/Footer";
+import { Blocky, Moss, Noodle, Puff, Sunny, Zip } from "../components/Doodles";
 
 type StoryToken =
   | { kind: "word"; text: string; italic?: boolean; accent?: string }
@@ -139,6 +140,15 @@ const CREW_MEMBERS = [
     imageClassName: "object-bottom",
     stepOffset: "md:mt-20 lg:mt-24",
   },
+];
+
+// One colour card + doodle buddy per crew member, in the site palette.
+const CREW_THEMES = [
+  { bg: "#263BBF", fg: "#FFFFFF", accent: "#FFD23F", tilt: -3, Buddy: Puff },
+  { bg: "#F2A7C8", fg: "#141619", accent: "#263BBF", tilt: 2, Buddy: Zip },
+  { bg: "#D8E66B", fg: "#143728", accent: "#CF3F18", tilt: -1.5, Buddy: Blocky },
+  { bg: "#CF3F18", fg: "#FFFFFF", accent: "#FFD23F", tilt: 2.5, Buddy: Moss },
+  { bg: "#143728", fg: "#FFFFFF", accent: "#D8E66B", tilt: -2, Buddy: Noodle },
 ];
 
 function clamp(value: number, min: number, max: number) {
@@ -477,13 +487,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Meet The Crew Section (White bg, 5 stepped symmetrical cards in a row) */}
+      {/* Meet The Crew: colour cards, each with an arch photo and its own doodle buddy.
+          Phones swipe through them; desktop shows all five in a tilted, stepped row. */}
       <section
         ref={crewSectionRef}
-        className="relative z-20 mt-[15px] mb-[15px] w-full bg-white px-4 py-10 text-slate-950 sm:px-6 sm:py-12 lg:px-10"
+        className="relative z-20 mt-[15px] mb-[15px] w-full overflow-x-clip bg-white px-4 py-10 text-slate-950 sm:px-6 sm:py-12 lg:px-10"
       >
         <div className="mx-auto w-full max-w-[1360px]">
-          <div className="mx-auto max-w-md text-center">
+          <div className="relative mx-auto max-w-md text-center">
+            <Sunny
+              delay={0.3}
+              className="absolute -top-6 -left-2 h-12 w-12 -rotate-12 sm:-top-8 sm:-left-10 sm:h-16 sm:w-16"
+            />
             <h2 className="text-[clamp(2rem,4.5vw,3.35rem)] leading-[0.95] font-semibold tracking-[-0.035em] text-slate-950 uppercase">
               <BlurText
                 as="span"
@@ -506,31 +521,65 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 items-start gap-5 sm:grid-cols-2 md:grid-cols-5 lg:gap-6">
-            {CREW_MEMBERS.map((member) => (
-              <article
-                key={member.id}
-                className={`group overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F4F3EF] transition-transform duration-300 hover:-translate-y-1 ${member.stepOffset}`}
-              >
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-slate-100">
-                  <Image
-                    src={member.image}
-                    alt={member.handle}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 20vw"
-                    className={`object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${member.imageClassName}`}
+          <p className="font-caveat mt-8 text-center text-xl text-[#CF3F18] md:hidden">
+            swipe to meet everyone →
+          </p>
+
+          <div className="-mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pt-12 pb-6 [scrollbar-width:none] sm:-mx-6 sm:px-6 md:mx-0 md:mt-10 md:grid md:grid-cols-5 md:items-start md:gap-5 md:overflow-visible md:px-0 lg:gap-6 [&::-webkit-scrollbar]:hidden">
+            {CREW_MEMBERS.map((member, idx) => {
+              const theme = CREW_THEMES[idx % CREW_THEMES.length];
+              const Buddy = theme.Buddy;
+              const name = member.handle
+                .split("-")
+                .map((part) => part[0].toUpperCase() + part.slice(1))
+                .join(" ");
+              return (
+                <motion.article
+                  key={member.id}
+                  initial={{ opacity: 0, y: 70, rotate: 0 }}
+                  whileInView={{ opacity: 1, y: 0, rotate: theme.tilt }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ type: "spring", stiffness: 120, damping: 14, delay: idx * 0.08 }}
+                  className={`relative w-[66vw] max-w-[270px] shrink-0 snap-center rounded-[26px] p-2.5 pb-4 md:w-auto md:max-w-none ${member.stepOffset}`}
+                  style={{ background: theme.bg, color: theme.fg }}
+                >
+                  {/* Doodle buddy perched on the card */}
+                  <Buddy
+                    delay={idx * 0.4}
+                    className="absolute -top-10 right-3 z-10 h-14 w-14"
                   />
-                </div>
-                <div className="bg-white px-4 py-3.5">
-                  <p className="truncate text-sm font-medium tracking-tight text-slate-950">
-                    {member.handle}
-                  </p>
-                  <p className="mt-0.5 text-[11px] font-medium text-slate-400">
-                    {member.role}
-                  </p>
-                </div>
-              </article>
-            ))}
+
+                  {/* Arch-topped photo, cropped to fit (never stretched) */}
+                  <div
+                    className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] rounded-b-[18px]"
+                    style={{ background: theme.fg }}
+                  >
+                    <Image
+                      src={member.image}
+                      alt={name}
+                      fill
+                      sizes="(max-width: 768px) 66vw, 20vw"
+                      className={`object-cover ${member.imageClassName}`}
+                    />
+                  </div>
+
+                  <div className="px-2 pt-3">
+                    <p className="font-caveat text-lg leading-none" style={{ color: theme.accent }}>
+                      hi, I&apos;m
+                    </p>
+                    <h3 className="mt-1 text-lg leading-tight font-semibold tracking-[-0.02em] lg:text-xl">
+                      {name}
+                    </h3>
+                    <span
+                      className="mt-2.5 inline-block -rotate-2 rounded-full border-2 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.08em] uppercase"
+                      style={{ borderColor: theme.fg }}
+                    >
+                      {member.role}
+                    </span>
+                  </div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>

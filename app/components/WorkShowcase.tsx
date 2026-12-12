@@ -1,15 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   motion,
   useInView,
   useReducedMotion,
-  useScroll,
-  useTransform,
-  type MotionValue,
 } from "motion/react";
 import BlurText from "./BlurText";
 import type { FullProjectDetail } from "../lib/projects-service";
@@ -24,18 +21,6 @@ const SLABS = [
   { bg: "#FFD23F", fg: "#141619", accent: "#CF3F18" },
 ];
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-function useIsDesktop() {
-  const [desktop, setDesktop] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const sync = () => setDesktop(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-  return desktop;
-}
 
 /** Round sticker with text running around its edge; the whole sticker is the link. */
 function SpinSticker({
@@ -55,7 +40,7 @@ function SpinSticker({
     <Link
       href={href}
       aria-label={label}
-      className="relative block h-[104px] w-[104px] shrink-0 rounded-full sm:h-[124px] sm:w-[124px]"
+      className="relative block h-[78px] w-[78px] shrink-0 rounded-full sm:h-[92px] sm:w-[92px]"
       style={{ background: bg, color: fg }}
     >
       <svg viewBox="0 0 120 120" className="brand-wheel-spin absolute inset-0 h-full w-full" aria-hidden="true">
@@ -76,231 +61,97 @@ function SpinSticker({
   );
 }
 
-function ProjectSlab({
+function ProjectCard({
   project,
   idx,
   total,
-  desktop,
-  stackProgress,
 }: {
   project: FullProjectDetail;
   idx: number;
   total: number;
-  desktop: boolean;
-  stackProgress: MotionValue<number>;
 }) {
   const theme = SLABS[idx % SLABS.length];
-  const frameRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLAnchorElement>(null);
   const reduceMotion = useReducedMotion();
-  const animate = desktop && !reduceMotion;
-  const isLast = idx === total - 1;
-
-  // Once later slabs start piling on, this one sinks back; the deeper it is, the smaller.
-  const scale = useTransform(
-    stackProgress,
-    [idx / total, 1],
-    [1, 1 - (total - 1 - idx) * 0.025],
-  );
-
-  // The screenshot straightens out as it scrolls into place.
-  const { scrollYProgress: arrive } = useScroll({
-    target: frameRef,
-    offset: ["start end", "center center"],
-  });
-  const tilt = idx % 2 ? 7 : -7;
-  const rotate = useTransform(arrive, [0, 1], [tilt, idx % 2 ? 1.5 : -1.5]);
-
   const frameInView = useInView(frameRef, { once: true, amount: 0.3 });
   const href = `/work/${project.slug}`;
   const num = project.num || String(idx + 1).padStart(2, "0");
+  const rightColumn = idx % 2 === 1;
 
   return (
-      <motion.article
-        style={{
-          background: theme.bg,
-          color: theme.fg,
-          top: desktop ? 88 + idx * 14 : undefined,
-          scale: animate && !isLast ? scale : 1,
-          transformOrigin: "50% 0%",
-        }}
-        className="relative overflow-hidden rounded-[28px] px-5 pt-6 pb-12 sm:rounded-[36px] sm:px-8 sm:pt-8 md:sticky md:mb-[12vh] md:last:mb-0 md:flex md:h-[calc(100svh-120px)] md:min-h-[560px] md:flex-col md:px-10 md:pb-10 lg:px-14"
-      >
-        {/* Top rail: index, category, timeline */}
-        <div className="flex items-center justify-between gap-4 text-[11px] font-bold tracking-[0.18em] uppercase sm:text-xs">
-          <span>
-            {num} / {String(total).padStart(2, "0")}
-          </span>
-          <span className="hidden sm:inline">{project.tag}</span>
-          <span>{project.timeline}</span>
-        </div>
-        <div className="mt-4 h-[2px] w-full" style={{ background: theme.fg, opacity: 0.85 }} />
-
-        <div className="mt-6 grid flex-1 grid-cols-1 items-center gap-8 md:mt-8 md:grid-cols-[1fr_1.15fr] md:gap-10 lg:gap-16">
-          {/* Words */}
-          <div className="relative flex flex-col">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-8 -left-2 text-[clamp(6rem,15vw,13rem)] leading-none font-black tracking-[-0.06em] select-none sm:-top-12"
-              style={{ color: "transparent", WebkitTextStroke: `2px ${theme.fg}`, opacity: 0.35 }}
-            >
-              {num}
-            </span>
-
-            <h2 className="relative text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.9] font-semibold tracking-[-0.05em]">
-              <Link href={href}>
-                <BlurText
-                  as="span"
-                  text={project.title}
-                  effect="blur"
-                  animateBy="letters"
-                  direction="bottom"
-                  trigger="view"
-                  delay={40}
-                  stepDuration={0.3}
-                  blur={8}
-                  distance={30}
-                />
-              </Link>
-            </h2>
-
-            <p className="font-caveat relative mt-3 text-[clamp(1.4rem,2.2vw,1.9rem)] leading-tight" style={{ color: theme.accent }}>
-              {project.tagline}
-            </p>
-
-            <p className="relative mt-4 max-w-[460px] text-sm leading-relaxed opacity-85 sm:text-[15px]">
-              {project.description}
-            </p>
-
-            <div className="relative mt-6 flex items-end justify-between gap-6">
-              <ul className="flex flex-wrap gap-2">
-                {project.tags.map((tag, t) => (
-                  <li
-                    key={tag}
-                    className="rounded-full border-2 px-3 py-1 text-[10px] font-bold tracking-[0.1em] uppercase sm:text-[11px]"
-                    style={{
-                      borderColor: theme.fg,
-                      transform: `rotate(${t % 2 ? 2.5 : -2.5}deg)`,
-                    }}
-                  >
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-              <SpinSticker
-                href={href}
-                label={`View ${project.title} project`}
-                bg={theme.accent}
-                fg={theme.bg === "#FFFFFF" ? "#141619" : theme.bg}
-              />
-            </div>
-          </div>
-
-          {/* Screenshot: fixed aspect, cropped to fill, never scaled on hover */}
-          <motion.div
-            ref={frameRef}
-            style={{ rotate: animate ? rotate : 0 }}
-            className="relative"
-          >
-            <Link href={href} tabIndex={-1} aria-hidden="true" className="block">
-              <motion.div
-                initial={reduceMotion ? false : { clipPath: "inset(100% 0% 0% 0% round 20px)" }}
-                animate={
-                  frameInView || reduceMotion
-                    ? { clipPath: "inset(0% 0% 0% 0% round 20px)" }
-                    : undefined
-                }
-                transition={{ duration: 1, ease: EASE }}
-                className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border-[6px] sm:border-[8px]"
-                style={{ borderColor: theme.fg, background: theme.fg }}
-              >
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 55vw"
-                  loading={idx < 2 ? "eager" : "lazy"}
-                  className="object-cover object-top"
-                />
-              </motion.div>
-            </Link>
-            {/* Hand-written margin note */}
-            <span
-              aria-hidden="true"
-              className="font-caveat absolute -bottom-9 left-4 -rotate-3 text-xl sm:text-2xl"
-            >
-              ↑ live at {safeHost(project.websiteUrl)}
-            </span>
-          </motion.div>
-        </div>
-      </motion.article>
-  );
-}
-
-function safeHost(url: string) {
-  try {
-    return new URL(url).host.replace(/^www\./, "");
-  } catch {
-    return "the web";
-  }
-}
-
-function Ribbon({
-  row,
-  bg,
-  fg,
-  dir,
-  tilt,
-}: {
-  row: string[];
-  bg: string;
-  fg: string;
-  dir: 1 | -1;
-  tilt: number;
-}) {
-  const reduceMotion = useReducedMotion();
-  return (
-    <div
-      className="absolute left-[-5%] w-[110%] overflow-hidden py-3 sm:py-4"
-      style={{ background: bg, color: fg, transform: `rotate(${tilt}deg)` }}
+    <motion.article
+      initial={reduceMotion ? false : { opacity: 0, y: 70, rotate: rightColumn ? 3 : -3 }}
+      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ type: "spring", stiffness: 110, damping: 16, delay: rightColumn ? 0.1 : 0 }}
+      style={{ background: theme.bg, color: theme.fg }}
+      className={`relative flex flex-col overflow-hidden rounded-[26px] p-4 pb-5 sm:rounded-[32px] sm:p-6 ${
+        rightColumn ? "md:mt-20" : ""
+      }`}
     >
-      <motion.div
-        className="flex w-max gap-8 pr-8 whitespace-nowrap"
-        animate={reduceMotion ? undefined : { x: dir === 1 ? ["0%", "-50%"] : ["-50%", "0%"] }}
-        transition={{ duration: 38, ease: "linear", repeat: Infinity }}
-      >
-        {row.map((n, i) => (
-          <span key={i} className="flex items-center gap-8 text-xl font-semibold tracking-[-0.02em] uppercase sm:text-3xl">
-            {n} <span aria-hidden="true">✺</span>
-          </span>
-        ))}
-      </motion.div>
-    </div>
-  );
-}
+      {/* Top rail: index, category, timeline */}
+      <div className="flex items-center justify-between gap-3 text-[10px] font-bold tracking-[0.16em] uppercase sm:text-[11px]">
+        <span>
+          {num} / {String(total).padStart(2, "0")}
+        </span>
+        <span className="truncate">{project.tag}</span>
+        <span className="hidden sm:inline">{project.timeline}</span>
+      </div>
+      <div className="mt-3 h-[2px] w-full" style={{ background: theme.fg, opacity: 0.85 }} />
 
-/** Two crossing ribbons of project names drifting in opposite directions. */
-function NameRibbons({ names }: { names: string[] }) {
-  const row = [...names, ...names];
-  return (
-    <div aria-hidden="true" className="relative h-[150px] overflow-hidden sm:h-[190px]">
-      <div className="absolute inset-0 flex items-center">
-        <Ribbon row={row} bg="#141619" fg="#D8E66B" dir={1} tilt={-4} />
+      {/* Screenshot: fixed aspect, cropped to fill, never scaled on hover */}
+      <Link ref={frameRef} href={href} tabIndex={-1} aria-hidden="true" className="mt-4 block">
+        <motion.div
+          initial={reduceMotion ? false : { clipPath: "inset(100% 0% 0% 0% round 16px)" }}
+          animate={frameInView || reduceMotion ? { clipPath: "inset(0% 0% 0% 0% round 16px)" } : undefined}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
+          className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border-[5px] sm:border-[6px]"
+          style={{ borderColor: theme.fg, background: theme.fg }}
+        >
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 46vw"
+            loading={idx < 2 ? "eager" : "lazy"}
+            className="object-cover object-top"
+          />
+        </motion.div>
+      </Link>
+
+      {/* Words + sticker */}
+      <div className="relative mt-5 flex flex-1 items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h2 className="text-[clamp(1.9rem,3.4vw,3rem)] leading-[0.92] font-semibold tracking-[-0.045em]">
+            <Link href={href}>{project.title}</Link>
+          </h2>
+          <p className="font-caveat mt-2 text-[clamp(1.2rem,1.7vw,1.5rem)] leading-tight" style={{ color: theme.accent }}>
+            {project.tagline}
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-1.5">
+            {project.tags.map((tag, t) => (
+              <li
+                key={tag}
+                className="rounded-full border-2 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.08em] uppercase"
+                style={{ borderColor: theme.fg, transform: `rotate(${t % 2 ? 2 : -2}deg)` }}
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <SpinSticker
+          href={href}
+          label={`View ${project.title} project`}
+          bg={theme.accent}
+          fg={theme.bg}
+        />
       </div>
-      <div className="absolute inset-0 flex items-center">
-        <Ribbon row={row} bg="#F2A7C8" fg="#141619" dir={-1} tilt={3} />
-      </div>
-    </div>
+    </motion.article>
   );
 }
 
 export default function WorkShowcase({ projects }: { projects: FullProjectDetail[] }) {
-  const desktop = useIsDesktop();
-  const stackRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: stackProgress } = useScroll({
-    target: stackRef,
-    offset: ["start start", "end end"],
-  });
-
   return (
     <div className="mx-auto w-full max-w-[1360px]">
       {/* Intro */}
@@ -321,25 +172,14 @@ export default function WorkShowcase({ projects }: { projects: FullProjectDetail
         </h2>
         <p className="max-w-[340px] text-base leading-relaxed text-slate-600">
           <span className="font-caveat mr-1 text-2xl text-[#CF3F18]">{projects.length} launches,</span>
-          each one built from scratch. Scroll the stack, open any you like.
+          each one built from scratch. Open any you like.
         </p>
       </div>
 
-      <div className="-mx-4 my-8 sm:-mx-6 sm:my-10 lg:-mx-10">
-        <NameRibbons names={projects.map((p) => p.title)} />
-      </div>
-
-      {/* The stack */}
-      <div ref={stackRef} className="flex flex-col gap-6 md:gap-0">
+      {/* Two cards per row; the right column sits a little lower for rhythm */}
+      <div className="mt-10 grid grid-cols-1 items-start gap-5 sm:mt-12 md:grid-cols-2 md:gap-7 lg:gap-9">
         {projects.map((project, idx) => (
-          <ProjectSlab
-            key={project.slug}
-            project={project}
-            idx={idx}
-            total={projects.length}
-            desktop={desktop}
-            stackProgress={stackProgress}
-          />
+          <ProjectCard key={project.slug} project={project} idx={idx} total={projects.length} />
         ))}
       </div>
     </div>

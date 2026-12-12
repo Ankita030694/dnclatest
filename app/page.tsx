@@ -12,6 +12,7 @@ import NumbersSection from "./components/NumbersSection";
 import TestimonialSection from "./components/TestimonialSection";
 import Footer from "./components/Footer";
 import BlurText from "./components/BlurText";
+import ScreenCrack from "./components/ScreenCrack";
 
 const RECENT_WORK = [
   {
@@ -365,8 +366,9 @@ export default function Home() {
       const impactShakeY =
         punchActive * Math.cos(punchT * Math.PI * 4) * (1 - punchT) * 4;
 
-      const crackSpread = easeOutCubic(clamp((ap - 0.24) / 0.08, 0, 1));
-      const crackOpacity = crackSpread * contentOut;
+      // Cracks race out fast from the impact, then the last hairlines creep.
+      const crackSpread = easeOutCubic(clamp((ap - 0.235) / 0.075, 0, 1));
+      const crackOpacity = clamp(crackSpread * 8, 0, 1) * contentOut;
 
       const flightScale =
         (startScale + (1 - startScale) * logoTravel) * (1 + punchScaleBoost);
@@ -403,7 +405,7 @@ export default function Home() {
       }
       if (crackOverlayRef.current) {
         crackOverlayRef.current.style.opacity = String(crackOpacity);
-        crackOverlayRef.current.style.clipPath = `circle(${crackSpread * 98}% at 50% 50%)`;
+        crackOverlayRef.current.style.setProperty("--crack", crackSpread.toFixed(4));
       }
       if (aboutTopTextRef.current) {
         aboutTopTextRef.current.style.transform = `translate3d(0, ${aboutContentOffsetY}px, 0)`;
@@ -994,288 +996,10 @@ export default function Home() {
             <div
               ref={crackOverlayRef}
               aria-hidden="true"
-              style={{
-                opacity: 0,
-                clipPath: "circle(0% at 50% 50%)",
-              }}
-              className="pointer-events-none absolute inset-0 z-[2] will-change-[clip-path,opacity]"
+              style={{ opacity: 0 }}
+              className="pointer-events-none absolute inset-0 z-[2]"
             >
-              <svg
-                viewBox="0 0 1200 800"
-                preserveAspectRatio="xMidYMid slice"
-                className="h-full w-full"
-              >
-                <defs>
-                  <radialGradient id="impactDepth" cx="50%" cy="50%" r="45%">
-                    <stop offset="0%" stopColor="#0F172A" stopOpacity="0.11" />
-                    <stop offset="22%" stopColor="#0F172A" stopOpacity="0.04" />
-                    <stop offset="65%" stopColor="#0F172A" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-
-                {/* Subtle recessed impact shadow at center */}
-                <circle cx="600" cy="400" r="340" fill="url(#impactDepth)" />
-
-                {/* Asymmetric faceted shard planes for subtle 3D depth */}
-                <polygon
-                  points="586,386 552,326 508,292 436,222 482,195 574,312 608,374"
-                  fill="rgba(15, 23, 42, 0.032)"
-                />
-                <polygon
-                  points="618,392 688,362 778,318 814,386 734,424 646,418"
-                  fill="rgba(15, 23, 42, 0.024)"
-                />
-                <polygon
-                  points="592,414 556,482 496,568 424,522 498,448 566,404"
-                  fill="rgba(15, 23, 42, 0.036)"
-                />
-                <polygon
-                  points="622,412 664,478 726,544 652,586 604,486"
-                  fill="rgba(15, 23, 42, 0.022)"
-                />
-                <polygon
-                  points="604,378 638,298 714,224 652,188 594,296"
-                  fill="rgba(15, 23, 42, 0.028)"
-                />
-
-                {/* White bevel highlight pass (gives cracks physical glass/plaster edge depth) */}
-                <g
-                  fill="none"
-                  stroke="#FFFFFF"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeOpacity="0.9"
-                  transform="translate(1.2, 1.2)"
-                >
-                  <path
-                    d="M588 392 L566 356 L552 326 L526 308 L508 292 L468 256 L436 222 L386 188 L344 148 L272 102"
-                    strokeWidth="2.2"
-                  />
-                  <path
-                    d="M614 388 L636 348 L644 316 L674 282 L696 244 L738 202 L772 146 L818 96"
-                    strokeWidth="2"
-                  />
-                  <path
-                    d="M624 398 L664 382 L694 366 L736 352 L778 318 L842 296 L916 254 L998 228"
-                    strokeWidth="2.1"
-                  />
-                  <path
-                    d="M618 412 L658 432 L696 446 L748 474 L796 492 L866 534 L946 566 L1044 622"
-                    strokeWidth="2.3"
-                  />
-                  <path
-                    d="M594 416 L574 456 L556 482 L532 526 L496 568 L468 624 L424 686 L388 748"
-                    strokeWidth="2.1"
-                  />
-                  <path
-                    d="M578 406 L534 422 L498 448 L442 464 L388 494 L318 518 L244 562 L152 598"
-                    strokeWidth="1.9"
-                  />
-                </g>
-
-                {/* Core thick-to-thin primary fracture paths (organic irregular kinks) */}
-                <g
-                  fill="none"
-                  stroke="#0F172A"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  {/* Upper-left main fracture */}
-                  <path
-                    d="M588 392 L566 356 L552 326 L526 308 L508 292"
-                    strokeWidth="2.6"
-                    strokeOpacity="0.44"
-                  />
-                  <path
-                    d="M508 292 L468 256 L436 222 L386 188 L344 148"
-                    strokeWidth="1.6"
-                    strokeOpacity="0.32"
-                  />
-                  <path
-                    d="M344 148 L272 102 L208 58 L142 24"
-                    strokeWidth="0.75"
-                    strokeOpacity="0.18"
-                  />
-
-                  {/* Upper-right steep fracture */}
-                  <path
-                    d="M614 388 L636 348 L644 316 L674 282"
-                    strokeWidth="2.3"
-                    strokeOpacity="0.4"
-                  />
-                  <path
-                    d="M674 282 L696 244 L738 202 L772 146"
-                    strokeWidth="1.35"
-                    strokeOpacity="0.28"
-                  />
-                  <path
-                    d="M772 146 L818 96 L856 36 L892 -12"
-                    strokeWidth="0.65"
-                    strokeOpacity="0.15"
-                  />
-
-                  {/* Right-mid fracture */}
-                  <path
-                    d="M624 398 L664 382 L694 366 L736 352 L778 318"
-                    strokeWidth="2.2"
-                    strokeOpacity="0.38"
-                  />
-                  <path
-                    d="M778 318 L842 296 L916 254 L998 228 L1088 194"
-                    strokeWidth="1.15"
-                    strokeOpacity="0.24"
-                  />
-                  <path
-                    d="M1088 194 L1164 176 L1224 152"
-                    strokeWidth="0.55"
-                    strokeOpacity="0.14"
-                  />
-
-                  {/* Lower-right heavy fracture */}
-                  <path
-                    d="M618 412 L658 432 L696 446 L748 474"
-                    strokeWidth="2.7"
-                    strokeOpacity="0.45"
-                  />
-                  <path
-                    d="M748 474 L796 492 L866 534 L946 566"
-                    strokeWidth="1.5"
-                    strokeOpacity="0.3"
-                  />
-                  <path
-                    d="M946 566 L1044 622 L1132 668 L1212 718"
-                    strokeWidth="0.7"
-                    strokeOpacity="0.16"
-                  />
-
-                  {/* Lower-left deep fracture */}
-                  <path
-                    d="M594 416 L574 456 L556 482 L532 526"
-                    strokeWidth="2.4"
-                    strokeOpacity="0.42"
-                  />
-                  <path
-                    d="M532 526 L496 568 L468 624 L424 686"
-                    strokeWidth="1.35"
-                    strokeOpacity="0.28"
-                  />
-                  <path
-                    d="M424 686 L388 748 L342 812"
-                    strokeWidth="0.65"
-                    strokeOpacity="0.15"
-                  />
-
-                  {/* Left-mid fracture */}
-                  <path
-                    d="M578 406 L534 422 L498 448 L442 464"
-                    strokeWidth="2.1"
-                    strokeOpacity="0.38"
-                  />
-                  <path
-                    d="M442 464 L388 494 L318 518 L244 562"
-                    strokeWidth="1.2"
-                    strokeOpacity="0.25"
-                  />
-                  <path
-                    d="M244 562 L152 598 L68 642"
-                    strokeWidth="0.55"
-                    strokeOpacity="0.14"
-                  />
-
-                  {/* Asymmetric shorter radial cracks */}
-                  <path
-                    d="M582 396 L526 376 L468 358 L392 346 L312 316 L236 304"
-                    strokeWidth="1.35"
-                    strokeOpacity="0.28"
-                  />
-                  <path
-                    d="M608 422 L626 476 L652 522 L666 588 L698 646 L712 718"
-                    strokeWidth="1.4"
-                    strokeOpacity="0.29"
-                  />
-                  <path
-                    d="M602 380 L592 318 L598 264 L578 206 L584 146"
-                    strokeWidth="1.2"
-                    strokeOpacity="0.25"
-                  />
-
-                  {/* Crushed inner impact cluster (non-uniform core shards) */}
-                  <path
-                    d="M574 378 L602 368 L628 378 L642 404 L624 428 L592 432 L570 412 Z"
-                    strokeWidth="1.6"
-                    strokeOpacity="0.35"
-                  />
-                  <path
-                    d="M588 392 L608 404 L624 398 M602 368 L596 402 L578 406 M608 404 L618 412"
-                    strokeWidth="1.4"
-                    strokeOpacity="0.34"
-                  />
-
-                  {/* Partial staggered cross-bridges between fractures (natural glass arcs) */}
-                  <path
-                    d="M552 326 L592 318 L636 348"
-                    strokeWidth="1.1"
-                    strokeOpacity="0.26"
-                  />
-                  <path
-                    d="M674 282 L714 316 L736 352"
-                    strokeWidth="1.05"
-                    strokeOpacity="0.24"
-                  />
-                  <path
-                    d="M696 446 L664 478 L626 476"
-                    strokeWidth="1.15"
-                    strokeOpacity="0.26"
-                  />
-                  <path
-                    d="M532 526 L484 504 L442 464"
-                    strokeWidth="1.05"
-                    strokeOpacity="0.24"
-                  />
-                  <path
-                    d="M498 448 L478 402 L468 358"
-                    strokeWidth="0.95"
-                    strokeOpacity="0.22"
-                  />
-
-                  {/* Fine hairline branches & dead-end splinters */}
-                  <path
-                    d="M468 256 L474 204 L492 162"
-                    strokeWidth="0.85"
-                    strokeOpacity="0.22"
-                  />
-                  <path
-                    d="M436 222 L382 238 L334 232"
-                    strokeWidth="0.7"
-                    strokeOpacity="0.18"
-                  />
-                  <path
-                    d="M696 244 L756 248 L806 232"
-                    strokeWidth="0.8"
-                    strokeOpacity="0.2"
-                  />
-                  <path
-                    d="M778 318 L816 356 L868 372"
-                    strokeWidth="0.75"
-                    strokeOpacity="0.19"
-                  />
-                  <path
-                    d="M796 492 L812 548 L848 592"
-                    strokeWidth="0.85"
-                    strokeOpacity="0.21"
-                  />
-                  <path
-                    d="M556 482 L502 512 L464 514"
-                    strokeWidth="0.75"
-                    strokeOpacity="0.18"
-                  />
-                  <path
-                    d="M388 494 L352 454 L302 442"
-                    strokeWidth="0.7"
-                    strokeOpacity="0.17"
-                  />
-                </g>
-              </svg>
+              <ScreenCrack />
             </div>
             {/* Top-Left Headline */}
             <div
