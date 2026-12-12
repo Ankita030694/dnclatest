@@ -2,18 +2,19 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowDown01Icon,
   ArrowRight02Icon,
   StarIcon,
-  Tick02Icon,
 } from "@hugeicons/core-free-icons";
 import Navbar from "../components/Navbar";
 import BlurText from "../components/BlurText";
 import FaqSection from "../components/FaqSection";
 import TestimonialSection from "../components/TestimonialSection";
 import Footer from "../components/Footer";
+import { saveInquiryReceipt } from "../lib/inquiry-receipt";
 
 const SERVICE_OPTIONS = [
   "UI/UX Design",
@@ -62,6 +63,7 @@ const TESTIMONIALS = [
 ];
 
 export default function ContactPage() {
+  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
@@ -71,7 +73,6 @@ export default function ContactPage() {
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
-  const [submitted, setSubmitted] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
 
   useEffect(() => {
@@ -125,43 +126,7 @@ export default function ContactPage() {
                 />
               </h1>
 
-              {submitted ? (
-                <div className="mt-8 rounded-xl border border-[#DC4A20]/30 bg-[#DC4A20]/[0.06] p-7">
-                  <div className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#DC4A20] text-white">
-                    <HugeiconsIcon
-                      icon={Tick02Icon}
-                      size={18}
-                      strokeWidth={2.4}
-                    />
-                  </div>
-                  <h2 className="mt-4 text-xl font-semibold text-slate-950">
-                    Your inquiry is in our inbox.
-                  </h2>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-600">
-                    Thanks{name ? `, ${name}` : ""}! We&apos;ll review your
-                    notes for{" "}
-                    <span className="font-medium text-slate-950">
-                      {service || "your project"}
-                    </span>{" "}
-                    and reply within 24 hours.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setSubmitError("");
-                      setName("");
-                      setEmail("");
-                      setPhone("");
-                      setService("");
-                      setNotes("");
-                    }}
-                    className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-semibold tracking-[0.06em] text-slate-950 uppercase transition hover:border-slate-950"
-                  >
-                    Start another inquiry
-                  </button>
-                </div>
-              ) : (
+              {/* After a successful submit the visitor is taken to /thank-you. */}
                 <div className="mt-8">
                   <form
                     className="space-y-3"
@@ -191,7 +156,8 @@ export default function ContactPage() {
                             data.error || "Failed to send inquiry."
                           );
                         }
-                        setSubmitted(true);
+                        saveInquiryReceipt({ name, service });
+                        router.push("/thank-you");
                       } catch (err) {
                         setSubmitError(
                           err instanceof Error
@@ -334,7 +300,6 @@ export default function ContactPage() {
                     <span>Message on WhatsApp</span>
                   </a>
                 </div>
-              )}
             </div>
           </div>
 

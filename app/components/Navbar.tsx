@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -15,6 +16,7 @@ import {
   Menu01Icon,
 } from "@hugeicons/core-free-icons";
 import { Puff, Zip } from "./Doodles";
+import { saveInquiryReceipt } from "../lib/inquiry-receipt";
 
 const NAV_LINKS = [
   { label: "HOME", href: "/" },
@@ -34,6 +36,7 @@ export default function Navbar({
   isLightBg = false,
   hideLogo = false,
 }: NavbarProps) {
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [chatName, setChatName] = useState("");
@@ -42,7 +45,6 @@ export default function Navbar({
   const [chatHoneypot, setChatHoneypot] = useState("");
   const [chatSubmitting, setChatSubmitting] = useState(false);
   const [chatError, setChatError] = useState("");
-  const [submitted, setSubmitted] = useState(false);
   const [currentTime, setCurrentTime] = useState("");
 
   useEffect(() => {
@@ -125,7 +127,6 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => {
-              setSubmitted(false);
               setChatOpen(true);
             }}
             className={`group pointer-events-auto relative hidden cursor-pointer items-center gap-3.5 rounded-xl p-1.5 pl-4 shadow-[0_8px_24px_rgba(15,23,42,0.14)] transition-colors duration-300 active:scale-[0.98] lg:inline-flex ${
@@ -259,8 +260,7 @@ export default function Navbar({
                     onClick={(e) => {
                       e.preventDefault();
                       setMenuOpen(false);
-                      setSubmitted(false);
-                      setChatOpen(true);
+                              setChatOpen(true);
                     }}
                     className="inline-flex items-center justify-center text-[#263BBF] transition hover:opacity-80 lg:h-9 lg:w-9 lg:rounded-md lg:bg-[#EAEBEC] lg:hover:bg-[#DFE1E4]"
                   >
@@ -310,23 +310,7 @@ export default function Navbar({
               </button>
             </div>
 
-            {submitted ? (
-              <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-5 text-center">
-                <p className="text-sm font-semibold text-white">
-                  It&apos;s in our inbox.
-                </p>
-                <p className="mt-1 text-xs text-white/70">
-                  Grab a coffee—we&apos;ll reply with fresh ideas within 24 hours.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setChatOpen(false)}
-                  className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-slate-950"
-                >
-                  Done
-                </button>
-              </div>
-            ) : (
+            {/* After a successful submit the visitor is taken to /thank-you. */}
               <form
                 className="mt-5 flex flex-col gap-3"
                 onSubmit={async (e) => {
@@ -351,7 +335,9 @@ export default function Navbar({
                     if (!res.ok) {
                       throw new Error(data.error || "Could not send message.");
                     }
-                    setSubmitted(true);
+                    saveInquiryReceipt({ name: chatName });
+                    setChatOpen(false);
+                    router.push("/thank-you");
                     setChatName("");
                     setChatEmail("");
                     setChatMessage("");
@@ -413,7 +399,6 @@ export default function Navbar({
                   <HugeiconsIcon icon={ArrowRight02Icon} size={15} />
                 </button>
               </form>
-            )}
           </div>
         </div>
       )}
