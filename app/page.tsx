@@ -8,7 +8,6 @@ import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import Navbar from "./components/Navbar";
 import BlogsSection from "./components/BlogsSection";
 import FaqSection from "./components/FaqSection";
-import NumbersSection from "./components/NumbersSection";
 import TestimonialSection from "./components/TestimonialSection";
 import Footer from "./components/Footer";
 import BlurText from "./components/BlurText";
@@ -1170,9 +1169,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Crossing service ribbons + studio numbers */}
-      <NumbersSection />
 
       <div ref={lightSectionsRef} className="flex w-full flex-col">
         <BlogsSection />

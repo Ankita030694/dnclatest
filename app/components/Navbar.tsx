@@ -62,7 +62,7 @@ export default function Navbar({
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-4 py-4 sm:px-6 sm:py-5">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-40 bg-white/95 px-4 py-4 shadow-[0_6px_24px_rgba(15,23,42,0.08)] backdrop-blur-md transition-colors duration-300 sm:px-6 sm:py-5 lg:bg-transparent lg:shadow-none lg:backdrop-blur-none">
         <div className="relative mx-auto flex w-full max-w-[1440px] items-center justify-between">
           {/* Left: DNC Logo */}
           <Link
@@ -82,7 +82,7 @@ export default function Navbar({
               height={76}
               unoptimized
               className={`h-9 w-auto transition-all duration-300 sm:h-11 ${
-                isLightBg ? "brightness-0" : "brightness-0 invert"
+                isLightBg ? "brightness-0" : "brightness-0 lg:invert"
               }`}
             />
           </Link>

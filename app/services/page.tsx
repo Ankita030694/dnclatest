@@ -10,7 +10,7 @@ import Navbar from "../components/Navbar";
 import BlurText from "../components/BlurText";
 import FaqSection from "../components/FaqSection";
 import Footer from "../components/Footer";
-import NumbersSection from "../components/NumbersSection";
+
 import ServicesHero from "../components/ServicesHero";
 import { type ServiceDetail, SERVICES_DATA } from "../lib/services";
 
@@ -121,7 +121,7 @@ function ServiceCard({ service, idx }: { service: ServiceDetail; idx: number }) 
 }
 
 export default function ServicesPage() {
-  const whiteSheetRef = useRef<HTMLDivElement>(null);
+  const whiteSheetRef = useRef<HTMLElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
   const serviceCardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -175,14 +175,12 @@ export default function ServicesPage() {
         }
       />
 
-      {/* Studio numbers (shared with the homepage). The top padding leaves white
-          space for the hero's wavy drip edge to hang over. */}
-      <div ref={whiteSheetRef} className="pt-[80px] sm:pt-[95px] lg:pt-[105px]">
-        <NumbersSection showRibbons={false} backdrop="#FFFFFF" />
-      </div>
-
-      {/* Services Spotlight: hover (desktop) or tap (mobile) a service to see its card */}
-      <section className="relative mt-[15px] mb-[15px] w-full bg-white">
+      {/* Services Spotlight: hover (desktop) or tap (mobile) a service to see its card.
+          The top padding leaves white space for the hero's wavy drip edge to hang over. */}
+      <section
+        ref={whiteSheetRef}
+        className="relative mt-[15px] mb-[15px] w-full bg-white pt-[80px] sm:pt-[95px] lg:pt-[105px]"
+      >
         <div
           ref={spotlightRef}
           className="relative flex w-full flex-col items-center overflow-hidden bg-white px-4 pt-14 pb-10 sm:px-8 md:h-screen md:min-h-[640px] md:justify-between md:pt-28 md:pb-12"
