@@ -24,7 +24,6 @@ const NAV_LINKS = [
   { label: "SERVICES", href: "/services" },
   { label: "BLOG", href: "/blogs" },
   { label: "ABOUT", href: "/about" },
-  { label: "CONTACT", href: "/contact" },
 ];
 
 interface NavbarProps {
@@ -124,11 +123,8 @@ export default function Navbar({
           </button>
 
           {/* Right (Desktop only): "Have a chat" CTA Pill (white on sky -> black on white) */}
-          <button
-            type="button"
-            onClick={() => {
-              setChatOpen(true);
-            }}
+          <Link
+            href="/contact"
             className={`group pointer-events-auto relative hidden cursor-pointer items-center gap-3.5 rounded-xl p-1.5 pl-4 shadow-[0_8px_24px_rgba(15,23,42,0.14)] transition-colors duration-300 active:scale-[0.98] lg:inline-flex ${
               isLightBg
                 ? "bg-[#141619] text-white hover:bg-black"
@@ -160,7 +156,7 @@ export default function Navbar({
                 strokeWidth={2}
               />
             </span>
-          </button>
+          </Link>
         </div>
       </header>
 
