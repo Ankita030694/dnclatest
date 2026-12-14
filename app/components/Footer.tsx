@@ -6,21 +6,21 @@ import { motion } from "motion/react";
 import BlurText from "./BlurText";
 import { Blocky, Moss, Noodle, Puff, Sunny, Zip } from "./Doodles";
 
-// The doodle crew lined up along the footer floor. Heights are phone / desktop;
+// The doodle crew sits on top of the "DESIGNN" line of the wordmark. Heights
+// are in em of the wordmark's font size, so the crew scales with the text;
 // `ratio` is each creature's viewBox width / height so its box fits it exactly.
 const CREW: {
   key: string;
   Creature: ComponentType<{ className?: string; delay?: number }>;
   ratio: string;
   size: string;
-  hideOnPhone?: boolean;
 }[] = [
-  { key: "moss", Creature: Moss, ratio: "120 / 130", size: "h-[68px] sm:h-[108px]" },
-  { key: "noodle", Creature: Noodle, ratio: "120 / 170", size: "h-[104px] sm:h-[160px]" },
-  { key: "puff", Creature: Puff, ratio: "1 / 1", size: "h-[66px] sm:h-[104px]" },
-  { key: "blocky", Creature: Blocky, ratio: "120 / 130", size: "h-[74px] sm:h-[116px]" },
-  { key: "zip", Creature: Zip, ratio: "1 / 1", size: "h-[58px] sm:h-[88px]", hideOnPhone: true },
-  { key: "sunny", Creature: Sunny, ratio: "1 / 1", size: "h-[52px] sm:h-[80px]" },
+  { key: "moss", Creature: Moss, ratio: "120 / 130", size: "h-[0.63em]" },
+  { key: "noodle", Creature: Noodle, ratio: "120 / 170", size: "h-[0.93em]" },
+  { key: "puff", Creature: Puff, ratio: "1 / 1", size: "h-[0.6em]" },
+  { key: "blocky", Creature: Blocky, ratio: "120 / 130", size: "h-[0.67em]" },
+  { key: "zip", Creature: Zip, ratio: "1 / 1", size: "h-[0.51em]" },
+  { key: "sunny", Creature: Sunny, ratio: "1 / 1", size: "h-[0.47em]" },
 ];
 
 const HELPFUL_LINKS = [
@@ -58,8 +58,35 @@ export default function Footer() {
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pt-14 pb-8 sm:px-8 sm:pt-16 lg:px-12 lg:pt-18 lg:pb-10">
         {/* Main Split Row */}
         <div className="flex flex-col justify-between gap-12 lg:flex-row lg:items-start">
-          {/* Left: Giant Stacked Brand Wordmark */}
-          <h2 className="text-[clamp(3.75rem,12.5vw,10.75rem)] leading-[0.87] font-semibold tracking-[-0.045em] text-white uppercase select-none">
+          {/* Left: Giant Stacked Brand Wordmark, with the doodle crew standing on "DESIGNN" */}
+          <div className="relative mt-[0.95em] w-fit lg:mt-[calc(0.86em+12px)] text-[clamp(3.75rem,12.5vw,10.75rem)]">
+          {/* The wrapper is as wide as "DESIGNN" (the widest line), so the crew
+              spreads across that word. Its bottom sits on the cap line: with
+              Inter at leading 0.87 the capitals start ~0.07em below the line top.
+              Hover or tap a doodle to make it hop. */}
+          <div className="absolute right-0 bottom-[calc(100%-0.07em)] left-0 flex items-end justify-between px-[0.04em]">
+            {CREW.map(({ key, Creature, ratio, size }, i) => (
+              <motion.div
+                key={key}
+                className={`relative ${size}`}
+                style={{ aspectRatio: ratio }}
+                whileHover={{ y: -18 }}
+                whileTap={{ y: -18 }}
+                transition={{ type: "spring", stiffness: 420, damping: 11 }}
+              >
+                {key === "puff" && (
+                  <Link
+                    href="/contact"
+                    className="font-caveat absolute bottom-full left-1/2 z-10 mb-1.5 -translate-x-1/2 -rotate-6 rounded-2xl rounded-bl-none bg-white px-2.5 py-0.5 text-sm leading-none whitespace-nowrap text-[#141619] sm:mb-2 sm:px-3 sm:py-1 sm:text-xl"
+                  >
+                    say hi!
+                  </Link>
+                )}
+                <Creature delay={i * 0.35} className="h-full w-full" />
+              </motion.div>
+            ))}
+          </div>
+          <h2 className="leading-[0.87] font-semibold tracking-[-0.045em] text-white uppercase select-none">
             <BlurText
               as="span"
               text="DESIGNN"
@@ -105,6 +132,7 @@ export default function Footer() {
               </sup>
             </span>
           </h2>
+          </div>
 
           {/* Right: Cream Info Card with Blue Looping Scribble, and a bug sitting on top */}
           <div className="relative w-full max-w-[380px] shrink-0 lg:mt-3 lg:w-[360px]">
@@ -171,32 +199,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* The doodle crew, standing on the footer floor. Hover or tap one to make it hop. */}
-        <div className="mt-16 flex items-end justify-center gap-2.5 border-b-2 border-white/20 sm:mt-20 sm:gap-6 lg:justify-end lg:gap-8">
-          {CREW.map(({ key, Creature, ratio, size, hideOnPhone }, i) => (
-            <motion.div
-              key={key}
-              className={`relative ${size} ${hideOnPhone ? "hidden sm:block" : ""}`}
-              style={{ aspectRatio: ratio }}
-              whileHover={{ y: -18 }}
-              whileTap={{ y: -18 }}
-              transition={{ type: "spring", stiffness: 420, damping: 11 }}
-            >
-              {key === "puff" && (
-                <Link
-                  href="/contact"
-                  className="font-caveat absolute -top-11 left-1/2 z-10 -translate-x-1/2 -rotate-6 rounded-2xl rounded-bl-none bg-white px-3 py-1 text-lg leading-none whitespace-nowrap text-[#141619] sm:-top-12 sm:text-xl"
-                >
-                  say hi!
-                </Link>
-              )}
-              <Creature delay={i * 0.35} className="h-full w-full" />
-            </motion.div>
-          ))}
-        </div>
-
         {/* Bottom Copyright Row */}
-        <div className="mt-6 flex flex-col gap-3 pt-4 text-xs text-white/45 sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/15 pt-4 text-xs text-white/45 sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <p>© 2026 DesignnCode Studio. Crafted with obsession &amp; soul.</p>
             <Link

@@ -215,7 +215,7 @@ export default function TestimonialSection({
     <MotionConfig reducedMotion="user">
       <section
         aria-label="Client testimonials"
-        className="relative w-full overflow-hidden bg-[#FFFFFF] py-16 text-slate-950 sm:py-20"
+        className="relative w-full overflow-hidden bg-[#FFFFFF] pt-16 pb-8 text-slate-950 sm:pt-20 sm:pb-10"
       >
         <h2 className="px-4 text-center text-[clamp(2rem,4vw,3.15rem)] leading-[1.06] font-semibold tracking-[-0.035em]">
           {titleLines.map((line) => (

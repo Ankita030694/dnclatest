@@ -433,12 +433,12 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <div className="relative z-20 mt-[15px] mb-[15px]">
+      <div className="relative z-20 mt-[15px] mb-[8px]">
         <TestimonialSection />
       </div>
 
       <div className="relative z-20">
-        <FaqSection />
+        <FaqSection tightTop />
       </div>
 
       <Footer />

@@ -47,6 +47,10 @@ interface PinwheelCard {
   fanRotate: number;
   fanScale: number;
   inInitialFan: boolean;
+  /** Live site the card links to; cards without one are not clickable. */
+  url?: string;
+  /** Accessible name for the link. */
+  name?: string;
 }
 
 const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
@@ -55,6 +59,8 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
     views: "3.4× ROI",
     image: "/hero%20copy/annapurna.png",
     imageClassName: "object-center",
+    url: "https://annapurnastory.com/",
+    name: "Annapurna Story",
     fanX: -0.15,
     fanY: 0.04,
     fanRotate: 6,
@@ -66,6 +72,8 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
     views: "4× CSSDA",
     image: "/hero%20copy/credsettle.png",
     imageClassName: "object-center",
+    // TODO: add CredSettle's live URL
+    name: "CredSettle",
     fanX: -0.185,
     fanY: 0.055,
     fanRotate: -2,
@@ -77,6 +85,8 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
     views: "99 Score",
     image: "/hero%20copy/sexsea.png",
     imageClassName: "object-center",
+    // TODO: add SexSea's live URL
+    name: "SexSea",
     fanX: -0.22,
     fanY: 0.07,
     fanRotate: -8,
@@ -88,6 +98,8 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
     views: "100+ Live",
     image: "/hero%20copy/slay.png",
     imageClassName: "object-center",
+    url: "https://www.slaystrategy.com/",
+    name: "Slay Strategy",
     fanX: -0.255,
     fanY: 0.085,
     fanRotate: -14,
@@ -221,6 +233,11 @@ export default function Home() {
   const pinwheelCenterRef = useRef<HTMLDivElement>(null);
   const heroLayerRef = useRef<HTMLDivElement>(null);
   const pinwheelCardRefs = useRef<Array<HTMLDivElement | null>>([]);
+  // Hover/focus lift for the hero fan cards: 1 = hovered, 0 = resting. The
+  // scroll loop eases each card toward its target, so the lift and the
+  // stacking switch animate smoothly instead of snapping.
+  const cardHoverTargetRef = useRef<number[]>(HERO_PINWHEEL_CARDS.map(() => 0));
+  const kickLoopRef = useRef<() => void>(() => {});
 
   const logoFlightRef = useRef<HTMLDivElement>(null);
   const logoDarkRef = useRef<HTMLImageElement>(null);
@@ -241,6 +258,11 @@ export default function Home() {
     let lastMobile = window.innerWidth < 1024;
     const targets = { hero: 0, about: 0 };
     const current = { hero: 0, about: 0 };
+    const hoverTargets = cardHoverTargetRef.current;
+    const hoverCurrent = HERO_PINWHEEL_CARDS.map(() => 0);
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const m: LayoutMetrics = {
       vw: window.innerWidth || 1440,
       vh: window.innerHeight || 900,
@@ -283,14 +305,22 @@ export default function Home() {
 
       const pinwheelCenterX = mobile ? 0 : Math.min(m.vw * 0.21, 310);
       const pinwheelCenterY = mobile ? 96 : 18;
-      const pinwheelRadius = mobile ? 98 : 162;
+      // The ring's inner hole must always clear the "100+ LAUNCHES" badge, so
+      // derive the radius from the card height and badge size per breakpoint
+      // (these mirror the Tailwind h-* classes on the cards and the badge).
+      // From tablet width up, the whole ring (cards and spacing) is drawn 15%
+      // larger than its base size; phones keep the base size so it fits.
+      const PINWHEEL_SIZE = m.vw >= 640 ? 1.15 : 1;
+      const pinwheelEndScale = (mobile ? 0.46 : 0.43) * PINWHEEL_SIZE;
+      const cardHeight = m.vw >= 1024 ? 399 : m.vw >= 640 ? 245 : 210;
+      const badgeHalf = m.vw >= 640 ? 64 : 56;
+      const pinwheelRadius = Math.max(
+        (mobile ? 98 : 162) * PINWHEEL_SIZE,
+        (cardHeight * pinwheelEndScale) / 2 + badgeHalf + 10,
+      );
 
       if (pinwheelUiRef.current) {
         pinwheelUiRef.current.style.opacity = String(pinwheelUiOpacity);
-      }
-      if (pinwheelCenterRef.current) {
-        pinwheelCenterRef.current.style.opacity = String(pinwheelUiOpacity);
-        pinwheelCenterRef.current.style.transform = `translate3d(${pinwheelCenterX}px, ${pinwheelCenterY}px, 0)`;
       }
       if (heroLayerRef.current) {
         heroLayerRef.current.style.transform = `translate3d(0, ${-heroExit * 124}vh, 0)`;
@@ -298,6 +328,10 @@ export default function Home() {
           heroExit > 0.45 ? "none" : "auto";
       }
 
+      // Track the cards' centroid so the badge sits in the middle of the ring
+      // at every step of the morph, not only once the ring is complete.
+      let sumX = 0;
+      let sumY = 0;
       for (let idx = 0; idx < HERO_PINWHEEL_CARDS.length; idx++) {
         const el = pinwheelCardRefs.current[idx];
         if (!el) continue;
@@ -314,15 +348,40 @@ export default function Home() {
 
         const tx = startX + (endX - startX) * morphT;
         const ty = startY + (endY - startY) * morphT;
-        const rot = card.fanRotate + (spokeDeg - card.fanRotate) * morphT;
-        const endScale = mobile ? 0.46 : 0.43;
-        const sc = card.fanScale + (endScale - card.fanScale) * morphT;
+        sumX += tx;
+        sumY += ty;
+
+        // Hover lift: only while the hero fan is showing, fading out as it morphs.
+        const lift = card.inInitialFan ? hoverCurrent[idx] * (1 - morphT) : 0;
+        const rot =
+          (card.fanRotate + (spokeDeg - card.fanRotate) * morphT) *
+          (1 - 0.4 * lift);
+        const sc = card.fanScale + (pinwheelEndScale - card.fanScale) * morphT;
         const opacity = card.inInitialFan
           ? 1
           : smootherstep(clamp((morphT - 0.14) / 0.42, 0, 1));
 
-        el.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${sc})`;
+        el.style.transform = `translate3d(${tx}px, ${ty - 18 * lift}px, 0) rotate(${rot}deg) scale(${sc * (1 + 0.05 * lift)})`;
+        // The hovered card goes to the top at once; a card being left stays
+        // above the rest (but under the new one) until it has settled back.
+        const baseZ = card.inInitialFan ? 20 - idx : 10 + idx;
+        el.style.zIndex = String(
+          hoverTargets[idx] > 0 ? 40 : hoverCurrent[idx] > 0.04 ? 30 : baseZ,
+        );
         el.style.opacity = String(opacity);
+        // The fan cards are interactive only while the hero is on screen.
+        const interactive = card.inInitialFan && heroExit < 0.45;
+        el.style.pointerEvents = interactive ? "auto" : "none";
+        // Scrolling away can skip pointerleave, so drop any stale hover here.
+        if (!interactive) hoverTargets[idx] = 0;
+      }
+
+      if (pinwheelCenterRef.current) {
+        const count = HERO_PINWHEEL_CARDS.length;
+        const badgeX = count ? sumX / count : pinwheelCenterX;
+        const badgeY = count ? sumY / count : pinwheelCenterY;
+        pinwheelCenterRef.current.style.opacity = String(pinwheelUiOpacity);
+        pinwheelCenterRef.current.style.transform = `translate3d(${badgeX}px, ${badgeY}px, 0)`;
       }
 
       const inRatio = smootherstep(clamp(ap / 0.28, 0, 1));
@@ -438,6 +497,17 @@ export default function Home() {
       current.hero += (targets.hero - current.hero) * alpha;
       current.about += (targets.about - current.about) * alpha;
 
+      const hoverAlpha = reduceMotion ? 1 : 1 - Math.exp(-10 * dt);
+      let hoverDone = true;
+      for (let i = 0; i < hoverCurrent.length; i++) {
+        hoverCurrent[i] += (hoverTargets[i] - hoverCurrent[i]) * hoverAlpha;
+        if (Math.abs(hoverTargets[i] - hoverCurrent[i]) < 0.002) {
+          hoverCurrent[i] = hoverTargets[i];
+        } else {
+          hoverDone = false;
+        }
+      }
+
       const heroDone = Math.abs(targets.hero - current.hero) < 0.00025;
       const aboutDone = Math.abs(targets.about - current.about) < 0.00025;
 
@@ -446,7 +516,7 @@ export default function Home() {
 
       applyFrame();
 
-      if (!heroDone || !aboutDone) {
+      if (!heroDone || !aboutDone || !hoverDone) {
         rafId = window.requestAnimationFrame(tick);
       } else {
         rafId = 0;
@@ -491,6 +561,7 @@ export default function Home() {
       applyFrame();
     };
 
+    kickLoopRef.current = kickLoop;
     setIsMobile(lastMobile);
     updateMetrics();
     window.addEventListener("scroll", kickLoop, { passive: true });
@@ -509,6 +580,11 @@ export default function Home() {
   const orderedCards = RECENT_WORK.map(
     (_, idx) => RECENT_WORK[(activeCard + idx) % RECENT_WORK.length],
   );
+
+  const setCardHover = (idx: number, hovered: boolean) => {
+    cardHoverTargetRef.current[idx] = hovered ? 1 : 0;
+    kickLoopRef.current();
+  };
 
   return (
     <main className="flex flex-1 flex-col bg-white">
@@ -585,7 +661,7 @@ export default function Home() {
                 <span className="text-base leading-none font-semibold tracking-tight text-[#163828] uppercase sm:text-xl">
                   100+
                 </span>
-                <span className="mt-1 text-[9px] leading-none font-semibold tracking-[0.1em] text-[#163828]/70 uppercase sm:text-[10px]">
+                <span className="mt-1 -mr-[0.1em] text-[9px] leading-none font-semibold tracking-[0.1em] text-[#163828]/70 uppercase sm:text-[10px]">
                   LAUNCHES
                 </span>
               </div>
@@ -900,7 +976,19 @@ export default function Home() {
                     opacity: card.inInitialFan ? 1 : 0,
                     zIndex: card.inInitialFan ? 20 - idx : 10 + idx,
                   }}
-                  className="absolute h-[210px] w-[154px] overflow-hidden rounded-2xl border-[5px] border-white bg-slate-950 shadow-[0_22px_50px_rgba(15,23,42,0.22)] will-change-[transform,opacity] sm:h-[245px] sm:w-[180px] lg:h-[399px] lg:w-[291px]"
+                  onPointerEnter={
+                    card.inInitialFan ? () => setCardHover(idx, true) : undefined
+                  }
+                  onPointerLeave={
+                    card.inInitialFan ? () => setCardHover(idx, false) : undefined
+                  }
+                  onFocus={
+                    card.inInitialFan ? () => setCardHover(idx, true) : undefined
+                  }
+                  onBlur={
+                    card.inInitialFan ? () => setCardHover(idx, false) : undefined
+                  }
+                  className="absolute h-[210px] w-[154px] overflow-hidden rounded-2xl border-[5px] border-white bg-slate-950 shadow-[0_22px_50px_rgba(15,23,42,0.22)] transition-shadow duration-500 ease-out will-change-[transform,opacity] hover:shadow-[0_34px_70px_rgba(15,23,42,0.34)] sm:h-[245px] sm:w-[180px] lg:h-[399px] lg:w-[291px]"
                 >
                   <Image
                     src={card.image}
@@ -921,6 +1009,15 @@ export default function Home() {
                       {card.views}
                     </span>
                   </div>
+                  {card.url && (
+                    <a
+                      href={card.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${card.name ?? "project"} website (opens in a new tab)`}
+                      className="absolute inset-0 z-20 cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+                    />
+                  )}
                 </div>
             ))}
           </div>
@@ -1173,12 +1270,12 @@ export default function Home() {
       <div ref={lightSectionsRef} className="flex w-full flex-col">
         <BlogsSection />
 
-        <div className="relative z-20 mt-[15px] mb-[15px]">
+        <div className="relative z-20 mt-[15px] mb-[8px]">
           <TestimonialSection />
         </div>
 
-        <div className="relative z-20 mt-[15px] mb-[15px]">
-          <FaqSection />
+        <div className="relative z-20 mt-[8px] mb-[15px]">
+          <FaqSection tightTop />
         </div>
       </div>
 

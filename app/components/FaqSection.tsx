@@ -154,11 +154,14 @@ function PeekingBear({ duckKey, show }: { duckKey: number; show: boolean }) {
 interface FaqSectionProps {
   title?: string;
   items?: FaqItem[];
+  /** Halves the space above the section, for when it directly follows the testimonials. */
+  tightTop?: boolean;
 }
 
 export default function FaqSection({
   title = "FAQs",
   items = DEFAULT_FAQS,
+  tightTop = false,
 }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [duckKey, setDuckKey] = useState(0);
@@ -173,10 +176,16 @@ export default function FaqSection({
   };
 
   return (
-    <section className="mt-[15px] mb-[15px] w-full overflow-x-clip bg-white px-4 py-12 text-slate-950 sm:px-6 sm:py-16 lg:px-10">
+    <section
+      className={`mb-[15px] w-full overflow-x-clip bg-white px-4 pb-12 text-slate-950 sm:px-6 sm:pb-16 lg:px-10 ${
+        tightTop ? "mt-[8px] pt-6 sm:pt-8" : "mt-[15px] pt-12 sm:pt-16"
+      }`}
+    >
       <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-x-14 gap-y-2 lg:grid-cols-[0.8fr_1.5fr]">
         {/* Heading + contact prompt (stays in view while the stack scrolls) */}
-        <div className="lg:sticky lg:top-28 lg:self-start lg:pt-[96px]">
+        <div
+          className={`lg:sticky lg:top-28 lg:self-start ${tightTop ? "lg:pt-[48px]" : "lg:pt-[96px]"}`}
+        >
           <h2 className="text-[clamp(2rem,4.4vw,3.65rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-slate-950">
             <BlurText
               as="span"
@@ -198,7 +207,10 @@ export default function FaqSection({
         </div>
 
         {/* Overlapping stack of white cards */}
-        <div ref={stackRef} className="relative pt-[84px] sm:pt-[96px]">
+        <div
+          ref={stackRef}
+          className={`relative pt-[84px] sm:pt-[96px] ${tightTop ? "lg:pt-[48px]" : ""}`}
+        >
           <PeekingBear duckKey={duckKey} show={inView} />
 
           {items.map((item, idx) => {

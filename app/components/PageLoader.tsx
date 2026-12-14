@@ -2,28 +2,27 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
+import GraffitiLoader from "./GraffitiLoader";
+
+/** Long enough for all four stickers to land once (4 x 420ms). */
+const MIN_VISIBLE_MS = 1700;
+/** Matches the loader's slide-away transition. */
+const EXIT_MS = 650;
 
 export default function PageLoader() {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");
-  const [fading, setFading] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [visible, setVisible] = useState(!isAdmin);
 
   useEffect(() => {
-    if (isAdmin) {
-      setVisible(false);
-      return;
-    }
-    let minTimer = 0;
+    // Admin pages never show the loader (see the render below).
+    if (isAdmin) return;
     let hideTimer = 0;
-
-    minTimer = window.setTimeout(() => {
-      setFading(true);
-      hideTimer = window.setTimeout(() => {
-        setVisible(false);
-      }, 300);
-    }, 450);
+    const minTimer = window.setTimeout(() => {
+      setLeaving(true);
+      hideTimer = window.setTimeout(() => setVisible(false), EXIT_MS);
+    }, MIN_VISIBLE_MS);
 
     return () => {
       window.clearTimeout(minTimer);
@@ -33,23 +32,5 @@ export default function PageLoader() {
 
   if (isAdmin || !visible) return null;
 
-  return (
-    <div
-      aria-busy="true"
-      aria-label="Loading page"
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-white transition-opacity duration-300 ease-out ${
-        fading ? "pointer-events-none opacity-0" : "opacity-100"
-      }`}
-    >
-      <Image
-        src="/Loading.gif"
-        alt="Loading DesignnCode Studio"
-        width={200}
-        height={200}
-        unoptimized
-        loading="eager"
-        className="h-40 w-40 object-contain sm:h-[200px] sm:w-[200px]"
-      />
-    </div>
-  );
+  return <GraffitiLoader leaving={leaving} />;
 }

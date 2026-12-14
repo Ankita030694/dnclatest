@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Caveat, Inter } from "next/font/google";
+import { Caveat, Inter, Shrikhand } from "next/font/google";
 import "./globals.css";
 import PageLoader from "./components/PageLoader";
 import { AuthProvider } from "./components/AuthProvider";
@@ -18,6 +18,15 @@ const caveat = Caveat({
   variable: "--font-caveat",
 });
 
+// Chunky retro display face for the graffiti loader stickers. "block" so the
+// stickers never flash in a fallback font while it loads.
+const shrikhand = Shrikhand({
+  subsets: ["latin"],
+  weight: "400",
+  display: "block",
+  variable: "--font-shrikhand",
+});
+
 export const metadata: Metadata = {
   title: "DesignnCode Studio — Where Brands Come Alive",
   description:
@@ -29,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.className} ${inter.variable} ${caveat.variable} h-full antialiased`}
+      className={`${inter.className} ${inter.variable} ${caveat.variable} ${shrikhand.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning
