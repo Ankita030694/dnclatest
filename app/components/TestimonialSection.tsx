@@ -217,20 +217,6 @@ export default function TestimonialSection({
         aria-label="Client testimonials"
         className="relative w-full overflow-hidden bg-[#FFFFFF] py-16 text-slate-950 sm:py-20"
       >
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.6, ease: EASE_OUT }}
-          className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border border-slate-950/10 bg-white px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-slate-700 uppercase shadow-[0_1px_2px_rgba(15,23,42,0.06)]"
-        >
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#DC4A20] opacity-60 motion-reduce:hidden" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#DC4A20]" />
-          </span>
-          Client stories
-        </motion.p>
-
         <h2 className="px-4 text-center text-[clamp(2rem,4vw,3.15rem)] leading-[1.06] font-semibold tracking-[-0.035em]">
           {titleLines.map((line) => (
             <BlurText

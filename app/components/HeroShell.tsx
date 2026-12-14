@@ -183,7 +183,7 @@ interface HeroShellProps extends PageHeroProps {
   glow: string;
   /** Text colour: "light" (white, for dark backgrounds) or "dark" (for pale backgrounds). */
   ink?: "light" | "dark";
-  eyebrow: string;
+  eyebrow?: string;
   /** Accessible headline; `headline` is the decorated visual version. */
   title: string;
   headline: ReactNode;
@@ -305,7 +305,6 @@ export default function HeroShell({
 
         const intro = gsap
           .timeline({ delay: 0.3, defaults: { ease: "power4.out" } })
-          .from(".hero-eyebrow", { y: -16, autoAlpha: 0, duration: 0.6 })
           .from(
             split.chars,
             {
@@ -473,20 +472,6 @@ export default function HeroShell({
           style={{ x: copyX, y: copyY }}
           className="mx-auto flex max-w-[1120px] flex-col items-center text-center"
         >
-          <div className="hero-eyebrow mb-4 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] uppercase sm:text-xs">
-            <motion.svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              animate={{ rotate: [0, 180, 360], scale: [1, 1.18, 1] }}
-              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-              className="h-3.5 w-3.5 text-(--hero-accent)"
-              fill="currentColor"
-            >
-              <path d="M12 0 L14.8 9.2 L24 12 L14.8 14.8 L12 24 L9.2 14.8 L0 12 L9.2 9.2 Z" />
-            </motion.svg>
-            <span>{eyebrow}</span>
-          </div>
-
           <h1
             aria-label={title}
             className="text-[clamp(2.3rem,min(5.4vw,8.4svh),4.5rem)] leading-[0.93] font-semibold tracking-[-0.045em] uppercase select-none"

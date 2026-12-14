@@ -161,7 +161,6 @@ export default function MascotHero({
 
       <div className="mh-inner">
         <div className="mh-copy">
-          <span className="mh-badge">{badge}</span>
           <h1 id={titleId} className="mh-title font-semibold">
             <BlurText
               as="span"

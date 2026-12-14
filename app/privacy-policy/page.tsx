@@ -37,11 +37,7 @@ export default function PrivacyPolicyPage() {
       <Navbar isLightBg />
 
       <section className="mx-auto mt-[15px] mb-[15px] w-full max-w-[1040px] px-4 pt-28 pb-10 sm:px-6 sm:pt-32 sm:pb-12 lg:px-10">
-        <span className="inline-flex items-center rounded-md bg-[#F3F1EC] px-2.5 py-1 text-[11px] font-medium tracking-[0.08em] text-slate-700 uppercase">
-          Last updated · December 2026
-        </span>
-
-        <h1 className="mt-4 text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-slate-950 uppercase">
+        <h1 className="text-[clamp(2.25rem,5vw,4rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-slate-950 uppercase">
           <BlurText
             as="span"
             text="Privacy Policy"

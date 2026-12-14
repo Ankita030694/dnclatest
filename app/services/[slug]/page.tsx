@@ -44,11 +44,7 @@ async function ServiceDetailContent({
       <div className="mt-10 grid grid-cols-1 gap-10 sm:mt-14 lg:grid-cols-12 lg:gap-14">
         {/* Left Sticky Header Column */}
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-          <span className="inline-flex items-center rounded-md bg-[#F3F1EC] px-2.5 py-1 text-[11px] font-medium tracking-[0.08em] text-slate-700 uppercase">
-            {service.num} · {service.timeline}
-          </span>
-
-          <h1 className="mt-4 text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-[#263BBF] uppercase">
+          <h1 className="text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-[#263BBF] uppercase">
             <BlurText
               as="span"
               text={service.title}
