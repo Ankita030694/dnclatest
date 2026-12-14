@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import BlurText from "./BlurText";
+import { SITE_LINKS } from "../lib/navigation";
 import { Blocky, Moss, Noodle, Puff, Sunny, Zip } from "./Doodles";
 
 // The doodle crew sits on top of the "DESIGNN" line of the wordmark. Heights
@@ -23,13 +24,22 @@ const CREW: {
   { key: "sunny", Creature: Sunny, ratio: "1 / 1", size: "h-[0.47em]" },
 ];
 
-const HELPFUL_LINKS = [
-  { label: "Work", href: "/work" },
-  { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
-  { label: "Blog", href: "/blogs" },
-  { label: "Contact", href: "/contact" },
+// A second crew standing on the footer's top edge, where the black section starts.
+// Positions are left offsets across the footer; heights are phone / desktop.
+const EDGE_CREW: {
+  key: string;
+  Creature: ComponentType<{ className?: string; delay?: number }>;
+  ratio: string;
+  place: string;
+}[] = [
+  { key: "blocky", Creature: Blocky, ratio: "120 / 130", place: "left-[6%] h-[48px] sm:h-[66px]" },
+  { key: "sunny", Creature: Sunny, ratio: "1 / 1", place: "left-[31%] h-[40px] sm:h-[52px]" },
+  // Moss rather than Noodle here: Noodle's white eye vanishes against the white page above.
+  { key: "moss", Creature: Moss, ratio: "120 / 130", place: "left-[57%] h-[56px] sm:h-[76px]" },
+  { key: "puff", Creature: Puff, ratio: "1 / 1", place: "left-[82%] h-[46px] sm:h-[62px]" },
 ];
+
+const HELPFUL_LINKS = SITE_LINKS;
 
 const SOCIAL_LINKS = [
   { label: "Youtube", href: "https://youtube.com" },
@@ -39,7 +49,24 @@ const SOCIAL_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="relative z-20 mt-[15px] w-full overflow-hidden bg-[#111214] text-white">
+    // Clipped sideways only, so the edge crew can stand up above the top edge.
+    <footer className="relative z-20 mt-[15px] w-full overflow-x-clip bg-[#111214] text-white">
+      {/* Doodles standing on the top edge of the black section; hover or tap to make one hop */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-full">
+        {EDGE_CREW.map(({ key, Creature, ratio, place }, i) => (
+          <motion.div
+            key={key}
+            className={`pointer-events-auto absolute bottom-0 ${place}`}
+            style={{ aspectRatio: ratio }}
+            whileHover={{ y: -14 }}
+            whileTap={{ y: -14 }}
+            transition={{ type: "spring", stiffness: 420, damping: 11 }}
+          >
+            <Creature delay={0.2 + i * 0.45} className="h-full w-full" />
+          </motion.div>
+        ))}
+      </div>
+
       {/* Subtle Dotted Swirl Texture */}
       <div
         aria-hidden="true"
@@ -113,24 +140,6 @@ export default function Footer() {
               blur={10}
               distance={40}
             />
-            <span className="flex items-start">
-              <BlurText
-                as="span"
-                text="STUDIO"
-                effect="blur"
-                animateBy="letters"
-                direction="top"
-                staggerFrom="start"
-                trigger="view"
-                delay={75}
-                stepDuration={0.35}
-                blur={10}
-                distance={40}
-              />
-              <sup className="mt-[0.14em] ml-1.5 text-[0.38em] leading-none font-semibold tracking-tight">
-                TM
-              </sup>
-            </span>
           </h2>
           </div>
 

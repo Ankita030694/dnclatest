@@ -16,16 +16,11 @@ import {
   type CSSProperties,
 } from "react";
 import BlurText from "./BlurText";
+import { Blocky, Moss, Puff, Sunny, Zip } from "./Doodles";
+import { PopSticker, ShipItSticker } from "./GraffitiStickers";
+import { TESTIMONIALS, type Testimonial } from "../lib/testimonials";
 
-export interface Testimonial {
-  quote: string;
-  author: string;
-  role: string;
-  image: string;
-  website?: string;
-  /** Brand colour used for the card's glow and accents. */
-  accent?: string;
-}
+export type { Testimonial };
 
 export interface TestimonialStat {
   figure: string;
@@ -33,59 +28,39 @@ export interface TestimonialStat {
   label: string;
 }
 
-const BRAND_ACCENT = "#DC4A20";
-
-const DEFAULT_TESTIMONIALS: Testimonial[] = [
-  {
-    quote:
-      "They turned decades of industrial machinery expertise into a sharp, modern digital flagship.",
-    author: "Mehul Chawla",
-    role: "Founder, Xcel Stiro",
-    image: "/Xcel%20logo%20image%202.webp",
-    website: "https://www.xcelstiro.com",
-    accent: "#E0532B",
-  },
-  {
-    quote:
-      "DesignnCode built our legal practice a digital presence rooted in clarity, trust, and speed.",
-    author: "Adv. Anuj Anand Malik",
-    role: "Founder, AMA Legal Solutions",
-    image:
-      "/LOGO%20DESIGNNCODE/WhatsApp_Image_2025-09-30_at_10.44.53_c9d9cf5d-removebg-preview%201.png",
-    website: "https://www.amalegalsolutions.com",
-    accent: "#C9A24A",
-  },
-  {
-    quote:
-      "They captured the warmth and vibrancy of our dining rooms in every single scroll.",
-    author: "Dilpreen Kaur",
-    role: "Founder, Delhi House Cafe",
-    image:
-      "/LOGO%20DESIGNNCODE/image_url__2Ftrans-removebg-preview%201.png",
-    website: "https://www.delhihousecafe.com",
-    accent: "#D9472F",
-  },
-];
-
 const DEFAULT_STATS: TestimonialStat[] = [
   { figure: "100", suffix: "+", label: "Projects Delivered" },
   { figure: "50", suffix: "+", label: "Brands Trust Us" },
   { figure: "5.0", suffix: "★", label: "Google Rating" },
 ];
 
-// Fan layout (md and up): left card tucks under the center, right card sits on top.
-const CARD_LAYOUT = [
-  {
-    outer: "z-[1] md:mt-10 md:-mr-4 lg:-mr-2",
-    inner: "md:-rotate-[13deg]",
-    enterX: 90,
-  },
-  { outer: "z-[2]", inner: "", enterX: 0 },
-  {
-    outer: "z-[3] md:mt-6 md:-ml-4 lg:-ml-2",
-    inner: "md:rotate-[9deg]",
-    enterX: -90,
-  },
+// From lg up the reviews are fanned out like a hand of cards, up to FAN_SIZE at
+// a time. Each card is a colour slab from the studio palette with a doodle riding
+// its top edge.
+const FAN_SIZE = 5;
+
+const SLABS = [
+  { bg: "#263BBF", fg: "#FFFFFF", accent: "#FFD23F" },
+  { bg: "#F2A7C8", fg: "#141619", accent: "#263BBF" },
+  { bg: "#D8E66B", fg: "#143728", accent: "#CF3F18" },
+  { bg: "#CF3F18", fg: "#FFFFFF", accent: "#FFD23F" },
+  { bg: "#143728", fg: "#D8E66B", accent: "#F2A7C8" },
+];
+
+// Doodle for each fan slot; sizes are w/h in px at lg.
+const RIDERS = [
+  { Doodle: Puff, box: "left-6 h-[60px] w-[60px]" },
+  { Doodle: Blocky, box: "right-6 h-[62px] w-[57px]" },
+  { Doodle: Moss, box: "left-1/2 -ml-[31px] h-[66px] w-[61px]" },
+  { Doodle: Zip, box: "left-7 h-[60px] w-[60px]" },
+  { Doodle: Sunny, box: "right-7 h-[54px] w-[54px]" },
+];
+
+// Stats are slapped on as tilted stickers in the studio palette.
+const STAT_STICKERS = [
+  { bg: "#DC4A20", fg: "#FFFFFF", suffix: "#FFD23F", tilt: -4 },
+  { bg: "#D8E66B", fg: "#143728", suffix: "#DC4A20", tilt: 3 },
+  { bg: "#FFD23F", fg: "#141619", suffix: "#263BBF", tilt: -2 },
 ];
 
 const LINE_OPACITIES = [0.08, 0.18, 0.3, 0.42, 0.55, 0.65, 0.55, 0.42, 0.3, 0.18, 0.08];
@@ -152,6 +127,23 @@ function StatFigure({ figure }: { figure: string }) {
   );
 }
 
+/** Round sticker button for paging the fan of review cards. */
+function PagerButton({ direction, onClick }: { direction: "prev" | "next"; onClick: () => void }) {
+  const next = direction === "next";
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={next ? "Next reviews" : "Previous reviews"}
+      className={`flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-[3px] border-[#141619] text-xl font-bold shadow-[3px_4px_0_#141619] transition-[translate,rotate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[5px_6px_0_#141619] active:translate-y-0.5 active:shadow-[1px_2px_0_#141619] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DC4A20] ${
+        next ? "rotate-3 bg-[#D8E66B] hover:rotate-6" : "-rotate-3 bg-[#FFD23F] hover:-rotate-6"
+      }`}
+    >
+      <span aria-hidden="true">{next ? "→" : "←"}</span>
+    </button>
+  );
+}
+
 interface TestimonialSectionProps {
   titleLines?: string[];
   testimonials?: Testimonial[];
@@ -160,12 +152,27 @@ interface TestimonialSectionProps {
 
 export default function TestimonialSection({
   titleLines = ["Where ambitious brands", "build their digital future"],
-  testimonials = DEFAULT_TESTIMONIALS,
+  testimonials = TESTIMONIALS,
   stats = DEFAULT_STATS,
 }: TestimonialSectionProps) {
-  const cards = testimonials.slice(0, 3);
+  const cards = testimonials;
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
+
+  // From lg up the cards are fanned out FAN_SIZE at a time; with more reviews
+  // than that, the fan pages through them (on its own, pausing on hover).
+  const pageCount = Math.max(1, Math.ceil(cards.length / FAN_SIZE));
+  const [page, setPage] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const goToPage = (next: number) => setPage(((next % pageCount) + pageCount) % pageCount);
+
+  useEffect(() => {
+    if (pageCount < 2 || paused) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const timer = window.setInterval(() => setPage((p) => (p + 1) % pageCount), 7000);
+    return () => window.clearInterval(timer);
+  }, [pageCount, paused]);
 
   // Phones: work out which card sits closest to the centre of the swipe row.
   const syncActive = useCallback(() => {
@@ -217,7 +224,48 @@ export default function TestimonialSection({
         aria-label="Client testimonials"
         className="relative w-full overflow-hidden bg-[#FFFFFF] pt-16 pb-8 text-slate-950 sm:pt-20 sm:pb-10"
       >
-        <h2 className="px-4 text-center text-[clamp(2rem,4vw,3.15rem)] leading-[1.06] font-semibold tracking-[-0.035em]">
+        {/* Graffiti stickers slapped on the wall either side of the heading (large screens) */}
+        <motion.div
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0.4, rotate: -30 }}
+          whileInView={{ opacity: 1, scale: 1, rotate: -12 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ type: "spring", stiffness: 260, damping: 13, delay: 0.3 }}
+          className="pointer-events-none absolute top-10 left-[5%] hidden aspect-[400/260] w-[170px] lg:block xl:left-[9%] xl:w-[200px]"
+        >
+          <div className="h-full w-full animate-[sticker-float_5s_ease-in-out_infinite] motion-reduce:animate-none">
+            <PopSticker />
+          </div>
+        </motion.div>
+        <motion.div
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0.4, rotate: 30 }}
+          whileInView={{ opacity: 1, scale: 1, rotate: 9 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ type: "spring", stiffness: 260, damping: 13, delay: 0.45 }}
+          className="pointer-events-none absolute top-16 right-[4%] hidden aspect-[400/260] w-[190px] lg:block xl:right-[8%] xl:w-[220px]"
+        >
+          <div className="h-full w-full animate-[sticker-float_6s_ease-in-out_infinite_0.8s] motion-reduce:animate-none">
+            <ShipItSticker />
+          </div>
+        </motion.div>
+
+        {/* Handwritten tag with a little arrow pointing at the heading */}
+        <motion.p
+          initial={{ opacity: 0, y: 10, rotate: -10 }}
+          whileInView={{ opacity: 1, y: 0, rotate: -6 }}
+          viewport={{ once: true, amount: 0.8 }}
+          transition={{ type: "spring", stiffness: 260, damping: 14 }}
+          className="font-caveat mx-auto mb-3 flex w-fit items-center gap-1.5 text-2xl text-[#DC4A20] sm:text-[28px]"
+        >
+          love notes from our clients
+          <svg aria-hidden="true" viewBox="0 0 40 32" className="h-6 w-8" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 6 C 16 4, 30 10, 30 26" />
+            <path d="M23 20 l7 7 l5 -8" />
+          </svg>
+        </motion.p>
+
+        <h2 className="relative px-4 text-center text-[clamp(2rem,4vw,3.15rem)] leading-[1.06] font-semibold tracking-[-0.035em]">
           {titleLines.map((line) => (
             <BlurText
               key={line}
@@ -235,9 +283,28 @@ export default function TestimonialSection({
               className="justify-center"
             />
           ))}
+          {/* Marker scribble under the second line, drawn in on scroll */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 520 24"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute -bottom-3 left-1/2 h-4 w-[min(78%,560px)] -translate-x-1/2 overflow-visible sm:-bottom-4 sm:h-5"
+          >
+            <motion.path
+              d="M6 14 C 80 4, 150 22, 230 12 S 380 4, 450 14 S 500 18, 514 8"
+              fill="none"
+              stroke="#DC4A20"
+              strokeWidth="6"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              whileInView={{ pathLength: 1 }}
+              viewport={{ once: true, amount: 0.8 }}
+              transition={{ duration: 0.9, delay: 0.5, ease: EASE_OUT }}
+            />
+          </svg>
         </h2>
 
-        <div className="relative mt-6 md:mt-4">
+        <div className="relative mt-6 lg:mt-8">
           {/* Accent lines running behind the cards, drawn in from the centre */}
           <div
             aria-hidden="true"
@@ -260,84 +327,123 @@ export default function TestimonialSection({
             ))}
           </div>
 
-          {/* Cards: swipeable row on phones, fanned out from md up */}
+          {/* Cards: swipeable row on phones and tablets, fanned out from lg up */}
           <div
             ref={trackRef}
-            className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto px-[calc(50%-140px)] py-8 [scrollbar-width:none] md:snap-none md:items-start md:justify-center md:gap-0 md:overflow-visible md:px-0 md:py-14 [&::-webkit-scrollbar]:hidden"
+            onPointerEnter={() => setPaused(true)}
+            onPointerLeave={() => setPaused(false)}
+            className="relative flex snap-x snap-mandatory gap-5 overflow-x-auto px-[calc(50%-140px)] pt-16 pb-10 [scrollbar-width:none] lg:snap-none lg:items-start lg:justify-center lg:gap-0 lg:overflow-visible lg:px-4 lg:pt-20 lg:pb-16 [&::-webkit-scrollbar]:hidden"
           >
             {cards.map((item, idx) => {
-              const layout = CARD_LAYOUT[idx];
-              const accent = item.accent ?? BRAND_ACCENT;
+              // Phones and tablets show every card in the swipe row; from lg up only this page's fan.
+              const onPage = Math.floor(idx / FAN_SIZE) === page;
+              const slot = idx % FAN_SIZE;
+              const inFan = Math.min(FAN_SIZE, cards.length - page * FAN_SIZE);
+              // Position from the middle of the fan: tilt outward and drop into an arc.
+              const fromMid = slot - (inFan - 1) / 2;
+              const theme = SLABS[idx % SLABS.length];
+              const rider = RIDERS[slot];
+              const fan = {
+                "--fan-rot": `${fromMid * 6.5}deg`,
+                "--fan-y": `${fromMid * fromMid * 11}px`,
+                "--slab-accent": theme.accent,
+              } as CSSProperties;
+              const fanPose =
+                "lg:translate-y-(--fan-y) lg:rotate-(--fan-rot) group-hover:-translate-y-4 group-hover:scale-[1.06] group-hover:rotate-0 group-focus-within:-translate-y-4 group-focus-within:scale-[1.06] group-focus-within:rotate-0";
               return (
                 <motion.div
                   key={item.author}
-                  initial={{ opacity: 0, x: layout.enterX, y: 40 }}
+                  initial={{ opacity: 0, x: -fromMid * 70, y: 50 }}
                   whileInView={{ opacity: 1, x: 0, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    duration: 0.8,
-                    delay: idx * 0.08,
-                    ease: EASE_OUT,
+                  transition={{ type: "spring", stiffness: 120, damping: 15, delay: slot * 0.07 }}
+                  whileHover={{
+                    rotate: [0, -2.5, 2, -1, 0],
+                    transition: { duration: 0.6, ease: "easeInOut" },
                   }}
-                  className={`group relative w-[280px] shrink-0 snap-center focus-within:z-10 hover:z-10 md:w-[230px] lg:w-[300px] ${layout.outer}`}
+                  style={{ ...fan, zIndex: slot + 1 }}
+                  className={`group relative w-[280px] shrink-0 snap-center hover:!z-20 focus-within:!z-20 lg:w-[232px] xl:w-[262px] ${
+                    slot > 0 ? "lg:-ml-5 xl:-ml-4" : ""
+                  } ${onPage ? "" : "lg:hidden"}`}
                 >
-                  <figure
-                    style={{ "--accent": accent } as CSSProperties}
-                    className={`relative flex h-[440px] flex-col items-center overflow-hidden rounded-[20px] border-[3px] border-white bg-[#141619] px-6 pt-9 pb-6 text-center text-white shadow-[0_14px_40px_rgba(15,23,42,0.14)] transition-[transform,box-shadow] duration-500 ease-out group-focus-within:-translate-y-2 group-focus-within:scale-[1.04] group-focus-within:rotate-0 group-hover:-translate-y-2 group-hover:scale-[1.04] group-hover:rotate-0 group-hover:shadow-[0_28px_60px_-12px_color-mix(in_srgb,var(--accent)_45%,transparent)] motion-reduce:transition-none md:h-[400px] md:px-5 md:pt-7 lg:h-[460px] lg:px-7 lg:pt-10 ${layout.inner}`}
+                  {/* Doodle riding the card's top edge; follows the card's pose and hops on hover. */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 z-10 transition-[translate,scale,rotate] duration-500 ease-out motion-reduce:transition-none ${fanPose}`}
                   >
-                    {/* Blurred backdrop of the same picture */}
-                    <Image
-                      src={item.image}
-                      alt=""
-                      fill
-                      sizes="300px"
-                      className="scale-125 object-cover opacity-70 blur-2xl"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-[#141619]/55 via-[#141619]/80 to-[#141619]/95" />
-                    {/* Brand-coloured glow that warms up on hover */}
+                    <div
+                      className={`absolute -top-[52px] transition-[translate] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-4 lg:-top-[56px] ${rider.box}`}
+                    >
+                      <rider.Doodle delay={idx * 0.45} className="h-full w-full" />
+                    </div>
+                  </div>
+
+                  <figure
+                    style={{ background: theme.bg, color: theme.fg }}
+                    className={`relative flex h-[430px] flex-col items-center overflow-hidden rounded-[24px] border-[3px] border-[#141619] px-6 pt-8 pb-6 text-center shadow-[6px_8px_0_#141619] transition-[translate,scale,rotate,box-shadow] duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)] group-hover:shadow-[12px_16px_0_#141619] motion-reduce:transition-none lg:h-[420px] lg:px-5 lg:pt-7 xl:h-[440px] xl:px-6 ${fanPose}`}
+                  >
+                    {/* Halftone dots in the corner, like a printed sticker */}
                     <div
                       aria-hidden="true"
-                      className="absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full opacity-35 blur-3xl transition-opacity duration-500 group-hover:opacity-70"
-                      style={{ backgroundColor: accent }}
+                      className="pointer-events-none absolute -right-6 -bottom-6 h-40 w-40 opacity-25"
+                      style={{
+                        backgroundImage: "radial-gradient(currentColor 2px, transparent 2.5px)",
+                        backgroundSize: "11px 11px",
+                        maskImage: "radial-gradient(circle at 100% 100%, black 30%, transparent 72%)",
+                        WebkitMaskImage: "radial-gradient(circle at 100% 100%, black 30%, transparent 72%)",
+                      }}
                     />
+                    {/* Sparkle in the corner that spins on hover */}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 40 40"
+                      className="absolute top-3 right-3 h-7 w-7 transition-[rotate,scale] duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-125 group-hover:rotate-[200deg]"
+                    >
+                      <path
+                        d="M20 2 Q23 17 38 20 Q23 23 20 38 Q17 23 2 20 Q17 17 20 2 Z"
+                        fill={theme.accent}
+                        stroke="#141619"
+                        strokeWidth="2.5"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                     {/* Sheen that sweeps across on hover */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent transition-[left] duration-1000 ease-out group-hover:left-[150%] motion-reduce:hidden"
+                      className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-[left] duration-1000 ease-out group-hover:left-[150%] motion-reduce:hidden"
                     />
 
-                    <div className="relative h-[148px] w-[148px] shrink-0 rounded-full bg-white p-1 shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition-transform duration-500 group-hover:scale-105 md:h-[116px] md:w-[116px] lg:h-[156px] lg:w-[156px]">
-                      <span
-                        aria-hidden="true"
-                        className="absolute -inset-[5px] rounded-full border opacity-60 transition-opacity duration-500 group-hover:opacity-100"
-                        style={{ borderColor: accent }}
-                      />
+                    <div className="relative h-[118px] w-[118px] shrink-0 rotate-[-4deg] rounded-full border-[3px] border-[#141619] bg-white shadow-[3px_4px_0_#141619] transition-[rotate,scale] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:rotate-[6deg] lg:h-[104px] lg:w-[104px] xl:h-[116px] xl:w-[116px]">
                       <div className="relative h-full w-full overflow-hidden rounded-full">
                         <Image
                           src={item.image}
-                          alt={`${item.role.split(",").pop()?.trim() ?? item.author} logo`}
+                          alt={`${item.brand} logo`}
                           fill
-                          sizes="160px"
-                          className="object-contain p-5 md:p-4 lg:p-5"
+                          sizes="120px"
+                          className="object-contain p-4"
+                          style={item.logoZoom ? { scale: item.logoZoom } : undefined}
                         />
                       </div>
                     </div>
 
-                    <blockquote className="relative my-auto flex flex-col items-center gap-3 text-[17px] leading-[1.32] font-medium tracking-[-0.02em] text-balance md:gap-2 md:text-[15px] lg:gap-3 lg:text-lg">
-                      <QuoteGlyph color={accent} />
+                    <blockquote className="relative my-auto flex flex-col items-center gap-3 text-[18px] leading-[1.28] font-semibold tracking-[-0.02em] text-balance lg:gap-2 lg:text-[16px] xl:text-[17px]">
+                      <QuoteGlyph color={theme.accent} />
                       <p>{item.quote}</p>
                     </blockquote>
 
-                    <figcaption className="relative flex w-full flex-col items-center border-t border-white/15 pt-4">
-                      <p className="text-sm font-semibold">{item.author}</p>
-                      <p className="mt-0.5 text-xs text-white/70">{item.role}</p>
+                    <figcaption
+                      className="relative flex w-full flex-col items-center border-t-2 border-dashed pt-4"
+                      style={{ borderColor: `color-mix(in srgb, ${theme.fg} 35%, transparent)` }}
+                    >
+                      <p className="text-sm font-bold">{item.author}</p>
+                      <p className="mt-0.5 text-xs opacity-75">{item.role}</p>
                       {item.website && (
                         <a
                           href={item.website}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Visit ${item.website.replace(/^https?:\/\//, "")} (opens in a new tab)`}
-                          className="group/link mt-2.5 inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/75 backdrop-blur-sm transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                          className="group/link mt-2.5 inline-flex items-center gap-1 rounded-full border-2 border-current px-3 py-1 text-[11px] font-bold transition-colors hover:border-[#141619] hover:bg-(--slab-accent) hover:text-[#141619] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                         >
                           {item.website.replace(/^https?:\/\/(www\.)?/, "")}
                           <ArrowUpRight />
@@ -352,7 +458,7 @@ export default function TestimonialSection({
 
           {/* Pager for the swipe row on phones */}
           {cards.length > 1 && (
-            <div className="relative -mt-2 mb-4 flex justify-center gap-2 md:hidden">
+            <div className="relative -mt-4 mb-4 flex justify-center gap-2 lg:hidden">
               {cards.map((item, idx) => (
                 <button
                   key={item.author}
@@ -369,29 +475,49 @@ export default function TestimonialSection({
               ))}
             </div>
           )}
+
+          {/* Pager for the fan (lg and up), only when there are more reviews than fit in one fan */}
+          {pageCount > 1 && (
+            <div className="relative -mt-4 mb-2 hidden items-center justify-center gap-4 lg:flex">
+              <PagerButton direction="prev" onClick={() => goToPage(page - 1)} />
+              <span className="font-caveat min-w-[64px] text-center text-xl text-[#141619]/70" aria-live="polite">
+                {page + 1} / {pageCount}
+              </span>
+              <PagerButton direction="next" onClick={() => goToPage(page + 1)} />
+            </div>
+          )}
         </div>
 
-        <dl className="mx-auto mt-4 flex max-w-[640px] items-start justify-center divide-x divide-slate-950/10 px-4 text-center">
-          {stats.map((stat, idx) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 0.6, delay: idx * 0.1, ease: EASE_OUT }}
-              className="flex flex-1 flex-col-reverse px-2 sm:px-6"
-            >
-              <dt className="mt-1 text-xs text-slate-600 sm:text-sm">
-                {stat.label}
-              </dt>
-              <dd className="text-3xl font-semibold tracking-[-0.03em] sm:text-[42px] sm:leading-none">
-                <StatFigure figure={stat.figure} />
-                <span className="ml-0.5 text-[0.55em] text-[#DC4A20]">
-                  {stat.suffix}
-                </span>
-              </dd>
-            </motion.div>
-          ))}
+        <dl className="mx-auto mt-6 flex max-w-[720px] flex-wrap items-start justify-center gap-3 px-4 text-center sm:gap-5">
+          {stats.map((stat, idx) => {
+            const sticker = STAT_STICKERS[idx % STAT_STICKERS.length];
+            return (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 24, scale: 0.6, rotate: sticker.tilt * 3 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, rotate: sticker.tilt }}
+                whileHover={{
+                  scale: 1.08,
+                  rotate: [sticker.tilt, -sticker.tilt * 2, sticker.tilt * 1.5, sticker.tilt],
+                  transition: { duration: 0.5 },
+                }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ type: "spring", stiffness: 300, damping: 15, delay: idx * 0.12 }}
+                style={{ background: sticker.bg, color: sticker.fg }}
+                className="flex min-w-[96px] flex-1 basis-0 flex-col-reverse rounded-2xl border-[3px] border-[#141619] px-3 py-3 shadow-[5px_6px_0_#141619] sm:min-w-[150px] sm:px-6 sm:py-4"
+              >
+                <dt className="mt-1 text-[11px] font-semibold opacity-80 sm:text-sm">
+                  {stat.label}
+                </dt>
+                <dd className="text-3xl font-semibold tracking-[-0.03em] sm:text-[42px] sm:leading-none">
+                  <StatFigure figure={stat.figure} />
+                  <span className="ml-0.5 text-[0.55em]" style={{ color: sticker.suffix }}>
+                    {stat.suffix}
+                  </span>
+                </dd>
+              </motion.div>
+            );
+          })}
         </dl>
       </section>
     </MotionConfig>

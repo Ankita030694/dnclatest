@@ -238,3 +238,23 @@ body {
   pointer-events: none;
   height: 0;
 }
+
+/* Playful wobble for stickers and badges on hover (keeps the badge's -3deg tilt). */
+/* Uses the individual rotate/scale properties, which is what Tailwind v4's
+   rotate-* utilities set, so it replaces the tilt instead of stacking on it. */
+@keyframes badge-wiggle {
+  0%, 100% { rotate: -3deg; scale: 1; }
+  25% { rotate: 4deg; scale: 1.1; }
+  50% { rotate: -6deg; scale: 1.08; }
+  75% { rotate: 2deg; scale: 1.04; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[badge-wiggle"] { animation: none !important; }
+}
+
+/* Gentle bob for decorative stickers. */
+@keyframes sticker-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}

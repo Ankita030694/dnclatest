@@ -17,14 +17,10 @@ import {
 } from "@hugeicons/core-free-icons";
 import { Puff, Zip } from "./Doodles";
 import { saveInquiryReceipt } from "../lib/inquiry-receipt";
+import { SITE_LINKS } from "../lib/navigation";
 
-const NAV_LINKS = [
-  { label: "HOME", href: "/" },
-  { label: "WORK", href: "/work" },
-  { label: "SERVICES", href: "/services" },
-  { label: "BLOG", href: "/blogs" },
-  { label: "ABOUT", href: "/about" },
-];
+// Shown in capitals by the menu's styling.
+const NAV_LINKS = SITE_LINKS;
 
 interface NavbarProps {
   isLightBg?: boolean;

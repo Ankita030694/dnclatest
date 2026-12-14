@@ -13,6 +13,7 @@ import Navbar from "../components/Navbar";
 import BlurText from "../components/BlurText";
 import FaqSection from "../components/FaqSection";
 import TestimonialSection from "../components/TestimonialSection";
+import { TESTIMONIALS } from "../lib/testimonials";
 import Footer from "../components/Footer";
 import { saveInquiryReceipt } from "../lib/inquiry-receipt";
 
@@ -27,40 +28,7 @@ const SERVICE_OPTIONS = [
 const FIELD_CLASS =
   "w-full rounded-lg border border-slate-200 bg-white px-4 py-3.5 text-sm placeholder:text-slate-500 focus:border-[#DC4A20] focus:outline-none";
 
-const TESTIMONIALS = [
-  {
-    id: "xcel-stiro",
-    brand: "XCEL STIRO",
-    author: "Mehul Chawla",
-    role: "Founder, Xcel Stiro",
-    website: "https://www.xcelstiro.com",
-    quote:
-      "“They turned decades of industrial machinery expertise into a sharp, modern digital flagship.”",
-    image: "/Xcel%20logo%20image%202.webp",
-  },
-  {
-    id: "ama-legal",
-    brand: "AMA LEGAL",
-    author: "Adv. Anuj Anand Malik",
-    role: "Founder, AMA Legal Solutions",
-    website: "https://www.amalegalsolutions.com",
-    quote:
-      "“DesignnCode built our legal practice a digital presence rooted in clarity, trust, and speed.”",
-    image:
-      "/LOGO%20DESIGNNCODE/WhatsApp_Image_2025-09-30_at_10.44.53_c9d9cf5d-removebg-preview%201.png",
-  },
-  {
-    id: "delhi-house-cafe",
-    brand: "DELHI HOUSE",
-    author: "Dilpreen Kaur",
-    role: "Founder, Delhi House Cafe",
-    website: "https://www.delhihousecafe.com",
-    quote:
-      "“They captured the warmth and vibrancy of our dining rooms in every single scroll.”",
-    image:
-      "/LOGO%20DESIGNNCODE/image_url__2Ftrans-removebg-preview%201.png",
-  },
-];
+
 
 export default function ContactPage() {
   const router = useRouter();
@@ -387,7 +355,7 @@ export default function ContactPage() {
                 </div>
 
                 <blockquote className="mt-5 text-[15px] leading-relaxed text-slate-700 sm:text-base">
-                  {currentCase.quote}
+                  “{currentCase.quote}”
                 </blockquote>
 
                 {/* Framed Showcase Image */}
@@ -403,15 +371,16 @@ export default function ContactPage() {
               </div>
 
               {/* Client Switcher Tabs */}
-              <div className="grid grid-cols-3 border-t border-slate-200 bg-white">
+              {/* One tab per review; scrolls sideways once there are more than fit. */}
+              <div className="flex overflow-x-auto border-t border-slate-200 bg-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {TESTIMONIALS.map((item, idx) => {
                   const isActive = idx === activeTestimonial;
                   return (
                     <button
-                      key={item.id}
+                      key={item.brand}
                       type="button"
                       onClick={() => setActiveTestimonial(idx)}
-                      className={`relative cursor-pointer border-r border-slate-200 px-3 py-4 text-center text-[11px] font-semibold tracking-[0.08em] uppercase transition last:border-r-0 ${
+                      className={`relative min-w-[110px] flex-1 shrink-0 cursor-pointer border-r border-slate-200 px-3 py-4 text-center text-[11px] font-semibold tracking-[0.08em] uppercase transition last:border-r-0 ${
                         isActive
                           ? "bg-[#DC4A20]/[0.05] text-slate-950"
                           : "text-slate-400 hover:text-slate-700"

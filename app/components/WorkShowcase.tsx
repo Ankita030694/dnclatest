@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useId, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -40,7 +40,7 @@ function SpinSticker({
     <Link
       href={href}
       aria-label={label}
-      className="relative block h-[78px] w-[78px] shrink-0 rounded-full sm:h-[92px] sm:w-[92px]"
+      className="relative block h-[78px] w-[78px] shrink-0 rounded-full transition-[scale,rotate] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-115 group-hover:rotate-12 sm:h-[92px] sm:w-[92px]"
       style={{ background: bg, color: fg }}
     >
       <svg viewBox="0 0 120 120" className="brand-wheel-spin absolute inset-0 h-full w-full" aria-hidden="true">
@@ -53,7 +53,7 @@ function SpinSticker({
       </svg>
       <span
         aria-hidden="true"
-        className="absolute inset-0 flex items-center justify-center text-3xl font-semibold sm:text-4xl"
+        className="absolute inset-0 flex items-center justify-center text-3xl font-semibold transition-[rotate] duration-500 group-hover:rotate-45 sm:text-4xl"
       >
         ↗
       </span>
@@ -84,8 +84,18 @@ function ProjectCard({
       whileInView={{ opacity: 1, y: 0, rotate: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ type: "spring", stiffness: 110, damping: 16, delay: rightColumn ? 0.1 : 0 }}
+      // Hover: the slab hops up and tilts onto a hard ink shadow, like a sticker being peeled.
+      whileHover={
+        reduceMotion
+          ? undefined
+          : {
+              y: -10,
+              rotate: rightColumn ? 1.2 : -1.2,
+              transition: { type: "spring", stiffness: 320, damping: 14 },
+            }
+      }
       style={{ background: theme.bg, color: theme.fg }}
-      className={`relative flex flex-col overflow-hidden rounded-[26px] p-4 pb-5 sm:rounded-[32px] sm:p-6 ${
+      className={`group relative flex flex-col overflow-hidden rounded-[26px] p-4 pb-5 shadow-[0_0_0_#141619] transition-shadow duration-300 hover:shadow-[10px_12px_0_#141619] sm:rounded-[32px] sm:p-6 ${
         rightColumn ? "md:mt-20" : ""
       }`}
     >
@@ -99,8 +109,18 @@ function ProjectCard({
       </div>
       <div className="mt-3 h-[2px] w-full" style={{ background: theme.fg, opacity: 0.85 }} />
 
-      {/* Screenshot: fixed aspect, cropped to fill, never scaled on hover */}
-      <Link ref={frameRef} href={href} tabIndex={-1} aria-hidden="true" className="mt-4 block">
+      {/* Screenshot: fixed aspect, cropped to fill, never scaled on hover;
+          instead the frame lifts onto a block of the card's accent colour. */}
+      <Link
+        ref={frameRef}
+        href={href}
+        tabIndex={-1}
+        aria-hidden="true"
+        // The lift and accent block live here, not on the frame, because the
+        // frame's clip-path reveal would clip its own shadow.
+        className="mt-4 block rounded-[16px] shadow-[0_0_0_var(--frame-accent)] transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-x-1.5 group-hover:-translate-y-1.5 group-hover:shadow-[9px_9px_0_var(--frame-accent)] motion-reduce:transition-none"
+        style={{ "--frame-accent": theme.accent } as CSSProperties}
+      >
         <motion.div
           initial={reduceMotion ? false : { clipPath: "inset(100% 0% 0% 0% round 16px)" }}
           animate={frameInView || reduceMotion ? { clipPath: "inset(0% 0% 0% 0% round 16px)" } : undefined}
@@ -123,7 +143,13 @@ function ProjectCard({
       <div className="relative mt-5 flex flex-1 items-start justify-between gap-4">
         <div className="min-w-0">
           <h2 className="text-[clamp(1.9rem,3.4vw,3rem)] leading-[0.92] font-semibold tracking-[-0.045em]">
-            <Link href={href}>{project.title}</Link>
+            <Link
+              href={href}
+              className="decoration-wavy decoration-[3px] underline-offset-[7px] group-hover:underline"
+              style={{ textDecorationColor: theme.accent }}
+            >
+              {project.title}
+            </Link>
           </h2>
           <p className="font-caveat mt-2 text-[clamp(1.2rem,1.7vw,1.5rem)] leading-tight" style={{ color: theme.accent }}>
             {project.tagline}
@@ -132,8 +158,12 @@ function ProjectCard({
             {project.tags.map((tag, t) => (
               <li
                 key={tag}
-                className="rounded-full border-2 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.08em] uppercase"
-                style={{ borderColor: theme.fg, transform: `rotate(${t % 2 ? 2 : -2}deg)` }}
+                className="rounded-full border-2 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.08em] uppercase transition-[translate] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1"
+                style={{
+                  borderColor: theme.fg,
+                  transform: `rotate(${t % 2 ? 2 : -2}deg)`,
+                  transitionDelay: `${t * 50}ms`,
+                }}
               >
                 {tag}
               </li>

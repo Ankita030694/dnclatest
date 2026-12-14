@@ -57,7 +57,16 @@ const THEME = {
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** The studio bear, peeking over the card stack. Eyes follow the pointer; it ducks when a card moves. */
-function PeekingBear({ duckKey, show }: { duckKey: number; show: boolean }) {
+function PeekingBear({
+  duckKey,
+  show,
+  tightTop = false,
+}: {
+  duckKey: number;
+  show: boolean;
+  /** The stack has 48px less room above the cards on lg, so lift the bear by that much. */
+  tightTop?: boolean;
+}) {
   const svgRef = useRef<SVGSVGElement>(null);
   const controls = useAnimationControls();
   const reduceMotion = useReducedMotion();
@@ -106,7 +115,9 @@ function PeekingBear({ duckKey, show }: { duckKey: number; show: boolean }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-0 right-6 h-[112px] w-[130px] overflow-hidden sm:right-12 sm:h-[134px] sm:w-[164px]"
+      className={`pointer-events-none absolute top-0 right-6 h-[112px] w-[130px] overflow-hidden sm:right-12 sm:h-[134px] sm:w-[164px] ${
+        tightTop ? "lg:-top-12" : ""
+      }`}
     >
       <motion.svg
         ref={svgRef}
@@ -211,7 +222,7 @@ export default function FaqSection({
           ref={stackRef}
           className={`relative pt-[84px] sm:pt-[96px] ${tightTop ? "lg:pt-[48px]" : ""}`}
         >
-          <PeekingBear duckKey={duckKey} show={inView} />
+          <PeekingBear duckKey={duckKey} show={inView} tightTop={tightTop} />
 
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;

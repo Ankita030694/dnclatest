@@ -351,8 +351,11 @@ export default function Home() {
         sumX += tx;
         sumY += ty;
 
-        // Hover lift: only while the hero fan is showing, fading out as it morphs.
+        // Hover lift: in the hero fan the card rises; in the ring below the
+        // hero it pops outward along its spoke and grows. Each fades with the morph.
         const lift = card.inInitialFan ? hoverCurrent[idx] * (1 - morphT) : 0;
+        const ringLift = hoverCurrent[idx] * morphT;
+        const ringPush = 26 * ringLift;
         const rot =
           (card.fanRotate + (spokeDeg - card.fanRotate) * morphT) *
           (1 - 0.4 * lift);
@@ -361,7 +364,10 @@ export default function Home() {
           ? 1
           : smootherstep(clamp((morphT - 0.14) / 0.42, 0, 1));
 
-        el.style.transform = `translate3d(${tx}px, ${ty - 18 * lift}px, 0) rotate(${rot}deg) scale(${sc * (1 + 0.05 * lift)})`;
+        const hx = tx + Math.cos(spokeRad) * ringPush;
+        const hy = ty + Math.sin(spokeRad) * ringPush - 18 * lift;
+        const hoverScale = 1 + 0.05 * lift + 0.16 * ringLift;
+        el.style.transform = `translate3d(${hx}px, ${hy}px, 0) rotate(${rot}deg) scale(${sc * hoverScale})`;
         // The hovered card goes to the top at once; a card being left stays
         // above the rest (but under the new one) until it has settled back.
         const baseZ = card.inInitialFan ? 20 - idx : 10 + idx;
@@ -369,8 +375,10 @@ export default function Home() {
           hoverTargets[idx] > 0 ? 40 : hoverCurrent[idx] > 0.04 ? 30 : baseZ,
         );
         el.style.opacity = String(opacity);
-        // The fan cards are interactive only while the hero is on screen.
-        const interactive = card.inInitialFan && heroExit < 0.45;
+        // Cards react to the pointer while the hero fan is on screen, and again
+        // once the ring below the hero has fully formed; never mid-morph.
+        const interactive =
+          (card.inInitialFan && heroExit < 0.45) || morphT > 0.98;
         el.style.pointerEvents = interactive ? "auto" : "none";
         // Scrolling away can skip pointerleave, so drop any stale hover here.
         if (!interactive) hoverTargets[idx] = 0;
@@ -976,36 +984,33 @@ export default function Home() {
                     opacity: card.inInitialFan ? 1 : 0,
                     zIndex: card.inInitialFan ? 20 - idx : 10 + idx,
                   }}
-                  onPointerEnter={
-                    card.inInitialFan ? () => setCardHover(idx, true) : undefined
-                  }
-                  onPointerLeave={
-                    card.inInitialFan ? () => setCardHover(idx, false) : undefined
-                  }
-                  onFocus={
-                    card.inInitialFan ? () => setCardHover(idx, true) : undefined
-                  }
-                  onBlur={
-                    card.inInitialFan ? () => setCardHover(idx, false) : undefined
-                  }
-                  className="absolute h-[210px] w-[154px] overflow-hidden rounded-2xl border-[5px] border-white bg-slate-950 shadow-[0_22px_50px_rgba(15,23,42,0.22)] transition-shadow duration-500 ease-out will-change-[transform,opacity] hover:shadow-[0_34px_70px_rgba(15,23,42,0.34)] sm:h-[245px] sm:w-[180px] lg:h-[399px] lg:w-[291px]"
+                  onPointerEnter={() => setCardHover(idx, true)}
+                  onPointerLeave={() => setCardHover(idx, false)}
+                  onFocus={() => setCardHover(idx, true)}
+                  onBlur={() => setCardHover(idx, false)}
+                  className="group absolute h-[210px] w-[154px] overflow-hidden rounded-2xl border-[5px] border-white bg-slate-950 shadow-[0_22px_50px_rgba(15,23,42,0.22)] transition-shadow duration-500 ease-out will-change-[transform,opacity] hover:shadow-[0_34px_70px_rgba(15,23,42,0.34)] sm:h-[245px] sm:w-[180px] lg:h-[399px] lg:w-[291px]"
                 >
                   <Image
                     src={card.image}
                     alt={`${card.views} views`}
                     fill
                     sizes="200px"
-                    className={`object-cover ${card.imageClassName ?? "object-center"}`}
+                    className={`object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none ${card.imageClassName ?? "object-center"}`}
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-60"
                   />
-                  <div className="relative z-10 flex h-full flex-col justify-end p-3 text-white">
+                  {/* Light sheen that sweeps across on hover */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 -left-full z-10 w-2/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-[left] duration-700 ease-out group-hover:left-[140%] motion-reduce:hidden"
+                  />
+                  <div className="relative z-10 flex h-full flex-col justify-end p-3 text-white transition-transform duration-500 ease-out group-hover:-translate-y-1">
                     <span className="text-[9px] font-medium text-white/75">
                       Impact
                     </span>
-                    <span className="text-sm font-semibold tracking-tight sm:text-base">
+                    <span className="origin-left text-sm font-semibold tracking-tight transition-[color,transform] duration-300 group-hover:scale-110 group-hover:text-[#FFD23F] sm:text-base">
                       {card.views}
                     </span>
                   </div>
@@ -1225,21 +1230,27 @@ export default function Home() {
                 {BLOWN_AWAY_PROJECTS.map((project) => (
                   <article
                     key={project.id}
-                    className="w-[78vw] max-w-[440px] shrink-0 lg:w-[540px] lg:max-w-none"
+                    className="group w-[78vw] max-w-[440px] shrink-0 lg:w-[540px] lg:max-w-none"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-visible">
-                      <div className="relative h-full w-full overflow-hidden rounded-xl bg-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.22)] ring-1 ring-white/25">
+                    {/* Hover: the frame lifts and tilts onto a hard ink shadow,
+                        the shot zooms a touch, a sheen sweeps and the badge wiggles. */}
+                    <div className="relative aspect-[16/10] w-full overflow-visible transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-3 group-hover:-rotate-[1.5deg] motion-reduce:transition-none">
+                      <div className="relative h-full w-full overflow-hidden rounded-xl bg-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.22)] ring-1 ring-white/25 transition-[box-shadow] duration-500 group-hover:shadow-[12px_14px_0_#141619] group-hover:ring-4 group-hover:ring-white">
                         <Image
                           src={project.image}
                           alt={project.title}
                           fill
                           sizes="(max-width: 1024px) 80vw, 540px"
-                          className={`object-cover ${project.imagePosition}`}
+                          className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none ${project.imagePosition}`}
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-[left] duration-1000 ease-out group-hover:left-[150%] motion-reduce:hidden"
                         />
                       </div>
 
                       {project.badge && (
-                        <span className="absolute right-4 -bottom-4 z-10 -rotate-3 bg-white px-4 py-1.5 text-sm font-black tracking-[-0.02em] text-[#DC4A20] uppercase shadow-lg sm:text-base">
+                        <span className="absolute right-4 -bottom-4 z-10 -rotate-3 bg-white px-4 py-1.5 text-sm font-black tracking-[-0.02em] text-[#DC4A20] uppercase shadow-lg group-hover:animate-[badge-wiggle_0.6s_ease-in-out] sm:text-base">
                           {project.badge}
                         </span>
                       )}
@@ -1247,7 +1258,7 @@ export default function Home() {
 
                     <div className="mt-6 flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+                        <h3 className="w-fit text-xl font-bold tracking-tight text-white decoration-[#FFD23F] decoration-wavy decoration-2 underline-offset-[6px] transition-transform duration-300 group-hover:translate-x-1 group-hover:underline sm:text-2xl">
                           {project.title}
                         </h3>
                         <p className="mt-1 text-[11px] font-semibold tracking-[0.08em] text-white/75 uppercase">
@@ -1274,7 +1285,7 @@ export default function Home() {
           <TestimonialSection />
         </div>
 
-        <div className="relative z-20 mt-[8px] mb-[15px]">
+        <div className="relative z-20 mt-[76px] mb-[15px] sm:mt-[112px]">
           <FaqSection tightTop />
         </div>
       </div>
