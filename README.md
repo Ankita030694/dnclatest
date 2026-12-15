@@ -1,4 +1,10 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DesignnCode Studio website
+
+The DesignnCode Studio site, built with [Next.js](https://nextjs.org). Projects, blogs and leads are managed from `/admin` and stored in Firebase (Firestore and Storage).
+
+## Environment
+
+Create a `.env` file with the `NEXT_PUBLIC_FIREBASE_*` keys from the Firebase console (API key, auth domain, project ID, storage bucket, messaging sender ID, app ID, measurement ID). Without them the site builds with placeholder values but cannot load projects or blogs.
 
 ## Getting Started
 
