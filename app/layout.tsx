@@ -37,8 +37,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      translate="no"
       suppressHydrationWarning
-      className={`${inter.className} ${inter.variable} ${caveat.variable} ${shrikhand.variable} h-full antialiased`}
+      className={`${inter.className} ${inter.variable} ${caveat.variable} ${shrikhand.variable} notranslate h-full antialiased`}
     >
       <body
         suppressHydrationWarning
