@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -26,6 +27,9 @@ async function ProjectDetailContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  // Load from Firestore at request time: the Firebase SDK reads Date.now()
+  // internally, which Cache Components rejects while prerendering.
+  await connection();
   const project = await fetchProjectBySlug(slug);
 
   if (!project || project.status === "draft") {
