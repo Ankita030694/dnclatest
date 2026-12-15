@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, MotionConfig } from "motion/react";
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import {
   INQUIRY_RECEIPT_KEY,
   parseInquiryReceipt,
@@ -26,17 +26,35 @@ interface Tile {
 }
 
 // A 3×3 Bauhaus-style "wax seal". The centre tile carries the tick.
+// Every outer tile has a shape that looks different at each quarter turn,
+// so the seal works as a rotation puzzle.
 const TILES: Tile[] = [
   { bg: BLUE, fg: CREAM, shape: "quarter", rotate: 0 },
   { bg: CREAM, fg: INK, shape: "half", rotate: 180 },
   { bg: INK, fg: ORANGE, shape: "triangle", rotate: 90 },
   { bg: ORANGE, fg: INK, shape: "half", rotate: 90 },
   { bg: ORANGE, fg: ORANGE, shape: "none", rotate: 0 }, // centre seal
-  { bg: CREAM, fg: BLUE, shape: "circle", rotate: 0 },
-  { bg: INK, fg: CREAM, shape: "circle", rotate: 0 },
+  { bg: CREAM, fg: BLUE, shape: "half", rotate: 270 },
+  { bg: INK, fg: CREAM, shape: "quarter", rotate: 90 },
   { bg: PAPER, fg: BLUE, shape: "triangle", rotate: 0 },
   { bg: BLUE, fg: ORANGE, shape: "quarter", rotate: 180 },
 ];
+
+const SEAL = 4;
+const OUTER = TILES.map((_, idx) => idx).filter((idx) => idx !== SEAL);
+
+// Quarter turns each tile is off by. Fixed for the first render so server and
+// client agree; "Shuffle" scrambles randomly after that.
+const START_TURNS = [1, 3, 2, 1, 0, 2, 3, 1, 2];
+
+function randomTurns() {
+  const turns = TILES.map((_, idx) =>
+    idx === SEAL ? 0 : Math.floor(Math.random() * 4),
+  );
+  // Never hand back an already solved board.
+  if (OUTER.every((idx) => turns[idx] === 0)) turns[OUTER[0]] = 1;
+  return turns;
+}
 
 const STEPS = [
   {
@@ -78,20 +96,34 @@ function ShapeSvg({ shape, fg }: { shape: Shape; fg: string }) {
   }
 }
 
-function SealTick() {
+function SealTick({ sealed, placed }: { sealed: boolean; placed: number }) {
   return (
     <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
       <circle cx="50" cy="50" r="38" fill={INK} />
-      <motion.path
-        d="M32 51 L45 64 L69 38"
-        fill="none"
-        stroke={CREAM}
-        strokeWidth="8"
-        strokeLinecap="square"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ delay: 1.15, duration: 0.55, ease: EASE }}
-      />
+      {sealed ? (
+        <motion.path
+          d="M32 51 L45 64 L69 38"
+          fill="none"
+          stroke={CREAM}
+          strokeWidth="8"
+          strokeLinecap="square"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ delay: 0.15, duration: 0.55, ease: EASE }}
+        />
+      ) : (
+        <text
+          x="50"
+          y="50"
+          textAnchor="middle"
+          dominantBaseline="central"
+          fill={CREAM}
+          fontSize="22"
+          fontWeight="700"
+        >
+          {placed}/{OUTER.length}
+        </text>
+      )}
     </svg>
   );
 }
@@ -120,6 +152,27 @@ export default function ThankYouContent() {
   const receipt = useReceipt();
   const firstName = receipt?.name?.trim().split(/\s+/)[0];
   const service = receipt?.service?.trim();
+  // Rotation puzzle: cumulative quarter turns per tile (they only ever turn
+  // clockwise, so the animation never spins backwards).
+  const [turns, setTurns] = useState(START_TURNS);
+  const [moves, setMoves] = useState(0);
+  const inPlace = (idx: number) => turns[idx] % 4 === 0;
+  const placed = OUTER.filter(inPlace).length;
+  const sealed = placed === OUTER.length;
+
+  const turnTile = (idx: number) => {
+    if (sealed || idx === SEAL) return;
+    setTurns((prev) => prev.map((t, i) => (i === idx ? t + 1 : t)));
+    setMoves((m) => m + 1);
+  };
+
+  const shuffle = () => {
+    const next = randomTurns();
+    // Keep counting up from the current angles so tiles keep turning forward.
+    setTurns((prev) => prev.map((t, i) => t + ((next[i] - t) % 4 + 4) % 4));
+    setMoves(0);
+  };
+
   const stamp = receipt
     ? new Intl.DateTimeFormat(undefined, {
         weekday: "short",
@@ -261,18 +314,21 @@ export default function ThankYouContent() {
 
           {/* Seal composition */}
           <div className="relative mx-auto w-full max-w-[420px] lg:col-span-5 lg:mr-0">
-            <div
-              aria-hidden="true"
-              className="grid grid-cols-3 border-4 border-[#111111] bg-[#111111] gap-1"
+            <motion.div
+              role="group"
+              aria-label="Seal puzzle: turn every tile until the pattern lines up"
+              className="grid grid-cols-3 gap-1 border-4 border-[#111111] bg-[#111111]"
+              animate={sealed ? { scale: [1, 1.04, 1] } : { scale: 1 }}
+              transition={{ duration: 0.5, ease: EASE }}
             >
               {TILES.map((tile, idx) => {
-                const isSeal = idx === 4;
+                const isSeal = idx === SEAL;
                 const row = Math.floor(idx / 3);
                 const col = idx % 3;
                 return (
                   <motion.div
                     key={idx}
-                    className="relative aspect-square cursor-pointer"
+                    className="relative aspect-square"
                     style={{ backgroundColor: tile.bg }}
                     initial={{ scale: 0, rotate: -90 }}
                     animate={{ scale: 1, rotate: 0 }}
@@ -282,32 +338,58 @@ export default function ThankYouContent() {
                       stiffness: 260,
                       damping: 20,
                     }}
-                    whileHover={isSeal ? { scale: 0.92 } : { rotate: 90 }}
-                    whileTap={{ scale: 0.9 }}
                   >
                     {isSeal ? (
-                      <SealTick />
+                      <SealTick sealed={sealed} placed={placed} />
                     ) : (
-                      <svg
-                        viewBox="0 0 100 100"
-                        className="absolute inset-0 h-full w-full"
-                        style={{ transform: `rotate(${tile.rotate}deg)` }}
+                      <motion.button
+                        type="button"
+                        onClick={() => turnTile(idx)}
+                        disabled={sealed}
+                        aria-label={`Turn tile ${idx < SEAL ? idx + 1 : idx}${inPlace(idx) ? " (lined up)" : ""}`}
+                        className="absolute inset-0 h-full w-full cursor-pointer overflow-hidden focus-visible:z-10 focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-[#DC4A20] disabled:cursor-default"
+                        whileHover={sealed ? undefined : { scale: 0.94 }}
+                        whileTap={sealed ? undefined : { scale: 0.88 }}
                       >
-                        <ShapeSvg shape={tile.shape} fg={tile.fg} />
-                      </svg>
+                        <motion.svg
+                          viewBox="0 0 100 100"
+                          className="absolute inset-0 h-full w-full"
+                          initial={false}
+                          animate={{ rotate: tile.rotate + turns[idx] * 90 }}
+                          transition={{ type: "spring", stiffness: 320, damping: 22 }}
+                        >
+                          <ShapeSvg shape={tile.shape} fg={tile.fg} />
+                        </motion.svg>
+                      </motion.button>
                     )}
                   </motion.div>
                 );
               })}
+            </motion.div>
+
+            <div className="mt-4 flex items-center justify-between gap-4 text-[11px] font-semibold tracking-[0.14em] uppercase">
+              <p aria-live="polite">
+                {sealed
+                  ? `Sealed in ${moves} ${moves === 1 ? "move" : "moves"}`
+                  : "Tap tiles to turn them"}
+              </p>
+              <button
+                type="button"
+                onClick={shuffle}
+                className="cursor-pointer underline decoration-2 underline-offset-4 transition-colors hover:text-[#DC4A20] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[#263BBF]"
+              >
+                {sealed ? "Play again" : "Shuffle"}
+              </button>
             </div>
 
             <motion.p
+              aria-hidden="true"
               initial={{ opacity: 0, rotate: -8, y: 8 }}
               animate={{ opacity: 1, rotate: -6, y: 0 }}
               transition={{ delay: 1.5, duration: 0.6, ease: EASE }}
               className="font-caveat absolute -bottom-12 -left-2 text-[28px] leading-none text-[#263BBF] sm:-left-10"
             >
-              sealed &amp; delivered
+              {sealed ? <>sealed &amp; delivered</> : "line them up!"}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 60 40"
