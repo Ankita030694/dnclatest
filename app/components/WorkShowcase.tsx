@@ -201,17 +201,27 @@ export default function WorkShowcase({ projects }: { projects: FullProjectDetail
           />
         </h2>
         <p className="max-w-[340px] text-base leading-relaxed text-slate-600">
-          <span className="font-caveat mr-1 text-2xl text-[#CF3F18]">{projects.length} launches,</span>
-          each one built from scratch. Open any you like.
+          {projects.length > 0 ? (
+            <>
+              <span className="font-caveat mr-1 text-2xl text-[#CF3F18]">
+                {projects.length} launches,
+              </span>
+              each one built from scratch. Open any you like.
+            </>
+          ) : (
+            "Fresh case studies are on the way. Check back soon."
+          )}
         </p>
       </div>
 
       {/* Two cards per row; the right column sits a little lower for rhythm */}
-      <div className="mt-10 grid grid-cols-1 items-start gap-5 sm:mt-12 md:grid-cols-2 md:gap-7 lg:gap-9">
-        {projects.map((project, idx) => (
-          <ProjectCard key={project.slug} project={project} idx={idx} total={projects.length} />
-        ))}
-      </div>
+      {projects.length > 0 && (
+        <div className="mt-10 grid grid-cols-1 items-start gap-5 sm:mt-12 md:grid-cols-2 md:gap-7 lg:gap-9">
+          {projects.map((project, idx) => (
+            <ProjectCard key={project.slug} project={project} idx={idx} total={projects.length} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

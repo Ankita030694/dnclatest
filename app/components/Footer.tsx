@@ -24,21 +24,6 @@ const CREW: {
   { key: "sunny", Creature: Sunny, ratio: "1 / 1", size: "h-[0.47em]" },
 ];
 
-// A second crew standing on the footer's top edge, where the black section starts.
-// Positions are left offsets across the footer; heights are phone / desktop.
-const EDGE_CREW: {
-  key: string;
-  Creature: ComponentType<{ className?: string; delay?: number }>;
-  ratio: string;
-  place: string;
-}[] = [
-  { key: "blocky", Creature: Blocky, ratio: "120 / 130", place: "left-[6%] h-[48px] sm:h-[66px]" },
-  { key: "sunny", Creature: Sunny, ratio: "1 / 1", place: "left-[31%] h-[40px] sm:h-[52px]" },
-  // Moss rather than Noodle here: Noodle's white eye vanishes against the white page above.
-  { key: "moss", Creature: Moss, ratio: "120 / 130", place: "left-[57%] h-[56px] sm:h-[76px]" },
-  { key: "puff", Creature: Puff, ratio: "1 / 1", place: "left-[82%] h-[46px] sm:h-[62px]" },
-];
-
 const HELPFUL_LINKS = SITE_LINKS;
 
 const SOCIAL_LINKS = [
@@ -49,24 +34,7 @@ const SOCIAL_LINKS = [
 
 export default function Footer() {
   return (
-    // Clipped sideways only, so the edge crew can stand up above the top edge.
     <footer className="relative z-20 mt-[15px] w-full overflow-x-clip bg-[#111214] text-white">
-      {/* Doodles standing on the top edge of the black section; hover or tap to make one hop */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-full">
-        {EDGE_CREW.map(({ key, Creature, ratio, place }, i) => (
-          <motion.div
-            key={key}
-            className={`pointer-events-auto absolute bottom-0 ${place}`}
-            style={{ aspectRatio: ratio }}
-            whileHover={{ y: -14 }}
-            whileTap={{ y: -14 }}
-            transition={{ type: "spring", stiffness: 420, damping: 11 }}
-          >
-            <Creature delay={0.2 + i * 0.45} className="h-full w-full" />
-          </motion.div>
-        ))}
-      </div>
-
       {/* Subtle Dotted Swirl Texture */}
       <div
         aria-hidden="true"

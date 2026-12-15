@@ -11,16 +11,14 @@ import HeroShell, {
   heroWordClass,
   type PageHeroProps,
 } from "./HeroShell";
-import { PROJECTS_DATA } from "../lib/projects";
-
-const FLOATING_PROJECTS = PROJECTS_DATA.slice(0, 4);
-const PILL_PROJECTS = PROJECTS_DATA.slice(4, 8);
+import type { FullProjectDetail } from "../lib/projects-service";
 
 // Cycles project shots through the headline pill.
 function animateWork(hero: HTMLElement) {
   const shots = gsap.utils.toArray<HTMLElement>(
     hero.querySelectorAll(".wh-shot"),
   );
+  if (shots.length <= 1) return;
   gsap.set(shots.slice(1), { yPercent: 100 });
   const cycle = gsap.timeline({ repeat: -1, delay: 2 });
   shots.forEach((shot, i) => {
@@ -33,7 +31,12 @@ function animateWork(hero: HTMLElement) {
   });
 }
 
-export default function WorkHero(props: PageHeroProps) {
+export default function WorkHero({
+  projects = [],
+  ...props
+}: PageHeroProps & { projects?: FullProjectDetail[] }) {
+  const floatingProjects = projects.slice(0, 4);
+  const pillProjects = projects.slice(4, 8);
   return (
     <HeroShell
       {...props}
@@ -46,7 +49,7 @@ export default function WorkHero(props: PageHeroProps) {
       cta="Explore all projects"
       deal="center"
       animate={animateWork}
-      floating={FLOATING_PROJECTS.map((project, idx) => (
+      floating={floatingProjects.map((project, idx) => (
         <HeroFloat key={project.slug} slot={idx as 0 | 1 | 2 | 3}>
           <HeroCard href={`/work/${project.slug}`} label={project.title}>
             <Image
@@ -63,7 +66,7 @@ export default function WorkHero(props: PageHeroProps) {
       ))}
       mobilePreview={
         <HeroFan
-          items={FLOATING_PROJECTS.map((project) => ({
+          items={floatingProjects.map((project) => ({
             href: `/work/${project.slug}`,
             label: project.title,
             node: (
@@ -88,7 +91,7 @@ export default function WorkHero(props: PageHeroProps) {
           <span aria-hidden="true" className={heroLineClass}>
             <span className={heroWordClass}>to be</span>
             <span className="hero-pill relative inline-block h-[0.72em] w-[1.35em] shrink-0 overflow-hidden rounded-full bg-white/10">
-              {PILL_PROJECTS.map((project, idx) => (
+              {pillProjects.map((project, idx) => (
                 <span
                   key={project.slug}
                   className={`wh-shot absolute inset-0 ${idx > 0 ? "motion-reduce:hidden" : "z-[1]"}`}

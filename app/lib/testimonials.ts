@@ -13,6 +13,8 @@ export interface Testimonial {
   /** Short brand name, used on the contact page's case-study tabs. */
   brand: string;
   image: string;
+  /** Website hero preview image shown in the contact page showcase frame. */
+  previewImage?: string;
   website?: string;
   /** Brand colour used for the card's glow and accents. */
   accent?: string;
@@ -31,6 +33,7 @@ const ALL_TESTIMONIALS: Testimonial[] = [
     role: "Founder, Xcel Stiro",
     brand: "Xcel Stiro",
     image: "/Xcel%20logo%20image%202.webp",
+    previewImage: "/contact%20us%20reviews/xcel.png",
     website: "https://www.xcelstiro.com",
     accent: "#E0532B",
   },
@@ -41,6 +44,7 @@ const ALL_TESTIMONIALS: Testimonial[] = [
     role: "Founder, AMA Legal Solutions",
     brand: "AMA Legal",
     image: logo("WhatsApp_Image_2025-09-30_at_10.44.53_c9d9cf5d-removebg-preview 1.png"),
+    previewImage: "/contact%20us%20reviews/ama%201.svg",
     logoZoom: 2.2,
     website: "https://www.amalegalsolutions.com",
     accent: "#C9A24A",
@@ -52,6 +56,7 @@ const ALL_TESTIMONIALS: Testimonial[] = [
     role: "Founder, Delhi House Cafe",
     brand: "Delhi House",
     image: logo("image_url__2Ftrans-removebg-preview 1.png"),
+    previewImage: "/contact%20us%20reviews/delhihousecafe.svg",
     website: "https://www.delhihousecafe.com",
     accent: "#D9472F",
   },
@@ -62,6 +67,7 @@ const ALL_TESTIMONIALS: Testimonial[] = [
     role: "Founder, Anyadha",
     brand: "Anyadha",
     image: logo("Anyadha-removebg-preview 1.png"),
+    previewImage: "/contact%20us%20reviews/anyadha.svg",
     logoZoom: 1.35,
     accent: "#C9A24A",
   },
@@ -71,6 +77,7 @@ const ALL_TESTIMONIALS: Testimonial[] = [
     role: "Co-Founder, Foire",
     brand: "Foire",
     image: logo("foire_logo_1_-01-removebg-preview 1.png"),
+    previewImage: "/contact%20us%20reviews/foire.svg",
     accent: "#141619",
   },
 

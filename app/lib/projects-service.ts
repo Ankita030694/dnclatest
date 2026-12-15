@@ -6,7 +6,7 @@ import {
   where,
 } from "firebase/firestore";
 import { db } from "./firebase";
-import { PROJECTS_DATA, type ProjectDetail } from "./projects";
+import type { ProjectDetail } from "./projects";
 
 export interface FullProjectDetail extends ProjectDetail {
   id?: string;
@@ -68,14 +68,10 @@ export async function fetchPublishedProjects(): Promise<FullProjectDetail[]> {
       }
     }
 
-    const staticFallbacks: FullProjectDetail[] = PROJECTS_DATA.filter(
-      (p) => !seenSlugs.has(p.slug)
-    );
-
-    return [...firestoreProjects, ...staticFallbacks];
+    return firestoreProjects;
   } catch (err) {
-    console.warn("Firestore projects fallback to static:", err);
-    return PROJECTS_DATA;
+    console.warn("Failed to load projects from Firestore:", err);
+    return [];
   }
 }
 
@@ -93,9 +89,8 @@ export async function fetchProjectBySlug(
       );
     }
   } catch (err) {
-    console.warn("Firestore project detail fallback to static:", err);
+    console.warn("Failed to load project from Firestore:", err);
   }
 
-  const staticProject = PROJECTS_DATA.find((p) => p.slug === slug);
-  return staticProject ?? null;
+  return null;
 }

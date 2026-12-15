@@ -15,24 +15,27 @@ import ScreenCrack from "./components/ScreenCrack";
 
 const RECENT_WORK = [
   {
-    id: "designncode",
-    client: "DESIGNNCODE STUDIO",
+    id: "foire",
+    client: "FOIRE",
     summary:
-      "Reimagining what a digital flagship feels like—motion, depth, and zero forgettable pixels.",
-    hasVideo: true,
-  },
-  {
-    id: "kove",
-    client: "KOVE STUDIOS",
-    summary:
-      "A launch experience that turned passive scrollers into day-one believers.",
+      "Elevated digital showcase crafted for Foire's luxury salon furniture and studio equipment.",
+    image: "/New%20folder%20(2)/foire.svg",
     hasVideo: false,
   },
   {
-    id: "atelier",
-    client: "ATELIER NORD",
+    id: "sexsea",
+    client: "SEXSEA",
     summary:
-      "Tactile storytelling and living commerce crafted to linger in memory.",
+      "High-converting D2C skincare storefront engineered for speed, clarity, and repeat orders.",
+    image: "/New%20folder%20(2)/sexsea.svg",
+    hasVideo: false,
+  },
+  {
+    id: "delhihousecafe",
+    client: "DELHI HOUSE CAFE",
+    summary:
+      "Vibrant hospitality experience capturing the warmth and energy of Delhi House Cafe.",
+    image: "/New%20folder%20(2)/delhihousecafe.svg",
     hasVideo: false,
   },
 ];
@@ -154,44 +157,48 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
 
 const BLOWN_AWAY_PROJECTS = [
   {
-    id: "periton",
-    title: "Periton Film",
-    tags: "CINEMATIC WEB · MOTION · SEO",
+    id: "slay",
+    title: "Slay",
+    tags: "WEB DESIGN · MOTION · DEVELOPMENT",
     outcome:
-      "Turned a boutique film house into an Awwwards & 4× CSSDA darling overnight.",
+      "High-energy product storytelling built for instant recall and smooth 60 FPS motion.",
     badge: "PURE MAGIC.",
-    image: "/hero.jpg",
-    imagePosition: "object-center",
+    image: "/projects%208/slay.png",
+    // Screenshot sits centred on a white canvas; zoom until it spans the card.
+    imageZoom: 1.25,
   },
   {
-    id: "kautetzky",
-    title: "Kautetzky Forwarding",
-    tags: "STRATEGY · REDESIGN · SEO",
+    id: "kshaum",
+    title: "The Kshaum",
+    tags: "BRANDING · SHOPIFY · UI/UX DESIGN",
     outcome:
-      "3.4× more high-value B2B inquiries in just 90 days—zero cold outreach.",
+      "Refined digital storytelling celebrating timeless craft and effortless discovery.",
     badge: null,
-    image: "/herobg.jpg",
-    imagePosition: "object-bottom",
+    image: "/projects%208/thekshaum.png",
+    // Screenshot sits centred on a white canvas; zoom until it spans the card.
+    imageZoom: 1.25,
   },
   {
-    id: "kove-studio",
-    title: "Kove Studios",
-    tags: "IDENTITY · 3D MOTION · NEXT.JS",
+    id: "sexsea",
+    title: "SEXSEA",
+    tags: "D2C · SHOPIFY · CONVERSION",
     outcome:
-      "Sold out their global drop in 48 hours on a real-time interactive stage.",
+      "Clinical-grade skincare storefront engineered for speed, clarity, and repeat orders.",
     badge: null,
-    image: "/hero.jpg",
-    imagePosition: "object-top",
+    image: "/New%20folder%20(2)/sexsea.svg",
+    // Screenshot sits centred on a white canvas; zoom until it spans the card.
+    imageZoom: 1.12,
   },
   {
-    id: "volta-energy",
-    title: "Volta Clean Tech",
-    tags: "DESIGN SYSTEM · FLAGSHIP WEB",
+    id: "bloom",
+    title: "Bloom Cafe & Cakery",
+    tags: "BRANDING · WEB DESIGN · CUSTOM CODE",
     outcome:
-      "Helped close their Series A by making clean energy feel undeniably human.",
+      "Warm, tactile digital flagship crafted for artisan bakes and neighborhood charm.",
     badge: null,
-    image: "/herobg.jpg",
-    imagePosition: "object-center",
+    image: "/bloom.svg",
+    // Screenshot sits centred on a white canvas; zoom until it spans the card.
+    imageZoom: 1.12,
   },
 ];
 
@@ -832,11 +839,12 @@ export default function Home() {
                         </video>
                       ) : (
                         <Image
-                          src="/herobg.jpg"
+                          src={item.image}
                           alt={item.client}
                           fill
                           sizes="110px"
-                          className="object-cover"
+                          unoptimized={item.image.endsWith(".svg")}
+                          className="scale-[1.4] object-cover object-center"
                         />
                       )}
                     </span>
@@ -923,11 +931,12 @@ export default function Home() {
                             </video>
                           ) : (
                             <Image
-                              src="/herobg.jpg"
+                              src={item.image}
                               alt={item.client}
                               fill
                               sizes="120px"
-                              className="object-cover"
+                              unoptimized={item.image.endsWith(".svg")}
+                              className="scale-[1.4] object-cover object-center"
                             />
                           )}
                         </span>
@@ -944,9 +953,8 @@ export default function Home() {
                   })}
               </div>
 
-              <button
-                type="button"
-                onClick={cycleWork}
+              <Link
+                href="/work"
                 className={`relative z-10 flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-[11px] font-semibold tracking-[0.06em] text-white uppercase shadow-md transition-colors duration-300 active:scale-[0.99] ${
                   cardsHovered
                     ? "bg-[#DC4A20] hover:bg-[#C63F18]"
@@ -955,7 +963,7 @@ export default function Home() {
               >
                 <span>EXPLORE OUR RECENT WORK</span>
                 <HugeiconsIcon icon={ArrowRight02Icon} size={14} />
-              </button>
+              </Link>
             </div>
 
             {/* Organic Melted / Dripping Liquid Bottom Edge */}
@@ -1236,13 +1244,19 @@ export default function Home() {
                         the shot zooms a touch, a sheen sweeps and the badge wiggles. */}
                     <div className="relative aspect-[16/10] w-full overflow-visible transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-3 group-hover:-rotate-[1.5deg] motion-reduce:transition-none">
                       <div className="relative h-full w-full overflow-hidden rounded-xl bg-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.22)] ring-1 ring-white/25 transition-[box-shadow] duration-500 group-hover:shadow-[12px_14px_0_#141619] group-hover:ring-4 group-hover:ring-white">
-                        <Image
-                          src={project.image}
-                          alt={project.title}
-                          fill
-                          sizes="(max-width: 1024px) 80vw, 540px"
-                          className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none ${project.imagePosition}`}
-                        />
+                        <div
+                          className="absolute inset-0"
+                          style={{ scale: project.imageZoom }}
+                        >
+                          <Image
+                            src={project.image}
+                            alt={project.title}
+                            fill
+                            sizes="(max-width: 1024px) 80vw, 540px"
+                            unoptimized={project.image.endsWith(".svg")}
+                            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none"
+                          />
+                        </div>
                         <div
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-[left] duration-1000 ease-out group-hover:left-[150%] motion-reduce:hidden"
@@ -1273,6 +1287,17 @@ export default function Home() {
                   </article>
                 ))}
               </div>
+            </div>
+
+            {/* Bottom-center View All CTA pinned while the orange carousel section remains visible */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex justify-center sm:bottom-8">
+              <Link
+                href="/work"
+                className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-semibold tracking-[0.06em] text-slate-950 uppercase shadow-[0_12px_28px_rgba(15,23,42,0.18)] transition hover:bg-[#141619] hover:text-white active:scale-[0.98]"
+              >
+                <span>View all</span>
+                <HugeiconsIcon icon={ArrowRight02Icon} size={15} strokeWidth={2} />
+              </Link>
             </div>
           </div>
         </div>

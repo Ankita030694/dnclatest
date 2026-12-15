@@ -12,9 +12,9 @@ import {
 import Navbar from "../components/Navbar";
 import BlurText from "../components/BlurText";
 import FaqSection from "../components/FaqSection";
-import TestimonialSection from "../components/TestimonialSection";
 import { TESTIMONIALS } from "../lib/testimonials";
 import Footer from "../components/Footer";
+import { Perch } from "../components/Doodles";
 import { saveInquiryReceipt } from "../lib/inquiry-receipt";
 
 const SERVICE_OPTIONS = [
@@ -240,8 +240,18 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="!mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#DC4A20] px-5 py-4 text-sm font-semibold tracking-[0.06em] text-white uppercase transition hover:bg-[#E03B00] disabled:opacity-60"
+                      className="group relative !mt-12 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#DC4A20] px-5 py-4 text-sm font-semibold tracking-[0.06em] text-white uppercase transition hover:bg-[#E03B00] disabled:opacity-60"
                     >
+                      {/* Perch sits on the button's top edge, legs dangling over the front.
+                          Its seat line is 96/150 of its height, so top = -0.64 * 64px. */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-[41px] right-6 h-16 w-[51px]"
+                      >
+                        <span className="block h-full w-full transition-transform duration-300 ease-[cubic-bezier(0.34,1.8,0.64,1)] group-hover:-translate-y-1.5">
+                          <Perch delay={0.3} className="h-full w-full" />
+                        </span>
+                      </span>
                       <span>{submitting ? "Sending..." : "Send inquiry"}</span>
                       <HugeiconsIcon
                         icon={ArrowRight02Icon}
@@ -359,13 +369,14 @@ export default function ContactPage() {
                 </blockquote>
 
                 {/* Framed Showcase Image */}
-                <div className="relative mt-6 aspect-[16/10] w-full overflow-hidden rounded-lg border-4 border-[#141619] bg-white shadow-[0_18px_40px_rgba(15,23,42,0.14)]">
+                <div className="relative mt-6 aspect-[16/10] w-full overflow-hidden rounded-lg border-4 border-[#141619] bg-[#141619] shadow-[0_18px_40px_rgba(15,23,42,0.14)]">
                   <Image
-                    src={currentCase.image}
-                    alt={currentCase.brand}
+                    src={currentCase.previewImage ?? currentCase.image}
+                    alt={`${currentCase.brand} website preview`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 420px"
-                    className="object-contain p-8"
+                    unoptimized={(currentCase.previewImage ?? currentCase.image).endsWith(".svg")}
+                    className="object-cover object-center"
                   />
                 </div>
               </div>
@@ -386,13 +397,13 @@ export default function ContactPage() {
                           : "text-slate-400 hover:text-slate-700"
                       }`}
                     >
-                      {isActive && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-x-0 top-0 h-[2.5px] bg-[#DC4A20]"
-                        />
-                      )}
-                      {item.brand}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute inset-x-0 top-0 h-[2.5px] bg-[#DC4A20] transition-opacity ${
+                          isActive ? "opacity-100" : "opacity-0"
+                        }`}
+                      />
+                      <span>{item.brand}</span>
                     </button>
                   );
                 })}
@@ -402,11 +413,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <div className="relative z-20 mt-[15px] mb-[8px]">
-        <TestimonialSection />
-      </div>
-
-      <div className="relative z-20">
+      <div className="relative z-20 mt-[15px]">
         <FaqSection tightTop />
       </div>
 

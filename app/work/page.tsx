@@ -5,7 +5,6 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import WorkHero from "../components/WorkHero";
 import WorkShowcase from "../components/WorkShowcase";
-import { PROJECTS_DATA } from "../lib/projects";
 import {
   fetchPublishedProjects,
   type FullProjectDetail,
@@ -14,12 +13,12 @@ import {
 export default function WorkPage() {
   const gridRef = useRef<HTMLElement>(null);
   const [isLightBg, setIsLightBg] = useState(false);
-  const [projects, setProjects] = useState<FullProjectDetail[]>(PROJECTS_DATA);
+  const [projects, setProjects] = useState<FullProjectDetail[]>([]);
 
   useEffect(() => {
     let active = true;
     fetchPublishedProjects().then((live) => {
-      if (active && live.length > 0) setProjects(live);
+      if (active) setProjects(live);
     });
     return () => {
       active = false;
@@ -31,6 +30,7 @@ export default function WorkPage() {
       <Navbar isLightBg={isLightBg} />
 
       <WorkHero
+        projects={projects}
         onLightBgChange={setIsLightBg}
         onExplore={() =>
           gridRef.current?.scrollIntoView({ behavior: "smooth" })

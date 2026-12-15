@@ -8,11 +8,16 @@ import Navbar from "../../components/Navbar";
 import BlurText from "../../components/BlurText";
 import FaqSection from "../../components/FaqSection";
 import Footer from "../../components/Footer";
-import { PROJECTS_DATA } from "../../lib/projects";
-import { fetchProjectBySlug } from "../../lib/projects-service";
+import {
+  fetchProjectBySlug,
+  fetchPublishedProjects,
+} from "../../lib/projects-service";
 
-export function generateStaticParams() {
-  return PROJECTS_DATA.map((project) => ({ slug: project.slug }));
+// Cache Components needs at least one param; a placeholder resolves to notFound().
+export async function generateStaticParams() {
+  const projects = await fetchPublishedProjects();
+  if (projects.length === 0) return [{ slug: "__placeholder__" }];
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 async function ProjectDetailContent({

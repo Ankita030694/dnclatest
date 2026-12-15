@@ -275,3 +275,40 @@ export function Sunny(props: CreatureProps) {
     </Creature>
   );
 }
+
+/**
+ * Blue blob that sits on a ledge, hands gripping the edge and legs dangling.
+ * The ledge is at y=96 of the 150-unit viewBox: align that line with the edge.
+ */
+export function Perch(props: CreatureProps) {
+  const reduce = useReducedMotion();
+  return (
+    <Creature viewBox="0 0 120 150" bob={0} {...props}>
+      {() => (
+        <>
+          {[
+            { x: 46, swing: [8, -14, 8], delay: 0 },
+            { x: 74, swing: [-14, 8, -14], delay: 0 },
+          ].map((leg) => (
+            <motion.g
+              key={leg.x}
+              style={{ transformBox: "view-box", transformOrigin: `${leg.x}px 94px` }}
+              animate={reduce ? undefined : { rotate: leg.swing }}
+              transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <path d={`M${leg.x} 94 V132`} stroke="#1B2C96" strokeWidth="9" strokeLinecap="round" />
+              <ellipse cx={leg.x + 3} cy="136" rx="9" ry="6" fill={INK} />
+            </motion.g>
+          ))}
+          <rect x="20" y="22" width="80" height="78" rx="30" fill="#263BBF" />
+          <rect x="20" y="22" width="80" height="22" rx="11" fill="#3B52D9" />
+          <ellipse cx="18" cy="96" rx="8" ry="6" fill="#1B2C96" />
+          <ellipse cx="102" cy="96" rx="8" ry="6" fill="#1B2C96" />
+          <Eye cx={47} cy={58} r={11} pupil={5} blinkDelay={(props.delay ?? 0) + 1.3} />
+          <Eye cx={73} cy={58} r={11} pupil={5} blinkDelay={(props.delay ?? 0) + 1.3} />
+          <path d="M52 78 q8 7 16 0" stroke={INK} strokeWidth="4" strokeLinecap="round" fill="none" />
+        </>
+      )}
+    </Creature>
+  );
+}
