@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ProjectImage from "./ProjectImage";
 import gsap from "gsap";
 import { motion } from "motion/react";
 import HeroShell, {
@@ -52,14 +52,15 @@ export default function WorkHero({
       floating={floatingProjects.map((project, idx) => (
         <HeroFloat key={project.slug} slot={idx as 0 | 1 | 2 | 3}>
           <HeroCard href={`/work/${project.slug}`} label={project.title}>
-            <Image
+            <ProjectImage
+              trim
               src={project.image}
               alt=""
               fill
               sizes="200px"
               loading="eager"
               draggable={false}
-              className="scale-150 object-cover transition-transform duration-500 group-hover:scale-[1.65]"
+              className="object-cover object-center transition-transform duration-500 group-hover:scale-110"
             />
           </HeroCard>
         </HeroFloat>
@@ -70,13 +71,14 @@ export default function WorkHero({
             href: `/work/${project.slug}`,
             label: project.title,
             node: (
-              <Image
+              <ProjectImage
+                trim
                 src={project.image}
                 alt=""
                 fill
                 sizes="150px"
                 loading="eager"
-                className="scale-150 object-cover"
+                className="object-cover object-center"
               />
             ),
           }))}
@@ -96,13 +98,14 @@ export default function WorkHero({
                   key={project.slug}
                   className={`wh-shot absolute inset-0 ${idx > 0 ? "motion-reduce:hidden" : "z-[1]"}`}
                 >
-                  <Image
+                  <ProjectImage
+                    trim
                     src={project.image}
                     alt=""
                     fill
                     sizes="110px"
                     loading="eager"
-                    className="scale-150 object-cover"
+                    className="object-cover object-center"
                   />
                 </span>
               ))}

@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -9,6 +8,7 @@ import Navbar from "../../components/Navbar";
 import BlurText from "../../components/BlurText";
 import FaqSection from "../../components/FaqSection";
 import Footer from "../../components/Footer";
+import ProjectImage from "../../components/ProjectImage";
 import {
   fetchProjectBySlug,
   fetchPublishedProjects,
@@ -41,7 +41,8 @@ async function ProjectDetailContent({
       {/* Full-Viewport Scrolling Project Hero (10px Padding on All 4 Sides + Bottom-Left Editorial Overlay) */}
       <section className="relative z-0 h-screen min-h-[560px] w-full bg-white p-[10px]">
         <div className="relative flex h-full w-full items-end overflow-hidden rounded-2xl bg-slate-950 sm:rounded-3xl">
-          <Image
+          <ProjectImage
+            trim
             src={project.image}
             alt={project.title}
             fill
@@ -206,7 +207,7 @@ async function ProjectDetailContent({
                         : "aspect-[16/10]"
                     }`}
                   >
-                    <Image
+                    <ProjectImage
                       src={imgUrl}
                       alt={`${project.title} showcase ${idx + 1}`}
                       fill

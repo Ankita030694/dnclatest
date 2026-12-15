@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, type CSSProperties } from "react";
-import Image from "next/image";
+import ProjectImage from "./ProjectImage";
 import Link from "next/link";
 import {
   motion,
@@ -125,16 +125,17 @@ function ProjectCard({
           initial={reduceMotion ? false : { clipPath: "inset(100% 0% 0% 0% round 16px)" }}
           animate={frameInView || reduceMotion ? { clipPath: "inset(0% 0% 0% 0% round 16px)" } : undefined}
           transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
-          className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border-[5px] sm:border-[6px]"
+          className="relative aspect-[16/9] w-full overflow-hidden rounded-[16px] border-[5px] sm:border-[6px]"
           style={{ borderColor: theme.fg, background: theme.fg }}
         >
-          <Image
+          <ProjectImage
+            trim
             src={project.image}
             alt={project.title}
             fill
             sizes="(max-width: 768px) 100vw, 46vw"
             loading={idx < 2 ? "eager" : "lazy"}
-            className="object-cover object-top"
+            className="object-cover object-center"
           />
         </motion.div>
       </Link>
