@@ -67,7 +67,7 @@ const ALL_TESTIMONIALS: Testimonial[] = [
     role: "Founder, Anyadha",
     brand: "Anyadha",
     image: logo("Anyadha-removebg-preview 1.png"),
-    previewImage: "/contact%20us%20reviews/anyadha.svg",
+    previewImage: "/anyadha.svg",
     logoZoom: 1.35,
     accent: "#C9A24A",
   },
@@ -77,11 +77,44 @@ const ALL_TESTIMONIALS: Testimonial[] = [
     role: "Co-Founder, Foire",
     brand: "Foire",
     image: logo("foire_logo_1_-01-removebg-preview 1.png"),
-    previewImage: "/contact%20us%20reviews/foire.svg",
+    previewImage: "/foire.svg",
     accent: "#141619",
   },
 
   // ---- Drafts: fill in the client's real quote, name and role to publish. ----
+  // Homepage brands still waiting on their real quote and logo file.
+  {
+    quote: "",
+    author: "",
+    role: "The Fat Cookie Co.",
+    brand: "Fat Cookie",
+    image: "",
+    accent: "#8B4A2B",
+  },
+  {
+    quote: "",
+    author: "",
+    role: "Slay",
+    brand: "Slay",
+    image: "",
+    accent: "#263BBF",
+  },
+  {
+    quote: "",
+    author: "Nikita Joshi",
+    role: "Divine Agro",
+    brand: "Divine Agro",
+    image: "",
+    accent: "#3F7D3A",
+  },
+  {
+    quote: "",
+    author: "Geetanjali Team",
+    role: "Geetanjali Academy",
+    brand: "Geetanjali Academy",
+    image: "",
+    accent: "#C9A24A",
+  },
   {
     quote: "",
     author: "",
@@ -124,7 +157,23 @@ const ALL_TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-/** Reviews ready to show: drafts without a real quote and author are left out. */
-export const TESTIMONIALS = ALL_TESTIMONIALS.filter(
-  (t) => t.quote.trim() !== "" && t.author.trim() !== "",
-);
+const isReady = (t: Testimonial) =>
+  t.quote.trim() !== "" && t.author.trim() !== "" && t.image !== "";
+
+/** Reviews ready to show: drafts without a real quote, author and logo are left out. */
+export const TESTIMONIALS = ALL_TESTIMONIALS.filter(isReady);
+
+// Brands on the homepage review cards, in this order. A brand shows up as soon
+// as its entry above has a real quote, author and logo.
+const HOME_BRANDS = [
+  "Fat Cookie",
+  "Xcel Stiro",
+  "Slay",
+  "Delhi House",
+  "Divine Agro",
+  "Geetanjali Academy",
+];
+
+export const HOME_TESTIMONIALS = HOME_BRANDS.map((brand) =>
+  ALL_TESTIMONIALS.find((t) => t.brand === brand),
+).filter((t): t is Testimonial => t !== undefined && isReady(t));

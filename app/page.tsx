@@ -9,6 +9,7 @@ import Navbar from "./components/Navbar";
 import BlogsSection from "./components/BlogsSection";
 import FaqSection from "./components/FaqSection";
 import TestimonialSection from "./components/TestimonialSection";
+import { HOME_TESTIMONIALS } from "./lib/testimonials";
 import Footer from "./components/Footer";
 import BlurText from "./components/BlurText";
 import ScreenCrack from "./components/ScreenCrack";
@@ -42,7 +43,6 @@ const RECENT_WORK = [
 
 interface PinwheelCard {
   id: string;
-  views: string;
   image: string;
   imageClassName?: string;
   fanX: number;
@@ -59,7 +59,6 @@ interface PinwheelCard {
 const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   {
     id: "pw-1",
-    views: "3.4× ROI",
     image: "/hero%20copy/annapurna.png",
     imageClassName: "object-center",
     url: "https://annapurnastory.com/",
@@ -72,7 +71,6 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-2",
-    views: "4× CSSDA",
     image: "/hero%20copy/credsettle.png",
     imageClassName: "object-center",
     // TODO: add CredSettle's live URL
@@ -85,7 +83,6 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-3",
-    views: "99 Score",
     image: "/hero%20copy/sexsea.png",
     imageClassName: "object-center",
     // TODO: add SexSea's live URL
@@ -98,7 +95,6 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-4",
-    views: "100+ Live",
     image: "/hero%20copy/slay.png",
     imageClassName: "object-center",
     url: "https://www.slaystrategy.com/",
@@ -111,7 +107,6 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-5",
-    views: "Series A",
     image: "/xcel.png",
     imageClassName: "object-center",
     fanX: -0.22,
@@ -122,7 +117,6 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-6",
-    views: "Awwwards",
     image: "/The%20Fat%20Cookie%20Co.%20Hero.png",
     imageClassName: "object-center",
     fanX: -0.2,
@@ -133,7 +127,6 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-7",
-    views: "60 FPS",
     image: "/bunt.png",
     imageClassName: "object-center",
     fanX: -0.17,
@@ -144,7 +137,6 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-8",
-    views: "Global",
     image: "/cacti.png",
     imageClassName: "object-center",
     fanX: -0.24,
@@ -1000,28 +992,16 @@ export default function Home() {
                 >
                   <Image
                     src={card.image}
-                    alt={`${card.views} views`}
+                    alt={card.name ?? "DesignnCode project"}
                     fill
                     sizes="200px"
                     className={`object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none ${card.imageClassName ?? "object-center"}`}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-60"
                   />
                   {/* Light sheen that sweeps across on hover */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-y-0 -left-full z-10 w-2/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-[left] duration-700 ease-out group-hover:left-[140%] motion-reduce:hidden"
                   />
-                  <div className="relative z-10 flex h-full flex-col justify-end p-3 text-white transition-transform duration-500 ease-out group-hover:-translate-y-1">
-                    <span className="text-[9px] font-medium text-white/75">
-                      Impact
-                    </span>
-                    <span className="origin-left text-sm font-semibold tracking-tight transition-[color,transform] duration-300 group-hover:scale-110 group-hover:text-[#FFD23F] sm:text-base">
-                      {card.views}
-                    </span>
-                  </div>
                   {card.url && (
                     <a
                       href={card.url}
@@ -1307,10 +1287,10 @@ export default function Home() {
         <BlogsSection />
 
         <div className="relative z-20 mt-[15px] mb-[8px]">
-          <TestimonialSection />
+          <TestimonialSection testimonials={HOME_TESTIMONIALS} />
         </div>
 
-        <div className="relative z-20 mt-[76px] mb-[15px] sm:mt-[112px]">
+        <div className="relative z-20 mt-[113px] mb-[15px] sm:mt-[162px]">
           <FaqSection tightTop />
         </div>
       </div>
