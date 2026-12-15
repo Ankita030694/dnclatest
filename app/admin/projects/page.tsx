@@ -14,7 +14,6 @@ import {
   updateDoc,
   where,
 } from "firebase/firestore";
-import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Add01Icon,
@@ -26,9 +25,12 @@ import {
   ImageUploadIcon,
   Search01Icon,
 } from "@hugeicons/core-free-icons";
-import { db, storage } from "../../lib/firebase";
+import { db } from "../../lib/firebase";
 import { slugify } from "../../lib/seo-utils";
-import { compressImageFile } from "../../lib/image-compress";
+import {
+  formatStorageError,
+  uploadAdminFile,
+} from "../../lib/storage-upload";
 import { useAdminDialog } from "../AdminDialog";
 
 const TipTapEditor = dynamic(() => import("../blogs/TipTapEditor"), {
@@ -265,30 +267,26 @@ export default function AdminProjectsPage() {
   };
 
   const handleCoverUpload = async (file: File) => {
-    if (file.size > 15 * 1024 * 1024) {
+    if (file.size > 50 * 1024 * 1024) {
       await notify({
         title: "File Too Large",
-        message: "Cover image must be under 15MB.",
+        message: "File must be under 50MB.",
         tone: "error",
       });
       return;
     }
     setUploadingCover(true);
     try {
-      const compressed = await compressImageFile(file, 1800, 0.85);
-      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const storageRef = ref(
-        storage,
-        `project-images/${Date.now()}_${cleanName}.jpg`
-      );
-      await uploadBytes(storageRef, compressed, { contentType: "image/jpeg" });
-      const url = await getDownloadURL(storageRef);
-      setForm((prev) => ({ ...prev, image: url }));
+      const result = await uploadAdminFile(file, "project-images", {
+        maxDimension: 1800,
+        quality: 0.85,
+      });
+      setForm((prev) => ({ ...prev, image: result.url }));
     } catch (err) {
       console.error("Project cover upload failed:", err);
       await notify({
         title: "Upload Failed",
-        message: "Upload failed. Check Firebase Storage rules.",
+        message: formatStorageError(err),
         tone: "error",
       });
     } finally {
@@ -301,23 +299,23 @@ export default function AdminProjectsPage() {
     if (arr.length === 0) return;
 
     const uploadedUrls: string[] = [];
+    let lastError: unknown = null;
     for (let i = 0; i < arr.length; i++) {
       const file = arr[i];
+      if (file.size > 50 * 1024 * 1024) {
+        lastError = new Error(`${file.name} exceeds 50MB limit.`);
+        continue;
+      }
       setUploadingGalleryText(`Uploading ${i + 1} of ${arr.length}...`);
       try {
-        const compressed = await compressImageFile(file, 1800, 0.85);
-        const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-        const storageRef = ref(
-          storage,
-          `project-gallery/${Date.now()}_${i}_${cleanName}.jpg`
-        );
-        await uploadBytes(storageRef, compressed, {
-          contentType: "image/jpeg",
+        const result = await uploadAdminFile(file, "project-gallery", {
+          maxDimension: 1800,
+          quality: 0.85,
         });
-        const url = await getDownloadURL(storageRef);
-        uploadedUrls.push(url);
+        uploadedUrls.push(result.url);
       } catch (err) {
         console.error("Gallery upload error:", err);
+        lastError = err;
       }
     }
 
@@ -328,6 +326,14 @@ export default function AdminProjectsPage() {
       }));
     }
     setUploadingGalleryText("");
+
+    if (lastError && uploadedUrls.length < arr.length) {
+      await notify({
+        title: "Gallery Upload Issue",
+        message: formatStorageError(lastError),
+        tone: "error",
+      });
+    }
   };
 
   const handleAddGalleryUrl = async () => {
@@ -821,7 +827,6 @@ export default function AdminProjectsPage() {
                   <input
                     ref={galleryInputRef}
                     type="file"
-                    accept="image/*"
                     multiple
                     className="hidden"
                     onChange={(e) => {
@@ -993,7 +998,6 @@ export default function AdminProjectsPage() {
               <input
                 ref={coverInputRef}
                 type="file"
-                accept="image/*"
                 className="hidden"
                 onChange={(e) => {
                   const file = e.target.files?.[0];

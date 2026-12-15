@@ -1,0 +1,545 @@
+{
+  "meta": {
+    "exportedAt": "2026-12-12T04:40:13.582Z",
+    "sourceProjectId": "designncode-dcd54",
+    "counts": {
+      "blogs": 6,
+      "blogFaqs": 0,
+      "blogReviews": 0,
+      "blog_images": 0,
+      "projects": 8
+    }
+  },
+  "collections": {
+    "blogs": [
+      {
+        "id": "5WndYm9TRBCN43wndjNZ",
+        "data": {
+          "readTime": "4 MIN READ",
+          "category": "Studio Journal",
+          "subtitle": "Lead with conviction, not clutter",
+          "paragraphs": [
+            "Most brands don't have a visibility problem. They have a clarity problem. When a potential client lands on your page, their brain makes a quiet decision in less than three seconds: does this feel like the future I want, or just another template shouting for attention?",
+            "We see teams pour months into ad campaigns and feature checklists only to send visitors to a homepage that feels hesitant, cluttered, or indistinguishable from five competitors down the street. Attention is fragile—if your first screen doesn't spark recognition, no amount of clever copy below the fold will rescue it."
+          ],
+          "image": "/hero.jpg",
+          "description": "<p>Most brands don't have a visibility problem. They have a clarity problem. When a potential client lands on your page, their brain makes a quiet decision in less than three seconds: does this feel like the future I want, or just another template shouting for attention?</p><p>We see teams pour months into ad campaigns and feature checklists only to send visitors to a homepage that feels hesitant, cluttered, or indistinguishable from five competitors down the street. Attention is fragile—if your first screen doesn't spark recognition, no amount of clever copy below the fold will rescue it.</p><h2>Lead with conviction, not clutter</h2><p>Every element above the fold should earn its air. Strong typography, intentional pacing, and an unmistakable point of view tell your visitor they're in capable hands before they ever read a bullet point.</p><p>When design removes friction and amplifies emotion at the exact same moment, conversion stops feeling like a trick—and starts feeling inevitable.</p>",
+          "subheading": "Lead with conviction, not clutter",
+          "status": "published",
+          "title": "WHY PEOPLE LEAVE YOUR SITE IN 3 SECONDS (AND HOW TO MAKE THEM STAY)",
+          "date": "12 JAN 2025",
+          "author": "DesignnCode Studio",
+          "excerpt": "Your visitors aren't looking for more features—they're looking for a feeling. When a page speaks with clarity and soul, everything clicks...",
+          "content": "<p>Most brands don't have a visibility problem. They have a clarity problem. When a potential client lands on your page, their brain makes a quiet decision in less than three seconds: does this feel like the future I want, or just another template shouting for attention?</p><p>We see teams pour months into ad campaigns and feature checklists only to send visitors to a homepage that feels hesitant, cluttered, or indistinguishable from five competitors down the street. Attention is fragile—if your first screen doesn't spark recognition, no amount of clever copy below the fold will rescue it.</p><h2>Lead with conviction, not clutter</h2><p>Every element above the fold should earn its air. Strong typography, intentional pacing, and an unmistakable point of view tell your visitor they're in capable hands before they ever read a bullet point.</p><p>When design removes friction and amplifies emotion at the exact same moment, conversion stops feeling like a trick—and starts feeling inevitable.</p>",
+          "metaTitle": "WHY PEOPLE LEAVE YOUR SITE IN 3 SECONDS (AND HOW TO MAKE...",
+          "slug": "brand-converting",
+          "closingParagraphs": [
+            "Every element above the fold should earn its air. Strong typography, intentional pacing, and an unmistakable point of view tell your visitor they're in capable hands before they ever read a bullet point.",
+            "When design removes friction and amplifies emotion at the exact same moment, conversion stops feeling like a trick—and starts feeling inevitable."
+          ],
+          "imageClassName": "object-center",
+          "created": 1796988357918,
+          "metaDescription": "Your visitors aren't looking for more features—they're looking for a feeling. When a page speaks with clarity and soul, everything clicks..."
+        },
+        "subcollections": {
+          "faqs": [],
+          "reviews": []
+        }
+      },
+      {
+        "id": "8lkrTR8ZtI9h7FQS5cQW",
+        "data": {
+          "metaTitle": "TYPOGRAPHY IS VOICE: WHY SCALE CHANGES EVERYTHING",
+          "slug": "typography-that-speaks",
+          "subheading": "Let contrast do the heavy lifting",
+          "created": 1796988540688,
+          "date": "24 FEB 2025",
+          "paragraphs": [
+            "Before a visitor decodes a single word on your website, they feel the silhouette of your type. Tight tracking signals urgency; generous leading feels composed; bold scale announces that you aren't asking for permission to be in the room.",
+            "Too many digital products treat typography as a late-stage styling pass instead of the structural backbone of the entire experience."
+          ],
+          "subtitle": "Let contrast do the heavy lifting",
+          "readTime": "3 MIN READ",
+          "excerpt": "Before a single sentence is read, weight, rhythm, and whitespace already told your visitor whether they belong here...",
+          "content": "<p>Before a visitor decodes a single word on your website, they feel the silhouette of your type. Tight tracking signals urgency; generous leading feels composed; bold scale announces that you aren't asking for permission to be in the room.</p><p>Too many digital products treat typography as a late-stage styling pass instead of the structural backbone of the entire experience.</p><h2>Let contrast do the heavy lifting</h2><p>Pair an unapologetic display voice with quiet, breathable body copy and suddenly you don't need boxes, borders, or badges to tell people what matters.</p><p>Type is the cheapest, sharpest emotional instrument on the web—if you're brave enough to let it take the stage.</p>",
+          "category": "Studio Journal",
+          "status": "published",
+          "closingParagraphs": [
+            "Pair an unapologetic display voice with quiet, breathable body copy and suddenly you don't need boxes, borders, or badges to tell people what matters.",
+            "Type is the cheapest, sharpest emotional instrument on the web—if you're brave enough to let it take the stage."
+          ],
+          "author": "DesignnCode Studio",
+          "description": "<p>Before a visitor decodes a single word on your website, they feel the silhouette of your type. Tight tracking signals urgency; generous leading feels composed; bold scale announces that you aren't asking for permission to be in the room.</p><p>Too many digital products treat typography as a late-stage styling pass instead of the structural backbone of the entire experience.</p><h2>Let contrast do the heavy lifting</h2><p>Pair an unapologetic display voice with quiet, breathable body copy and suddenly you don't need boxes, borders, or badges to tell people what matters.</p><p>Type is the cheapest, sharpest emotional instrument on the web—if you're brave enough to let it take the stage.</p>",
+          "metaDescription": "Before a single sentence is read, weight, rhythm, and whitespace already told your visitor whether they belong here...",
+          "image": "/herobg.jpg",
+          "title": "TYPOGRAPHY IS VOICE: WHY SCALE CHANGES EVERYTHING",
+          "imageClassName": "object-bottom brightness-95"
+        },
+        "subcollections": {
+          "faqs": [],
+          "reviews": []
+        }
+      },
+      {
+        "id": "FrmAqvoYJjBYiwzSxslM",
+        "data": {
+          "slug": "craft-over-noise",
+          "closingParagraphs": [
+            "We build every site as a lasting flagship rather than a disposable campaign—combining editorial clarity, custom WebGL & motion craft, and rock-solid engineering.",
+            "Because when people feel the care behind your work, they naturally trust the team who built it."
+          ],
+          "author": "DesignnCode Studio",
+          "date": "21 MAR 2025",
+          "metaTitle": "BUILDING DIGITAL FLAGSHIPS THAT EARN TRUST ON SIGHT",
+          "excerpt": "Speed, restraint, and emotional pacing—the quiet architecture behind websites that convert without ever begging for attention...",
+          "content": "<p>Trust on the internet is won in milliseconds and lost just as fast. A lagging scroll, a jarring layout shift, or a generic headline whispers that the details weren't watched closely.</p><p>By contrast, a flagship that loads cleanly, responds smoothly to every gesture, and speaks with human warmth communicates competence before a sales call is ever booked.</p><h2>Craft is the strategy</h2><p>We build every site as a lasting flagship rather than a disposable campaign—combining editorial clarity, custom WebGL & motion craft, and rock-solid engineering.</p><p>Because when people feel the care behind your work, they naturally trust the team who built it.</p>",
+          "created": 1796988661393,
+          "updatedAt": 1796991578584,
+          "description": "<p>Trust on the internet is won in milliseconds and lost just as fast. A lagging scroll, a jarring layout shift, or a generic headline whispers that the details weren't watched closely.</p><p>By contrast, a flagship that loads cleanly, responds smoothly to every gesture, and speaks with human warmth communicates competence before a sales call is ever booked.</p><h2>Craft is the strategy</h2><p>We build every site as a lasting flagship rather than a disposable campaign—combining editorial clarity, custom WebGL & motion craft, and rock-solid engineering.</p><p>Because when people feel the care behind your work, they naturally trust the team who built it.</p>",
+          "imageClassName": "object-bottom",
+          "image": "/pexels-marek-piwnicki-3907296-13327776.jpg",
+          "title": "BUILDING DIGITAL FLAGSHIPS THAT EARN TRUST ON SIGHT",
+          "metaDescription": "Speed, restraint, and emotional pacing—the quiet architecture behind websites that convert without ever begging for attention...",
+          "subheading": "Craft is the strategy",
+          "readTime": "4 MIN READ",
+          "status": "published",
+          "category": "Studio Journal",
+          "paragraphs": [
+            "Trust on the internet is won in milliseconds and lost just as fast. A lagging scroll, a jarring layout shift, or a generic headline whispers that the details weren't watched closely.",
+            "By contrast, a flagship that loads cleanly, responds smoothly to every gesture, and speaks with human warmth communicates competence before a sales call is ever booked."
+          ],
+          "subtitle": "Craft is the strategy"
+        },
+        "subcollections": {
+          "faqs": [],
+          "reviews": []
+        }
+      },
+      {
+        "id": "GUgeMP3BY1RT57ER8CcE",
+        "data": {
+          "metaDescription": "Great animation doesn't shout 'look at me.' It guides your eye, softens the edges, and turns a cold screen into a living conversation...",
+          "readTime": "4 MIN READ",
+          "slug": "motion-like-breathing",
+          "subheading": "Choreography over decoration",
+          "category": "Studio Journal",
+          "date": "10 FEB 2025",
+          "description": "<p>Bad motion is loud. It bounces when nothing asked it to bounce, delays your click by half a second, and makes you painfully aware that someone just discovered a new animation library.</p><p>Great motion is invisible until you take it away. It gives weight to typography, softens abrupt state changes, and makes scrolling through a digital story feel like turning heavy, well-printed pages.</p><h2>Choreography over decoration</h2><p>At DesignnCode, every easing curve is tuned against real human rhythm—how fast your eye settles, when curiosity peaks, and how calm a layout feels once it lands.</p><p>When motion respects attention instead of hijacking it, the whole brand suddenly feels alive.</p>",
+          "closingParagraphs": [
+            "At DesignnCode, every easing curve is tuned against real human rhythm—how fast your eye settles, when curiosity peaks, and how calm a layout feels once it lands.",
+            "When motion respects attention instead of hijacking it, the whole brand suddenly feels alive."
+          ],
+          "author": "DesignnCode Studio",
+          "subtitle": "Choreography over decoration",
+          "paragraphs": [
+            "Bad motion is loud. It bounces when nothing asked it to bounce, delays your click by half a second, and makes you painfully aware that someone just discovered a new animation library.",
+            "Great motion is invisible until you take it away. It gives weight to typography, softens abrupt state changes, and makes scrolling through a digital story feel like turning heavy, well-printed pages."
+          ],
+          "metaTitle": "WHEN MOTION FEELS LIKE BREATHING, NOT A GIMMICK",
+          "imageClassName": "object-center",
+          "excerpt": "Great animation doesn't shout 'look at me.' It guides your eye, softens the edges, and turns a cold screen into a living conversation...",
+          "content": "<p>Bad motion is loud. It bounces when nothing asked it to bounce, delays your click by half a second, and makes you painfully aware that someone just discovered a new animation library.</p><p>Great motion is invisible until you take it away. It gives weight to typography, softens abrupt state changes, and makes scrolling through a digital story feel like turning heavy, well-printed pages.</p><h2>Choreography over decoration</h2><p>At DesignnCode, every easing curve is tuned against real human rhythm—how fast your eye settles, when curiosity peaks, and how calm a layout feels once it lands.</p><p>When motion respects attention instead of hijacking it, the whole brand suddenly feels alive.</p>",
+          "image": "/pexels-marek-piwnicki-3907296-13327776.jpg",
+          "created": 1796988480307,
+          "title": "WHEN MOTION FEELS LIKE BREATHING, NOT A GIMMICK",
+          "status": "published"
+        },
+        "subcollections": {
+          "faqs": [],
+          "reviews": []
+        }
+      },
+      {
+        "id": "fubCb1GlTBU6I33hsN7G",
+        "data": {
+          "created": 1796988419879,
+          "subtitle": "Where unforgettable craft actually lives",
+          "metaDescription": "Everyone is racing to ship faster. But the work people remember five years later was never rushed—it was cared for in every micro-detail...",
+          "subheading": "Where unforgettable craft actually lives",
+          "metaTitle": "THE QUIET POWER OF SLOWING DOWN TO MAKE SOMETHING REAL",
+          "readTime": "5 MIN READ",
+          "imageClassName": "object-center",
+          "category": "Studio Journal",
+          "closingParagraphs": [
+            "When you slow down just enough to question the first obvious layout, you discover the transition that makes a scroll feel weightless, or the single sentence that says what three paragraphs couldn't.",
+            "Speed ships deliverables. Care builds icons—and the brands that last know the difference."
+          ],
+          "description": "<p>There is enormous pressure in the creative industry to move fast. Clients want quick turnarounds. Agencies compete on speed. Junior designers are praised for output volume. And yet, the work that lasts—the work that genuinely moves businesses forward—almost always comes from slowing down.</p><p>This isn't a romanticized argument for endless deliberation. It's a practical observation about what happens when you give an idea room to breathe before locking it into pixels and production code.</p><h2>Where unforgettable craft actually lives</h2><p>When you slow down just enough to question the first obvious layout, you discover the transition that makes a scroll feel weightless, or the single sentence that says what three paragraphs couldn't.</p><p>Speed ships deliverables. Care builds icons—and the brands that last know the difference.</p>",
+          "title": "THE QUIET POWER OF SLOWING DOWN TO MAKE SOMETHING REAL",
+          "content": "<p>There is enormous pressure in the creative industry to move fast. Clients want quick turnarounds. Agencies compete on speed. Junior designers are praised for output volume. And yet, the work that lasts—the work that genuinely moves businesses forward—almost always comes from slowing down.</p><p>This isn't a romanticized argument for endless deliberation. It's a practical observation about what happens when you give an idea room to breathe before locking it into pixels and production code.</p><h2>Where unforgettable craft actually lives</h2><p>When you slow down just enough to question the first obvious layout, you discover the transition that makes a scroll feel weightless, or the single sentence that says what three paragraphs couldn't.</p><p>Speed ships deliverables. Care builds icons—and the brands that last know the difference.</p>",
+          "excerpt": "Everyone is racing to ship faster. But the work people remember five years later was never rushed—it was cared for in every micro-detail...",
+          "status": "published",
+          "paragraphs": [
+            "There is enormous pressure in the creative industry to move fast. Clients want quick turnarounds. Agencies compete on speed. Junior designers are praised for output volume. And yet, the work that lasts—the work that genuinely moves businesses forward—almost always comes from slowing down.",
+            "This isn't a romanticized argument for endless deliberation. It's a practical observation about what happens when you give an idea room to breathe before locking it into pixels and production code."
+          ],
+          "image": "/herobg.jpg",
+          "author": "DesignnCode Studio",
+          "date": "28 JAN 2025",
+          "slug": "designing-slower"
+        },
+        "subcollections": {
+          "faqs": [],
+          "reviews": []
+        }
+      },
+      {
+        "id": "johkmLXN92U4n6F9bybw",
+        "data": {
+          "excerpt": "Safety feels comfortable in a deck, but forgettable in the wild. Here is how conviction turns an interface into a signature...",
+          "content": "<p>Open ten SaaS or studio websites side by side and you'll notice an eerie sameness: the same gradient blobs, the same three-column feature grid, the same polite stock photography.</p><p>Blending in feels safe during an internal review because nobody can point at anything risky. Out in the market, though, invisible is the single most expensive thing a brand can be.</p><h2>Taste is a competitive moat</h2><p>The founders who win don't ask how to look credible by copying the category leader—they ask what only their story can look and feel like.</p><p>When your website carries a distinct pulse, the right clients recognize you in an instant.</p>",
+          "created": 1796988601046,
+          "status": "published",
+          "closingParagraphs": [
+            "The founders who win don't ask how to look credible by copying the category leader—they ask what only their story can look and feel like.",
+            "When your website carries a distinct pulse, the right clients recognize you in an instant."
+          ],
+          "metaTitle": "WHY BRAVE BRANDS NEVER LOOK LIKE THEIR COMPETITORS",
+          "readTime": "5 MIN READ",
+          "category": "Studio Journal",
+          "subheading": "Taste is a competitive moat",
+          "description": "<p>Open ten SaaS or studio websites side by side and you'll notice an eerie sameness: the same gradient blobs, the same three-column feature grid, the same polite stock photography.</p><p>Blending in feels safe during an internal review because nobody can point at anything risky. Out in the market, though, invisible is the single most expensive thing a brand can be.</p><h2>Taste is a competitive moat</h2><p>The founders who win don't ask how to look credible by copying the category leader—they ask what only their story can look and feel like.</p><p>When your website carries a distinct pulse, the right clients recognize you in an instant.</p>",
+          "subtitle": "Taste is a competitive moat",
+          "metaDescription": "Safety feels comfortable in a deck, but forgettable in the wild. Here is how conviction turns an interface into a signature...",
+          "author": "DesignnCode Studio",
+          "imageClassName": "object-top contrast-105",
+          "title": "WHY BRAVE BRANDS NEVER LOOK LIKE THEIR COMPETITORS",
+          "slug": "beyond-templates",
+          "image": "/hero.jpg",
+          "date": "08 MAR 2025",
+          "paragraphs": [
+            "Open ten SaaS or studio websites side by side and you'll notice an eerie sameness: the same gradient blobs, the same three-column feature grid, the same polite stock photography.",
+            "Blending in feels safe during an internal review because nobody can point at anything risky. Out in the market, though, invisible is the single most expensive thing a brand can be."
+          ]
+        },
+        "subcollections": {
+          "faqs": [],
+          "reviews": []
+        }
+      }
+    ],
+    "blog_images": [],
+    "projects": [
+      {
+        "id": "CfpG79dB6GFUz2R9PHBC",
+        "data": {
+          "websiteUrl": "https://www.thefirstfloordelhi.com/",
+          "title": "The First Floor Delhi",
+          "tags": [
+            "UI/UX",
+            "STORYTELLING",
+            "WEB BUILD"
+          ],
+          "created": 1796988470969,
+          "image": "/projects%208/firstfloor.png",
+          "description": "Atmospheric storytelling and effortless booking discovery built for a standout culinary & lifestyle destination.",
+          "overview": [
+            "A destination space lives and breathes by its mood. For The First Floor Delhi, we translated the warmth, energy, and character of the venue into a rich, inviting web experience.",
+            "Visitors can explore the ambiance, menus, and reservation touchpoints effortlessly from mobile or desktop."
+          ],
+          "highlightsTitle": "Project highlights",
+          "fromScale": 0.24,
+          "content": "",
+          "closingNote": "Crafted to make guests feel the room's energy before they ever step through the door.",
+          "num": "04",
+          "tagline": "Translating Delhi's signature hospitality atmosphere into a living digital experience.",
+          "fromRotate": 18,
+          "status": "published",
+          "orbitRadius": 275,
+          "gallery": [],
+          "orbitOffset": 45,
+          "highlights": [
+            "Atmosphere-first visual direction and editorial typography",
+            "Frictionless reservation and inquiry touchpoints",
+            "Mobile-optimized browsing for on-the-go guests",
+            "Cohesive brand presentation matching the physical venue"
+          ],
+          "timeline": "3 WEEK BUILD",
+          "tag": "HOSPITALITY WEB",
+          "slug": "first-floor-delhi",
+          "client": "The First Floor Delhi"
+        }
+      },
+      {
+        "id": "FLryOwdyW0xEhoyn1GwO",
+        "data": {
+          "timeline": "2 WEEK SPRINT",
+          "fromScale": 0.26,
+          "gallery": [],
+          "orbitRadius": 280,
+          "tags": [
+            "WEB DESIGN",
+            "DEVELOPMENT",
+            "STRATEGY"
+          ],
+          "num": "03",
+          "orbitOffset": 145,
+          "tagline": "Sharp digital positioning for a modern, fast-moving brand.",
+          "websiteUrl": "https://for4s.in/",
+          "highlightsTitle": "Project highlights",
+          "tag": "BRAND & WEB",
+          "client": "For4s",
+          "created": 1796988410601,
+          "description": "Clean, conversion-focused web presence pairing decisive typography with a streamlined customer journey.",
+          "fromRotate": -16,
+          "closingNote": "Delivered a lean, high-impact website ready for ongoing campaigns and growth.",
+          "title": "For4s",
+          "slug": "for4s",
+          "image": "/projects%208/for4s.png",
+          "content": "",
+          "status": "published",
+          "overview": [
+            "For4s approached us for a digital presence that communicates trust and momentum in under three seconds. We crafted a crisp, structured interface that highlights core offerings without noise.",
+            "Intentional spacing, clear calls to action, and responsive engineering ensure every visitor knows exactly where to go next."
+          ],
+          "highlights": [
+            "Focused 2-week sprint from wireframes to live launch",
+            "Clear information hierarchy and high-contrast readability",
+            "Responsive layout engineered across all viewports",
+            "Technical SEO and fast-loading asset pipeline"
+          ]
+        }
+      },
+      {
+        "id": "WAEdFylzaWrAyZxs7zgJ",
+        "data": {
+          "num": "01",
+          "fromScale": 0.25,
+          "tagline": "A bold, story-driven brand flagship crafted for immediate recognition.",
+          "slug": "ouza",
+          "description": "Bespoke web architecture and refined visual storytelling engineered to turn first-time visitors into loyal customers.",
+          "gallery": [],
+          "image": "/projects%208/ouza.png",
+          "closingNote": "Launched on schedule in a 3-week sprint with full source ownership and effortless scalability.",
+          "timeline": "3 WEEK BUILD",
+          "websiteUrl": "https://www.ouza.in/",
+          "tag": "DIGITAL FLAGSHIP",
+          "title": "Ouza",
+          "orbitRadius": 270,
+          "overview": [
+            "Ouza needed a digital home that matched the boldness of its physical and creative presence. We designed a clean, editorial web experience that leads with clarity, crisp typography, and effortless product storytelling.",
+            "Every section was engineered for speed and tactile rhythm—keeping mobile and desktop visitors engaged from the opening screen straight through to action."
+          ],
+          "highlightsTitle": "Project highlights",
+          "orbitOffset": 190,
+          "created": 1796988289901,
+          "status": "published",
+          "fromRotate": -18,
+          "content": "",
+          "tags": [
+            "WEB DESIGN",
+            "BRANDING",
+            "CUSTOM CODE"
+          ],
+          "client": "Ouza",
+          "highlights": [
+            "Custom responsive layout built for mobile & desktop conversion",
+            "Cohesive visual identity, color hierarchy, and editorial pacing",
+            "Fast-loading media optimization and clean SEO structure",
+            "Deployed with production analytics and seamless navigation"
+          ]
+        }
+      },
+      {
+        "id": "jHI1NMNHJ1XARQghEOQP",
+        "data": {
+          "client": "The Devia",
+          "created": 1796988350256,
+          "tag": "COMMERCE & UI",
+          "description": "High-converting storefront and brand experience designed to showcase craftsmanship in every product detail.",
+          "timeline": "4 WEEK BUILD",
+          "closingNote": "Built to scale effortlessly across seasonal drops and expanding product collections.",
+          "slug": "devia",
+          "num": "02",
+          "content": "",
+          "status": "published",
+          "websiteUrl": "https://thedevia.com/",
+          "fromScale": 0.28,
+          "orbitRadius": 290,
+          "gallery": [],
+          "overview": [
+            "For The Devia, our goal was to make online shopping feel tactile, calm, and unmistakably premium. We stripped away visual clutter so the product imagery and brand story take center stage.",
+            "Streamlined collection browsing, responsive product views, and a fast checkout journey worked together to lift engagement and buyer confidence."
+          ],
+          "orbitOffset": 310,
+          "tagline": "Elevated digital commerce blending luxury restraint with frictionless UX.",
+          "tags": [
+            "ECOMMERCE",
+            "UI/UX",
+            "CONVERSION"
+          ],
+          "highlightsTitle": "Project highlights",
+          "title": "The Devia",
+          "highlights": [
+            "Editorial product presentation with distraction-free browsing",
+            "Mobile-first shopping flow tuned for quick discovery",
+            "Custom visual system aligned with brand packaging & tone",
+            "Performance-tuned assets for instant page transitions"
+          ],
+          "image": "/projects%208/devia.png",
+          "fromRotate": 20
+        }
+      },
+      {
+        "id": "mvLV2pKEwGUZOhM0P9Ii",
+        "data": {
+          "tag": "AGENCY & STRATEGY",
+          "description": "Editorial typography, structured case narratives, and clear conversion pathways built for high-trust B2B leads.",
+          "overview": [
+            "Slay Strategy needed a website that radiates clarity, conviction, and strategic depth. We built an editorial-grade platform that positions their expertise front and center.",
+            "Clear service breakdowns, persuasive copy hierarchy, and direct inquiry flows make it effortless for decision-makers to reach out."
+          ],
+          "slug": "slay-strategy",
+          "websiteUrl": "https://www.slaystrategy.com/",
+          "gallery": [],
+          "image": "/projects%208/slay.png",
+          "num": "07",
+          "title": "Slay Strategy",
+          "tagline": "Commanding digital authority for a sharp strategic consultancy.",
+          "closingNote": "Built to convert executive attention into qualified strategy conversations.",
+          "fromScale": 0.25,
+          "orbitOffset": 165,
+          "client": "Slay Strategy",
+          "content": "",
+          "orbitRadius": 270,
+          "highlightsTitle": "Project highlights",
+          "fromRotate": -15,
+          "created": 1796988652020,
+          "timeline": "3 WEEK BUILD",
+          "highlights": [
+            "Authority-driven messaging and editorial grid",
+            "Clear service & capability architecture",
+            "Frictionless lead capture and consultation booking",
+            "Responsive performance tuned for B2B decision-makers"
+          ],
+          "tags": [
+            "STRATEGY",
+            "WEB DESIGN",
+            "CONVERSION"
+          ],
+          "status": "published"
+        }
+      },
+      {
+        "id": "rsG8EPjUe8GZbl7rkQ8f",
+        "data": {
+          "tags": [
+            "BRANDING",
+            "EDITORIAL",
+            "WEB BUILD"
+          ],
+          "highlightsTitle": "Project highlights",
+          "created": 1796988712371,
+          "num": "08",
+          "overview": [
+            "Annapurna Story is rooted in heritage and authenticity. We crafted a digital narrative that lets photography, story, and craft breathe naturally without feeling rushed.",
+            "Thoughtful typography, balanced whitespace, and smooth navigation carry visitors seamlessly through the brand's journey."
+          ],
+          "orbitOffset": 285,
+          "tag": "BRAND STORYTELLING",
+          "content": "",
+          "fromRotate": 17,
+          "highlights": [
+            "Narrative-first editorial layout and visual rhythm",
+            "Custom art direction honoring brand heritage",
+            "Responsive storytelling across desktop & mobile",
+            "Fast, reliable production build with clean SEO"
+          ],
+          "orbitRadius": 285,
+          "tagline": "Heritage, craft, and narrative woven into an unforgettable web flagship.",
+          "status": "published",
+          "title": "Annapurna Story",
+          "gallery": [],
+          "fromScale": 0.26,
+          "image": "/projects%208/annapurna.png",
+          "closingNote": "A timeless digital flagship designed to age gracefully as the story grows.",
+          "websiteUrl": "https://annapurnastory.com/",
+          "description": "Warm editorial design and thoughtful pacing that honors the story behind every detail.",
+          "timeline": "4 WEEK BUILD",
+          "client": "Annapurna Story",
+          "slug": "annapurna-story"
+        }
+      },
+      {
+        "id": "ySr4D8ZvFEazNepiZEj0",
+        "data": {
+          "client": "The Kshaum / Ship of Dessert",
+          "highlightsTitle": "Project highlights",
+          "websiteUrl": "https://shipofdessert.vercel.app/",
+          "slug": "ship-of-dessert",
+          "description": "Vibrant culinary showcase and ordering experience engineered for instant craving and smooth mobile discovery.",
+          "closingNote": "Designed to turn casual visitors into immediate orders and brand fans.",
+          "gallery": [],
+          "timeline": "2 WEEK SPRINT",
+          "status": "published",
+          "tagline": "Playful, appetite-first web design crafted to make every treat irresistible.",
+          "highlights": [
+            "Appetite-driven visual layout and warm color balance",
+            "Fast, mobile-friendly menu & product discovery",
+            "Custom-coded interactive components",
+            "Deployed cleanly with crisp imagery and typography"
+          ],
+          "num": "06",
+          "orbitRadius": 295,
+          "overview": [
+            "Food and dessert brands win on sensory appeal. We designed Ship of Dessert to showcase rich visuals, playful personality, and effortless menu exploration.",
+            "Built with clean custom code, the site loads rapidly and feels delightful on both mobile phones and desktops."
+          ],
+          "content": "",
+          "fromRotate": 22,
+          "orbitOffset": 25,
+          "fromScale": 0.25,
+          "image": "/projects%208/thekshaum.png",
+          "tags": [
+            "WEB DESIGN",
+            "BRANDING",
+            "CUSTOM CODE"
+          ],
+          "created": 1796988591664,
+          "tag": "DIGITAL STOREFRONT",
+          "title": "The Kshaum / Ship of Dessert"
+        }
+      },
+      {
+        "id": "yqUg9879sudX7QseuHoF",
+        "data": {
+          "created": 1796988531323,
+          "orbitRadius": 285,
+          "orbitOffset": 235,
+          "num": "05",
+          "overview": [
+            "Palm was built from the ground up with custom frontend code—giving us complete control over layout proportions, motion timing, and responsive behavior.",
+            "Every scroll transition and interactive cue feels lightweight, natural, and purposeful."
+          ],
+          "websiteUrl": "https://palm-orcin.vercel.app/",
+          "tag": "CUSTOM CODE",
+          "title": "Palm",
+          "content": "",
+          "image": "/projects%208/palm.png",
+          "slug": "palm",
+          "tags": [
+            "NEXT.JS",
+            "MOTION",
+            "UI/UX"
+          ],
+          "client": "Palm",
+          "gallery": [],
+          "description": "Custom-coded web experience combining clean layout geometry with responsive micro-interactions.",
+          "tagline": "Fluid motion and modern frontend engineering built for standout digital presence.",
+          "highlightsTitle": "Project highlights",
+          "timeline": "3 WEEK BUILD",
+          "fromRotate": -20,
+          "closingNote": "Engineered for zero template bloat and effortless future iteration.",
+          "highlights": [
+            "Bespoke Next.js & TypeScript frontend build",
+            "60fps GPU-composited transitions and hover states",
+            "Clean, modular component architecture",
+            "Deployed on edge infrastructure for instant loads"
+          ],
+          "fromScale": 0.26,
+          "status": "published"
+        }
+      }
+    ]
+  }
+}

@@ -16,9 +16,7 @@ import {
 } from "firebase/firestore";
 import {
   deleteObject,
-  getDownloadURL,
   ref,
-  uploadBytes,
 } from "firebase/storage";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -38,7 +36,10 @@ import {
   formatDisplayDate,
   slugify,
 } from "../../lib/seo-utils";
-import { compressImageFile } from "../../lib/image-compress";
+import {
+  formatStorageError,
+  uploadAdminFile,
+} from "../../lib/storage-upload";
 import type { BlogFaqItem, BlogReviewItem } from "../../lib/blogs-service";
 import { useAdminDialog } from "../AdminDialog";
 
@@ -257,28 +258,26 @@ export default function AdminBlogsPage() {
   };
 
   const handleCoverUpload = async (file: File) => {
-    if (file.size > 10 * 1024 * 1024) {
+    if (file.size > 50 * 1024 * 1024) {
       await notify({
         title: "File Too Large",
-        message: "Cover image must be under 10MB.",
+        message: "File must be under 50MB.",
         tone: "error",
       });
       return;
     }
     setUploadingCover(true);
     try {
-      const compressed = await compressImageFile(file, 1400, 0.8);
-      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const storagePath = `blog-images/${Date.now()}_${cleanName}.jpg`;
-      const storageRef = ref(storage, storagePath);
-      await uploadBytes(storageRef, compressed, { contentType: "image/jpeg" });
-      const url = await getDownloadURL(storageRef);
-      setForm((prev) => ({ ...prev, image: url }));
+      const result = await uploadAdminFile(file, "blog-images", {
+        maxDimension: 1400,
+        quality: 0.8,
+      });
+      setForm((prev) => ({ ...prev, image: result.url }));
     } catch (err) {
       console.error("Cover upload failed:", err);
       await notify({
         title: "Upload Failed",
-        message: "Failed to upload cover image. Check Firebase Storage rules.",
+        message: formatStorageError(err),
         tone: "error",
       });
     } finally {
@@ -922,7 +921,6 @@ export default function AdminBlogsPage() {
               <input
                 ref={coverInputRef}
                 type="file"
-                accept="image/*"
                 className="hidden"
                 onChange={(e) => {
                   const file = e.target.files?.[0];

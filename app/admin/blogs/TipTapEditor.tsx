@@ -21,10 +21,12 @@ import TaskList from "@tiptap/extension-task-list";
 import TaskItem from "@tiptap/extension-task-item";
 import Youtube from "@tiptap/extension-youtube";
 import { common, createLowlight } from "lowlight";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { addDoc, collection } from "firebase/firestore";
-import { db, storage } from "../../lib/firebase";
-import { compressImageFile } from "../../lib/image-compress";
+import { db } from "../../lib/firebase";
+import {
+  formatStorageError,
+  uploadAdminFile,
+} from "../../lib/storage-upload";
 import { useAdminDialog } from "../AdminDialog";
 
 const lowlight = createLowlight(common);
@@ -115,27 +117,47 @@ export default function TipTapEditor({
 
   const handleImageUpload = async (file: File) => {
     if (!editor) return;
+    if (file.size > 50 * 1024 * 1024) {
+      await notify({
+        title: "File Too Large",
+        message: "Uploaded file must be under 50MB.",
+        tone: "error",
+      });
+      return;
+    }
     setUploadingImage(true);
     try {
-      const compressed = await compressImageFile(file, 1200, 0.78);
-      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const storagePath = `editor-images/${Date.now()}-${cleanName}.jpg`;
-      const storageRef = ref(storage, storagePath);
-      await uploadBytes(storageRef, compressed, { contentType: "image/jpeg" });
-      const url = await getDownloadURL(storageRef);
+      const result = await uploadAdminFile(file, "editor-images", {
+        maxDimension: 1200,
+        quality: 0.78,
+      });
 
       await addDoc(collection(db, "blog_images"), {
-        url,
-        path: storagePath,
-        filename: cleanName,
+        url: result.url,
+        path: result.path,
+        filename: result.filename,
       }).catch(() => {});
 
-      editor.chain().focus().setImage({ src: url, alt: cleanName }).run();
+      if (result.isImage) {
+        editor
+          .chain()
+          .focus()
+          .setImage({ src: result.url, alt: result.filename })
+          .run();
+      } else {
+        editor
+          .chain()
+          .focus()
+          .insertContent(
+            `<a href="${result.url}" target="_blank" rel="noopener noreferrer">${result.filename}</a> `
+          )
+          .run();
+      }
     } catch (err) {
-      console.error("Editor image upload failed:", err);
+      console.error("Editor file upload failed:", err);
       await notify({
-        title: "Image Upload Failed",
-        message: "Could not upload image. Please check Firebase Storage rules.",
+        title: "Upload Failed",
+        message: formatStorageError(err),
         tone: "error",
       });
     } finally {
@@ -377,12 +399,11 @@ export default function TipTapEditor({
           onClick={() => fileInputRef.current?.click()}
           className={btnCls(false)}
         >
-          {uploadingImage ? "Uploading..." : "+ Image"}
+          {uploadingImage ? "Uploading..." : "+ File / Image"}
         </button>
         <input
           ref={fileInputRef}
           type="file"
-          accept="image/*"
           className="hidden"
           onChange={(e) => {
             const file = e.target.files?.[0];
