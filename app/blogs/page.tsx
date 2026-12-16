@@ -7,18 +7,17 @@ import Navbar from "../components/Navbar";
 import BlurText from "../components/BlurText";
 import Footer from "../components/Footer";
 import BlogsHero from "../components/BlogsHero";
-import { BLOG_ARTICLES } from "../lib/blogs";
 import { fetchPublishedBlogs, type FullBlogArticle } from "../lib/blogs-service";
 
 export default function BlogsPage() {
   const whiteSheetRef = useRef<HTMLElement>(null);
   const [isLightBg, setIsLightBg] = useState(false);
-  const [articles, setArticles] = useState<FullBlogArticle[]>(BLOG_ARTICLES);
+  const [articles, setArticles] = useState<FullBlogArticle[]>([]);
 
   useEffect(() => {
     let active = true;
     fetchPublishedBlogs().then((live) => {
-      if (active && live.length > 0) setArticles(live);
+      if (active) setArticles(live);
     });
     return () => {
       active = false;

@@ -8,11 +8,11 @@ import { ArrowLeft02Icon } from "@hugeicons/core-free-icons";
 import Navbar from "../../components/Navbar";
 import BlurText from "../../components/BlurText";
 import Footer from "../../components/Footer";
-import { BLOG_ARTICLES } from "../../lib/blogs";
 import { fetchBlogBySlug } from "../../lib/blogs-service";
 
+// Cache Components needs at least one param; blogs load at request time.
 export function generateStaticParams() {
-  return BLOG_ARTICLES.map((post) => ({ slug: post.slug }));
+  return [{ slug: "__placeholder__" }];
 }
 
 async function BlogDetailContent({
@@ -33,9 +33,9 @@ async function BlogDetailContent({
   const hasRichContent = Boolean(post.content && post.content.trim().length > 0);
 
   return (
-    <article className="mx-auto w-full max-w-[1180px] px-4 pt-28 pb-10 sm:px-6 sm:pt-32 sm:pb-12 lg:px-10">
+    <article className="mx-auto w-full max-w-[1180px] px-4 pt-24 pb-10 sm:px-6 sm:pt-28 sm:pb-12 lg:px-10">
       {/* Wide Rounded Cover Image */}
-      <div className="relative aspect-[16/8.5] w-full overflow-hidden rounded-2xl bg-slate-100 sm:aspect-[25/9]">
+      <div className="relative aspect-[16/10.625] w-full overflow-hidden rounded-2xl bg-slate-100 sm:aspect-[25/11.25]">
         <Image
           src={post.image || "/hero.jpg"}
           alt={post.title}

@@ -6,7 +6,7 @@ import {
   where,
 } from "firebase/firestore";
 import { db } from "./firebase";
-import { BLOG_ARTICLES, type BlogArticle } from "./blogs";
+import type { BlogArticle } from "./blogs";
 import { formatDisplayDate } from "./seo-utils";
 
 export interface BlogFaqItem {
@@ -86,14 +86,10 @@ export async function fetchPublishedBlogs(): Promise<FullBlogArticle[]> {
       }
     }
 
-    const staticFallbacks: FullBlogArticle[] = BLOG_ARTICLES.filter(
-      (b) => !seenSlugs.has(b.slug)
-    );
-
-    return [...firestoreBlogs, ...staticFallbacks];
+    return firestoreBlogs;
   } catch (err) {
-    console.warn("Firestore blogs fallback to static:", err);
-    return BLOG_ARTICLES;
+    console.warn("Failed to load blogs from Firestore:", err);
+    return [];
   }
 }
 
@@ -135,9 +131,8 @@ export async function fetchBlogBySlug(
       return mapped;
     }
   } catch (err) {
-    console.warn("Firestore blog detail fallback to static:", err);
+    console.warn("Failed to load blog from Firestore:", err);
   }
 
-  const staticBlog = BLOG_ARTICLES.find((p) => p.slug === slug);
-  return staticBlog ?? null;
+  return null;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { motion } from "motion/react";
@@ -11,9 +12,9 @@ import HeroShell, {
   heroWordClass,
   type PageHeroProps,
 } from "./HeroShell";
-import { BLOG_ARTICLES, type BlogArticle } from "../lib/blogs";
+import type { BlogArticle } from "../lib/blogs";
+import { fetchPublishedBlogs } from "../lib/blogs-service";
 
-const FLOATING_POSTS = BLOG_ARTICLES.slice(0, 3);
 // The self-writing note takes the bottom-left corner (slot 1).
 const POST_SLOTS = [0, 2, 3] as const;
 
@@ -135,6 +136,18 @@ function animateBlogs(hero: HTMLElement) {
 }
 
 export default function BlogsHero(props: PageHeroProps) {
+  const [floatingPosts, setFloatingPosts] = useState<BlogArticle[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetchPublishedBlogs().then((live) => {
+      if (active) setFloatingPosts(live.slice(0, 3));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <HeroShell
       {...props}
@@ -150,7 +163,7 @@ export default function BlogsHero(props: PageHeroProps) {
       animate={animateBlogs}
       floating={
         <>
-          {FLOATING_POSTS.map((post, idx) => (
+          {floatingPosts.map((post, idx) => (
             <HeroFloat key={post.slug} slot={POST_SLOTS[idx]}>
               <HeroCard href={`/blogs/${post.slug}`} label={post.readTime}>
                 <PostArt post={post} />
@@ -164,7 +177,7 @@ export default function BlogsHero(props: PageHeroProps) {
       }
       mobilePreview={
         <HeroFan
-          items={FLOATING_POSTS.map((post) => ({
+          items={floatingPosts.map((post) => ({
             href: `/blogs/${post.slug}`,
             label: post.title,
             node: <PostArt post={post} />,

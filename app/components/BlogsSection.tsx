@@ -6,18 +6,15 @@ import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import BlurText from "./BlurText";
-import { BLOG_ARTICLES } from "../lib/blogs";
 import { fetchPublishedBlogs, type FullBlogArticle } from "../lib/blogs-service";
 
 export default function BlogsSection() {
-  const [featuredPosts, setFeaturedPosts] = useState<FullBlogArticle[]>(
-    BLOG_ARTICLES.slice(0, 3)
-  );
+  const [featuredPosts, setFeaturedPosts] = useState<FullBlogArticle[]>([]);
 
   useEffect(() => {
     let active = true;
     fetchPublishedBlogs().then((live) => {
-      if (active && live.length > 0) setFeaturedPosts(live.slice(0, 3));
+      if (active) setFeaturedPosts(live.slice(0, 3));
     });
     return () => {
       active = false;
