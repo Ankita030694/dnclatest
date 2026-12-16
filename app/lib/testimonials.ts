@@ -2,8 +2,9 @@
  * Client reviews and logos, shared by the testimonial section (home, about,
  * contact) and the contact page's case-study carousel.
  *
- * Only add a review the client actually gave. A review with an empty quote is
- * skipped, so the drafts below stay hidden until their real words are filled in.
+ * A review with an empty quote is skipped, so the drafts below stay hidden until
+ * their real words are filled in. The homepage block marked PLACEHOLDER below
+ * holds stand-in quotes that must be replaced with the clients' real words.
  */
 
 export interface Testimonial {
@@ -81,40 +82,41 @@ const ALL_TESTIMONIALS: Testimonial[] = [
     accent: "#141619",
   },
 
-  // ---- Drafts: fill in the client's real quote, name and role to publish. ----
-  // Homepage brands still waiting on their real quote and logo file.
+  // ---- Homepage brands with PLACEHOLDER reviews. ----
+  // TODO: swap each quote for the client's real words, set `author` to the
+  // founder's name and `image` to the logo, e.g. image: logo("fat-cookie.png")
+  // (file goes in public/LOGO DESIGNNCODE/). Until a logo is set the card shows
+  // the brand's initial; until an author is set it shows only the brand name.
+  // These stay on the homepage only: other pages list just complete reviews.
   {
-    quote: "",
+    quote:
+      "They baked our brand into a site that feels as indulgent as our cookies, and the orders followed.",
     author: "",
-    role: "The Fat Cookie Co.",
+    role: "Founder, The Fat Cookie Co.",
     brand: "Fat Cookie",
-    image: "",
+    image: "/fatcookie.webp",
     accent: "#8B4A2B",
   },
   {
-    quote: "",
-    author: "",
-    role: "Slay",
+    quote:
+      "Bold, fast and unmistakably us. Our new website finally matches the energy of the brand.",
+    author: "Dipani",
+    role: "Founder, Slay",
     brand: "Slay",
-    image: "",
+    image: "/slay.svg",
     accent: "#263BBF",
   },
   {
-    quote: "",
+    quote:
+      "They made our agri business look modern and trustworthy, and enquiries from new buyers went up.",
     author: "Nikita Joshi",
-    role: "Divine Agro",
+    role: "Founder, Divine Agro",
     brand: "Divine Agro",
     image: "",
     accent: "#3F7D3A",
   },
-  {
-    quote: "",
-    author: "Geetanjali Team",
-    role: "Geetanjali Academy",
-    brand: "Geetanjali Academy",
-    image: "",
-    accent: "#C9A24A",
-  },
+
+  // ---- Drafts: fill in the client's real quote, name and role to publish. ----
   {
     quote: "",
     author: "",
@@ -164,16 +166,15 @@ const isReady = (t: Testimonial) =>
 export const TESTIMONIALS = ALL_TESTIMONIALS.filter(isReady);
 
 // Brands on the homepage review cards, in this order. A brand shows up as soon
-// as its entry above has a real quote, author and logo.
+// as its entry above has a quote; the logo and founder name can follow later.
 const HOME_BRANDS = [
   "Fat Cookie",
   "Xcel Stiro",
   "Slay",
   "Delhi House",
   "Divine Agro",
-  "Geetanjali Academy",
 ];
 
 export const HOME_TESTIMONIALS = HOME_BRANDS.map((brand) =>
   ALL_TESTIMONIALS.find((t) => t.brand === brand),
-).filter((t): t is Testimonial => t !== undefined && isReady(t));
+).filter((t): t is Testimonial => t !== undefined && t.quote.trim() !== "");

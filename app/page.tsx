@@ -71,10 +71,10 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-2",
-    image: "/hero%20copy/credsettle.png",
+    image: "/xcel.webp",
     imageClassName: "object-center",
-    // TODO: add CredSettle's live URL
-    name: "CredSettle",
+    url: "https://www.xcelstiro.com",
+    name: "Xcel Stiro",
     fanX: -0.185,
     fanY: 0.055,
     fanRotate: -2,
@@ -83,10 +83,10 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-3",
-    image: "/hero%20copy/sexsea.png",
+    image: "/ama.png",
     imageClassName: "object-center",
-    // TODO: add SexSea's live URL
-    name: "SexSea",
+    url: "https://www.amalegalsolutions.com",
+    name: "AMA Legal Solutions",
     fanX: -0.22,
     fanY: 0.07,
     fanRotate: -8,

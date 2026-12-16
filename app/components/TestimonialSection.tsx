@@ -163,6 +163,7 @@ export default function TestimonialSection({
   // than that, the fan pages through them (on its own, pausing on hover).
   const pageCount = Math.max(1, Math.ceil(cards.length / FAN_SIZE));
   const [page, setPage] = useState(0);
+  const safePage = Math.min(page, pageCount - 1);
   const [paused, setPaused] = useState(false);
   const goToPage = (next: number) => setPage(((next % pageCount) + pageCount) % pageCount);
 
@@ -224,46 +225,9 @@ export default function TestimonialSection({
         aria-label="Client testimonials"
         className="relative w-full overflow-hidden bg-[#FFFFFF] pt-16 pb-8 text-slate-950 sm:pt-20 sm:pb-10"
       >
-        {/* Graffiti stickers slapped on the wall either side of the heading (large screens) */}
-        <motion.div
-          aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.4, rotate: -30 }}
-          whileInView={{ opacity: 1, scale: 1, rotate: -12 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ type: "spring", stiffness: 260, damping: 13, delay: 0.3 }}
-          className="pointer-events-none absolute top-10 left-[5%] hidden aspect-[400/260] w-[170px] lg:block xl:left-[9%] xl:w-[200px]"
-        >
-          <div className="h-full w-full animate-[sticker-float_5s_ease-in-out_infinite] motion-reduce:animate-none">
-            <PopSticker />
-          </div>
-        </motion.div>
-        <motion.div
-          aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.4, rotate: 30 }}
-          whileInView={{ opacity: 1, scale: 1, rotate: 9 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ type: "spring", stiffness: 260, damping: 13, delay: 0.45 }}
-          className="pointer-events-none absolute top-16 right-[4%] hidden aspect-[400/260] w-[190px] lg:block xl:right-[8%] xl:w-[220px]"
-        >
-          <div className="h-full w-full animate-[sticker-float_6s_ease-in-out_infinite_0.8s] motion-reduce:animate-none">
-            <ShipItSticker />
-          </div>
-        </motion.div>
+        
 
-        {/* Handwritten tag with a little arrow pointing at the heading */}
-        <motion.p
-          initial={{ opacity: 0, y: 10, rotate: -10 }}
-          whileInView={{ opacity: 1, y: 0, rotate: -6 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ type: "spring", stiffness: 260, damping: 14 }}
-          className="font-caveat mx-auto mb-3 flex w-fit items-center gap-1.5 text-2xl text-[#DC4A20] sm:text-[28px]"
-        >
-          love notes from our clients
-          <svg aria-hidden="true" viewBox="0 0 40 32" className="h-6 w-8" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 6 C 16 4, 30 10, 30 26" />
-            <path d="M23 20 l7 7 l5 -8" />
-          </svg>
-        </motion.p>
+       
 
         <h2 className="relative px-4 text-center text-[clamp(2rem,4vw,3.15rem)] leading-[1.06] font-semibold tracking-[-0.035em]">
           {titleLines.map((line) => (
@@ -283,25 +247,7 @@ export default function TestimonialSection({
               className="justify-center"
             />
           ))}
-          {/* Marker scribble under the second line, drawn in on scroll */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 520 24"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute -bottom-3 left-1/2 h-4 w-[min(78%,560px)] -translate-x-1/2 overflow-visible sm:-bottom-4 sm:h-5"
-          >
-            <motion.path
-              d="M6 14 C 80 4, 150 22, 230 12 S 380 4, 450 14 S 500 18, 514 8"
-              fill="none"
-              stroke="#DC4A20"
-              strokeWidth="6"
-              strokeLinecap="round"
-              initial={{ pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
-              viewport={{ once: true, amount: 0.8 }}
-              transition={{ duration: 0.9, delay: 0.5, ease: EASE_OUT }}
-            />
-          </svg>
+          
         </h2>
 
         <div className="relative mt-6 lg:mt-8">
@@ -336,9 +282,9 @@ export default function TestimonialSection({
           >
             {cards.map((item, idx) => {
               // Phones and tablets show every card in the swipe row; from lg up only this page's fan.
-              const onPage = Math.floor(idx / FAN_SIZE) === page;
+              const onPage = Math.floor(idx / FAN_SIZE) === safePage;
               const slot = idx % FAN_SIZE;
-              const inFan = Math.min(FAN_SIZE, cards.length - page * FAN_SIZE);
+              const inFan = Math.min(FAN_SIZE, cards.length - safePage * FAN_SIZE);
               // Position from the middle of the fan: tilt outward and drop into an arc.
               const fromMid = slot - (inFan - 1) / 2;
               const theme = SLABS[idx % SLABS.length];
@@ -352,7 +298,7 @@ export default function TestimonialSection({
                 "lg:translate-y-(--fan-y) lg:rotate-(--fan-rot) group-hover:-translate-y-4 group-hover:scale-[1.06] group-hover:rotate-0 group-focus-within:-translate-y-4 group-focus-within:scale-[1.06] group-focus-within:rotate-0";
               return (
                 <motion.div
-                  key={item.author}
+                  key={item.brand}
                   initial={{ opacity: 0, x: -fromMid * 70, y: 50 }}
                   whileInView={{ opacity: 1, x: 0, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
@@ -415,14 +361,27 @@ export default function TestimonialSection({
 
                     <div className="relative h-[118px] w-[118px] shrink-0 rotate-[-4deg] rounded-full border-[3px] border-[#141619] bg-white shadow-[3px_4px_0_#141619] transition-[rotate,scale] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:rotate-[6deg] lg:h-[104px] lg:w-[104px] xl:h-[116px] xl:w-[116px]">
                       <div className="relative h-full w-full overflow-hidden rounded-full">
-                        <Image
-                          src={item.image}
-                          alt={`${item.brand} logo`}
-                          fill
-                          sizes="120px"
-                          className="object-contain p-4"
-                          style={item.logoZoom ? { scale: item.logoZoom } : undefined}
-                        />
+                        {item.image ? (
+                          <Image
+                            src={item.image}
+                            alt={`${item.brand} logo`}
+                            fill
+                            sizes="120px"
+                            unoptimized={item.image.endsWith(".svg")}
+                            className="object-contain p-4"
+                            style={item.logoZoom ? { scale: item.logoZoom } : undefined}
+                          />
+                        ) : (
+                          // No logo yet: show the brand's initial in its colour.
+                          <span
+                            role="img"
+                            aria-label={`${item.brand} logo`}
+                            className="flex h-full w-full items-center justify-center text-5xl font-bold tracking-[-0.04em]"
+                            style={{ color: item.accent ?? "#141619" }}
+                          >
+                            {item.brand.charAt(0)}
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -435,8 +394,15 @@ export default function TestimonialSection({
                       className="relative flex w-full flex-col items-center border-t-2 border-dashed pt-4"
                       style={{ borderColor: `color-mix(in srgb, ${theme.fg} 35%, transparent)` }}
                     >
-                      <p className="text-sm font-bold">{item.author}</p>
-                      <p className="mt-0.5 text-xs opacity-75">{item.role}</p>
+                      {item.author ? (
+                        <>
+                          <p className="text-sm font-bold">{item.author}</p>
+                          <p className="mt-0.5 text-xs opacity-75">{item.role}</p>
+                        </>
+                      ) : (
+                        // No founder name yet: lead with the brand instead.
+                        <p className="text-sm font-bold">{item.role}</p>
+                      )}
                       {item.website && (
                         <a
                           href={item.website}
@@ -461,10 +427,10 @@ export default function TestimonialSection({
             <div className="relative -mt-4 mb-4 flex justify-center gap-2 lg:hidden">
               {cards.map((item, idx) => (
                 <button
-                  key={item.author}
+                  key={item.brand}
                   type="button"
                   onClick={() => scrollToCard(idx)}
-                  aria-label={`Show testimonial from ${item.author}`}
+                  aria-label={`Show testimonial from ${item.author || item.brand}`}
                   aria-current={idx === activeIdx}
                   className={`h-2 rounded-full transition-all duration-300 ${
                     idx === activeIdx
@@ -479,11 +445,11 @@ export default function TestimonialSection({
           {/* Pager for the fan (lg and up), only when there are more reviews than fit in one fan */}
           {pageCount > 1 && (
             <div className="relative -mt-4 mb-2 hidden items-center justify-center gap-4 lg:flex">
-              <PagerButton direction="prev" onClick={() => goToPage(page - 1)} />
+              <PagerButton direction="prev" onClick={() => goToPage(safePage - 1)} />
               <span className="font-caveat min-w-[64px] text-center text-xl text-[#141619]/70" aria-live="polite">
-                {page + 1} / {pageCount}
+                {safePage + 1} / {pageCount}
               </span>
-              <PagerButton direction="next" onClick={() => goToPage(page + 1)} />
+              <PagerButton direction="next" onClick={() => goToPage(safePage + 1)} />
             </div>
           )}
         </div>
