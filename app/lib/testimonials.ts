@@ -112,7 +112,7 @@ const ALL_TESTIMONIALS: Testimonial[] = [
     author: "Nikita Joshi",
     role: "Founder, Divine Agro",
     brand: "Divine Agro",
-    image: "",
+    image: "/divineagro.jpg",
     accent: "#3F7D3A",
   },
 
