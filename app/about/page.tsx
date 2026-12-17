@@ -101,14 +101,17 @@ const CLIENT_SPIRAL_LOGOS: Array<{ src: string; alt: string; scaleUp?: boolean }
 const CREW_MEMBERS = [
   {
     id: "samagra",
+    // Position in the mobile carousel; desktop keeps the array order.
+    mobileOrder: "order-5",
     handle: "samagra-jaiswal",
     role: "Software Developer",
-    image: "/team/samagra.webp",
+    image: "/team/samagra-photo.webp",
     imageClassName: "object-top",
     stepOffset: "md:mt-20 lg:mt-24",
   },
   {
     id: "bhavya",
+    mobileOrder: "order-3",
     handle: "bhavya-jain",
     role: "Lead Software Developer",
     image: "/team/bhavya.webp",
@@ -117,6 +120,7 @@ const CREW_MEMBERS = [
   },
   {
     id: "ankita",
+    mobileOrder: "order-1",
     handle: "ankita-malik",
     role: "Founder",
     image: "/ankita%201.webp",
@@ -125,6 +129,7 @@ const CREW_MEMBERS = [
   },
   {
     id: "ameet",
+    mobileOrder: "order-2",
     handle: "ameet-nangia",
     role: "Performance Marketing",
     image: "/Ameet%20bhiya%201.webp",
@@ -133,6 +138,7 @@ const CREW_MEMBERS = [
   },
   {
     id: "zaib",
+    mobileOrder: "order-4",
     handle: "zaib",
     role: "UI/UX Designer & Frontend Developer",
     image: "/team/zaib.webp",
@@ -539,7 +545,7 @@ export default function AboutPage() {
                   whileInView={{ opacity: 1, y: 0, rotate: theme.tilt }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ type: "spring", stiffness: 120, damping: 14, delay: idx * 0.08 }}
-                  className={`relative w-[66vw] max-w-[270px] shrink-0 snap-center rounded-[26px] p-2.5 pb-4 md:w-auto md:max-w-none ${member.stepOffset}`}
+                  className={`relative w-[66vw] max-w-[270px] shrink-0 snap-center rounded-[26px] p-2.5 pb-4 md:order-none md:w-auto md:max-w-none ${member.mobileOrder} ${member.stepOffset}`}
                   style={{ background: theme.bg, color: theme.fg }}
                 >
                   {/* Doodle buddy perched on the card */}
