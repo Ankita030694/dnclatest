@@ -40,7 +40,7 @@ async function ProjectDetailContent({
     <>
       {/* Contained Project Hero (capped size keeps the screenshot sharp + Bottom-Left Editorial Overlay) */}
       <section className="relative z-0 w-full bg-white px-4 pt-24 sm:px-6 sm:pt-28 lg:px-10">
-        <div className="relative mx-auto flex aspect-[4/3] w-full max-w-[820px] items-end overflow-hidden rounded-2xl bg-slate-950 sm:rounded-3xl">
+        <div className="relative mx-auto flex aspect-[4/3] w-full max-w-[1080px] items-end overflow-hidden rounded-2xl bg-slate-950 sm:rounded-3xl">
           <ProjectImage
             trim
             src={project.image}
@@ -48,7 +48,7 @@ async function ProjectDetailContent({
             fill
             preload
             quality={90}
-            sizes="(max-width: 860px) 100vw, 820px"
+            sizes="(max-width: 1120px) 100vw, 1080px"
             className="z-0 object-cover object-center select-none"
           />
           <div
