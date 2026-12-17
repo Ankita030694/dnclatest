@@ -19,7 +19,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     title: "Shopify Store",
     tagline: "High-converting Shopify storefronts engineered to turn browsers into loyal buyers.",
     timeline: "2–4 WEEK BUILD",
-    image: "/hero.jpg",
+    image: "/hero.webp",
     capabilities: [
       "Custom Storefronts,",
       "Theme Customization,",
@@ -46,7 +46,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     title: "WordPress Websites",
     tagline: "Fast, flexible WordPress sites built for effortless publishing and growth.",
     timeline: "2–4 WEEK BUILD",
-    image: "/herobg.jpg",
+    image: "/herobg.webp",
     capabilities: [
       "Custom Themes,",
       "CMS Architecture,",
@@ -73,7 +73,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     title: "Custom Code Website",
     tagline: "Bespoke Next.js, motion, and 3D websites built from scratch with zero limits.",
     timeline: "3–6 WEEK BUILD",
-    image: "/pexels-marek-piwnicki-3907296-13327776.jpg",
+    image: "/pexels-marek-piwnicki-3907296-13327776.webp",
     capabilities: [
       "Next.js & React,",
       "Scroll Choreography,",
@@ -100,7 +100,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     title: "UI/UX",
     tagline: "Interfaces that feel effortless, obvious, and deeply human.",
     timeline: "2–3 WEEK SPRINT",
-    image: "/hero.jpg",
+    image: "/hero.webp",
     capabilities: [
       "User Flows,",
       "Wireframing & Prototyping,",
@@ -127,7 +127,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     title: "Branding",
     tagline: "Identities built to stick in memory from the first second.",
     timeline: "2–4 WEEK SPRINT",
-    image: "/herobg.jpg",
+    image: "/herobg.webp",
     capabilities: [
       "Brand Strategy,",
       "Visual Identity,",

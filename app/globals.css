@@ -258,3 +258,17 @@ body {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -10px; }
 }
+
+/* Route loading bar (app/loading.tsx) */
+.route-progress {
+  animation: route-progress 1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes route-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-progress { animation: none; width: 100%; opacity: 0.6; }
+}

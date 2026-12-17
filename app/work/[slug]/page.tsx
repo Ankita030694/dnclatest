@@ -40,7 +40,7 @@ async function ProjectDetailContent({
     <>
       {/* Contained Project Hero (capped size keeps the screenshot sharp + Bottom-Left Editorial Overlay) */}
       <section className="relative z-0 w-full bg-white px-4 pt-24 sm:px-6 sm:pt-28 lg:px-10">
-        <div className="relative mx-auto flex aspect-[4/3] w-full max-w-[1080px] items-end overflow-hidden rounded-2xl bg-slate-950 sm:rounded-3xl">
+        <div className="relative mx-auto flex aspect-[1448/900] w-full max-w-[1448px] items-end overflow-hidden rounded-2xl bg-slate-950 sm:rounded-3xl">
           <ProjectImage
             trim
             src={project.image}
@@ -48,7 +48,7 @@ async function ProjectDetailContent({
             fill
             preload
             quality={90}
-            sizes="(max-width: 1120px) 100vw, 1080px"
+            sizes="(max-width: 1488px) 100vw, 1448px"
             className="z-0 object-cover object-center select-none"
           />
           <div
@@ -64,7 +64,7 @@ async function ProjectDetailContent({
               </span>{" "}
               {project.timeline}
             </p>
-            <h1 className="mt-2.5 max-w-4xl text-[clamp(1.5rem,3.2vw,2.6rem)] leading-[1.08] font-medium tracking-[-0.03em] text-white">
+            <h1 className="mt-2.5 max-w-4xl text-[clamp(2rem,4.3vw,3.55rem)] leading-[1.08] font-medium tracking-[-0.03em] text-white">
               <BlurText
                 as="span"
                 text={project.tagline}

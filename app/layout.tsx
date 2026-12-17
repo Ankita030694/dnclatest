@@ -38,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       translate="no"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${inter.className} ${inter.variable} ${caveat.variable} ${shrikhand.variable} notranslate h-full antialiased`}
     >

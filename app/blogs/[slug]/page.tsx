@@ -37,7 +37,7 @@ async function BlogDetailContent({
       {/* Wide Rounded Cover Image */}
       <div className="relative aspect-[16/10.625] w-full overflow-hidden rounded-2xl bg-slate-100 sm:aspect-[25/11.25]">
         <Image
-          src={post.image || "/hero.jpg"}
+          src={post.image || "/hero.webp"}
           alt={post.title}
           fill
           preload

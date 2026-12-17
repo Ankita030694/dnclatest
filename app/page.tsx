@@ -20,7 +20,7 @@ const RECENT_WORK = [
     client: "FOIRE",
     summary:
       "Elevated digital showcase crafted for Foire's luxury salon furniture and studio equipment.",
-    image: "/New%20folder%20(2)/foire.svg",
+    image: "/New%20folder%20(2)/foire.webp",
     hasVideo: false,
   },
   {
@@ -28,7 +28,7 @@ const RECENT_WORK = [
     client: "SEXSEA",
     summary:
       "High-converting D2C skincare storefront engineered for speed, clarity, and repeat orders.",
-    image: "/New%20folder%20(2)/sexsea.svg",
+    image: "/New%20folder%20(2)/sexsea.webp",
     hasVideo: false,
   },
   {
@@ -36,7 +36,7 @@ const RECENT_WORK = [
     client: "DELHI HOUSE CAFE",
     summary:
       "Vibrant hospitality experience capturing the warmth and energy of Delhi House Cafe.",
-    image: "/New%20folder%20(2)/delhihousecafe.svg",
+    image: "/New%20folder%20(2)/delhihousecafe.webp",
     hasVideo: false,
   },
 ];
@@ -59,7 +59,7 @@ interface PinwheelCard {
 const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   {
     id: "pw-1",
-    image: "/hero%20copy/annapurna.png",
+    image: "/hero%20copy/annapurna.webp",
     imageClassName: "object-center",
     url: "https://annapurnastory.com/",
     name: "Annapurna Story",
@@ -83,7 +83,7 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-3",
-    image: "/ama.png",
+    image: "/ama.webp",
     imageClassName: "object-center",
     url: "https://www.amalegalsolutions.com",
     name: "AMA Legal Solutions",
@@ -95,7 +95,7 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-4",
-    image: "/hero%20copy/slay.png",
+    image: "/hero%20copy/slay.webp",
     imageClassName: "object-center",
     url: "https://www.slaystrategy.com/",
     name: "Slay Strategy",
@@ -107,7 +107,7 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-5",
-    image: "/xcel.png",
+    image: "/xcel-hero.webp",
     imageClassName: "object-center",
     fanX: -0.22,
     fanY: 0.06,
@@ -117,7 +117,7 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-6",
-    image: "/The%20Fat%20Cookie%20Co.%20Hero.png",
+    image: "/The%20Fat%20Cookie%20Co.%20Hero.webp",
     imageClassName: "object-center",
     fanX: -0.2,
     fanY: 0.05,
@@ -127,7 +127,7 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-7",
-    image: "/bunt.png",
+    image: "/bunt.webp",
     imageClassName: "object-center",
     fanX: -0.17,
     fanY: 0.04,
@@ -137,7 +137,7 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
   {
     id: "pw-8",
-    image: "/cacti.png",
+    image: "/cacti.webp",
     imageClassName: "object-center",
     fanX: -0.24,
     fanY: 0.07,
@@ -177,7 +177,7 @@ const BLOWN_AWAY_PROJECTS = [
     outcome:
       "Clinical-grade skincare storefront engineered for speed, clarity, and repeat orders.",
     badge: null,
-    image: "/New%20folder%20(2)/sexsea.svg",
+    image: "/New%20folder%20(2)/sexsea.webp",
     // Screenshot sits centred on a white canvas; zoom until it spans the card.
     imageZoom: 1.12,
   },
@@ -188,7 +188,7 @@ const BLOWN_AWAY_PROJECTS = [
     outcome:
       "Warm, tactile digital flagship crafted for artisan bakes and neighborhood charm.",
     badge: null,
-    image: "/bloom.svg",
+    image: "/bloom.webp",
     // Screenshot sits centred on a white canvas; zoom until it spans the card.
     imageZoom: 1.12,
   },
@@ -820,7 +820,7 @@ export default function Home() {
                           loop
                           playsInline
                           preload="auto"
-                          poster="/herobg.jpg"
+                          poster="/herobg.webp"
                           aria-label="DesignnCode showcase video"
                           className="h-full w-full object-cover"
                         >
@@ -912,7 +912,7 @@ export default function Home() {
                               loop
                               playsInline
                               preload="auto"
-                              poster="/herobg.jpg"
+                              poster="/herobg.webp"
                               aria-label="DesignnCode showcase video"
                               className="h-full w-full object-cover"
                             >
@@ -994,7 +994,9 @@ export default function Home() {
                     src={card.image}
                     alt={card.name ?? "DesignnCode project"}
                     fill
-                    sizes="200px"
+                    sizes="(min-width: 1024px) 300px, 190px"
+                    loading={card.inInitialFan ? "eager" : "lazy"}
+                    fetchPriority={card.inInitialFan ? "high" : "auto"}
                     className={`object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none ${card.imageClassName ?? "object-center"}`}
                   />
                   {/* Light sheen that sweeps across on hover */}
