@@ -38,16 +38,17 @@ async function ProjectDetailContent({
 
   return (
     <>
-      {/* Full-Viewport Scrolling Project Hero (10px Padding on All 4 Sides + Bottom-Left Editorial Overlay) */}
-      <section className="relative z-0 h-screen min-h-[560px] w-full bg-white p-[10px]">
-        <div className="relative flex h-full w-full items-end overflow-hidden rounded-2xl bg-slate-950 sm:rounded-3xl">
+      {/* Contained Project Hero (capped size keeps the screenshot sharp + Bottom-Left Editorial Overlay) */}
+      <section className="relative z-0 w-full bg-white px-4 pt-24 sm:px-6 sm:pt-28 lg:px-10">
+        <div className="relative mx-auto flex h-[58vh] max-h-[620px] min-h-[380px] w-full max-w-[1180px] items-end overflow-hidden rounded-2xl bg-slate-950 sm:rounded-3xl">
           <ProjectImage
             trim
             src={project.image}
             alt={project.title}
             fill
             preload
-            sizes="100vw"
+            quality={90}
+            sizes="(max-width: 1220px) 100vw, 1180px"
             className="z-0 object-cover object-center select-none"
           />
           <div
@@ -55,7 +56,7 @@ async function ProjectDetailContent({
             className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-slate-950/15"
           />
 
-          <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 pb-12 sm:px-8 sm:pb-16 lg:px-14 lg:pb-20">
+          <div className="relative z-10 w-full px-5 pb-8 sm:px-8 sm:pb-10 lg:px-12 lg:pb-12">
             <p className="text-xs font-medium tracking-[0.02em] text-white/85 sm:text-sm">
               {project.tag}{" "}
               <span aria-hidden="true" className="mx-1.5">
