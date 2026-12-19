@@ -13,6 +13,7 @@ import { HOME_TESTIMONIALS } from "./lib/testimonials";
 import Footer from "./components/Footer";
 import BlurText from "./components/BlurText";
 import ScreenCrack from "./components/ScreenCrack";
+import TapedWorkCard, { type TapedWork } from "./components/TapedWorkCard";
 
 const RECENT_WORK = [
   {
@@ -147,50 +148,42 @@ const HERO_PINWHEEL_CARDS: PinwheelCard[] = [
   },
 ];
 
-const BLOWN_AWAY_PROJECTS = [
+const BLOWN_AWAY_PROJECTS: TapedWork[] = [
   {
     id: "slay",
     title: "Slay",
-    tags: "WEB DESIGN · MOTION · DEVELOPMENT",
-    outcome:
-      "High-energy product storytelling built for instant recall and smooth 60 FPS motion.",
-    badge: "PURE MAGIC.",
+    meta: "Web Design · Motion",
+    href: "/work/slay-the-strategy-digital-agency",
     image: "/projects%208/slay.png",
-    // Screenshot sits centred on a white canvas; zoom until it spans the card.
-    imageZoom: 1.25,
+    canvas: [551, 338],
+    crop: [71, 73, 410, 191],
   },
   {
     id: "kshaum",
     title: "The Kshaum",
-    tags: "BRANDING · SHOPIFY · UI/UX DESIGN",
-    outcome:
-      "Refined digital storytelling celebrating timeless craft and effortless discovery.",
-    badge: null,
+    meta: "Branding · Shopify",
+    href: "/work/kshaum-the-quiet-choice",
     image: "/projects%208/thekshaum.png",
-    // Screenshot sits centred on a white canvas; zoom until it spans the card.
-    imageZoom: 1.25,
+    canvas: [551, 338],
+    crop: [71, 71, 409, 194],
   },
   {
     id: "sexsea",
     title: "SEXSEA",
-    tags: "D2C · SHOPIFY · CONVERSION",
-    outcome:
-      "Clinical-grade skincare storefront engineered for speed, clarity, and repeat orders.",
-    badge: null,
+    meta: "D2C · Shopify",
+    href: "/work/sexsea-science-led-skincare-haircare",
     image: "/New%20folder%20(2)/sexsea.webp",
-    // Screenshot sits centred on a white canvas; zoom until it spans the card.
-    imageZoom: 1.12,
+    canvas: [1350, 1013],
+    crop: [83, 223, 1184, 597],
   },
   {
     id: "bloom",
     title: "Bloom Cafe & Cakery",
-    tags: "BRANDING · WEB DESIGN · CUSTOM CODE",
-    outcome:
-      "Warm, tactile digital flagship crafted for artisan bakes and neighborhood charm.",
-    badge: null,
+    meta: "Branding · Web Design",
+    href: "/work/bloom-caf-cakery-modern-caf-experience",
     image: "/bloom.webp",
-    // Screenshot sits centred on a white canvas; zoom until it spans the card.
-    imageZoom: 1.12,
+    canvas: [1350, 1012],
+    crop: [74, 209, 1202, 594],
   },
 ];
 
@@ -1189,57 +1182,11 @@ export default function Home() {
                 </div>
 
                 {/* Project Cards */}
-                {BLOWN_AWAY_PROJECTS.map((project) => (
-                  <article
-                    key={project.id}
-                    className="group w-[78vw] max-w-[440px] shrink-0 lg:w-[540px] lg:max-w-none"
-                  >
-                    {/* Hover: the frame lifts and tilts onto a hard ink shadow,
-                        the shot zooms a touch, a sheen sweeps and the badge wiggles. */}
-                    <div className="relative aspect-[16/10] w-full overflow-visible transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-3 group-hover:-rotate-[1.5deg] motion-reduce:transition-none">
-                      <div className="relative h-full w-full overflow-hidden rounded-xl bg-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.22)] ring-1 ring-white/25 transition-[box-shadow] duration-500 group-hover:shadow-[12px_14px_0_#141619] group-hover:ring-4 group-hover:ring-white">
-                        <div
-                          className="absolute inset-0"
-                          style={{ scale: project.imageZoom }}
-                        >
-                          <Image
-                            src={project.image}
-                            alt={project.title}
-                            fill
-                            sizes="(max-width: 1024px) 80vw, 540px"
-                            unoptimized={project.image.endsWith(".svg")}
-                            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none"
-                          />
-                        </div>
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-[left] duration-1000 ease-out group-hover:left-[150%] motion-reduce:hidden"
-                        />
-                      </div>
-
-                      {project.badge && (
-                        <span className="absolute right-4 -bottom-4 z-10 -rotate-3 bg-white px-4 py-1.5 text-sm font-black tracking-[-0.02em] text-[#DC4A20] uppercase shadow-lg group-hover:animate-[badge-wiggle_0.6s_ease-in-out] sm:text-base">
-                          {project.badge}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="mt-6 flex items-start justify-between gap-4">
-                      <div>
-                        <h3 className="w-fit text-xl font-bold tracking-tight text-white decoration-[#FFD23F] decoration-wavy decoration-2 underline-offset-[6px] transition-transform duration-300 group-hover:translate-x-1 group-hover:underline sm:text-2xl">
-                          {project.title}
-                        </h3>
-                        <p className="mt-1 text-[11px] font-semibold tracking-[0.08em] text-white/75 uppercase">
-                          {project.tags}
-                        </p>
-                      </div>
-
-                      <p className="max-w-[190px] text-right text-xs leading-snug text-white/85">
-                        {project.outcome}
-                      </p>
-                    </div>
-                  </article>
-                ))}
+                <div className="flex shrink-0 items-start gap-8 lg:gap-12">
+                  {BLOWN_AWAY_PROJECTS.map((work, idx) => (
+                    <TapedWorkCard key={work.id} work={work} index={idx} />
+                  ))}
+                </div>
               </div>
             </div>
 
