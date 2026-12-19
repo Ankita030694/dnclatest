@@ -214,6 +214,8 @@ interface LayoutMetrics {
   navY: number;
   navW: number;
   maxTrackShift: number;
+  /** Below lg: the fan slot's centre, relative to the middle of the stage. */
+  fanY: number;
 }
 
 export default function Home() {
@@ -231,6 +233,7 @@ export default function Home() {
   const pinwheelUiRef = useRef<HTMLDivElement>(null);
   const pinwheelCenterRef = useRef<HTMLDivElement>(null);
   const heroLayerRef = useRef<HTMLDivElement>(null);
+  const fanSlotRef = useRef<HTMLDivElement>(null);
   const pinwheelCardRefs = useRef<Array<HTMLDivElement | null>>([]);
   // Hover/focus lift for the hero fan cards: 1 = hovered, 0 = resting. The
   // scroll loop eases each card toward its target, so the lift and the
@@ -269,6 +272,7 @@ export default function Home() {
       navY: 42,
       navW: 148,
       maxTrackShift: 1200,
+      fanY: 0,
     };
 
     const readTargets = () => {
@@ -340,7 +344,7 @@ export default function Home() {
 
         const startX = mobile ? (idx - 1.5) * -14 : card.fanX * m.vw;
         const startY = mobile
-          ? -0.16 * m.vh + idx * 3
+          ? m.fanY + (idx - 1.5) * 3
           : card.fanY * m.vh;
         const endX = Math.cos(spokeRad) * pinwheelRadius + pinwheelCenterX;
         const endY = Math.sin(spokeRad) * pinwheelRadius + pinwheelCenterY;
@@ -556,6 +560,18 @@ export default function Home() {
       m.navW = navRect ? navRect.width : 148;
       m.maxTrackShift = maxTrackShift;
 
+      // The fan sits on its slot in the hero layout, so the gap to the copy
+      // below is the same on every screen. Both rects share the scroll
+      // transform, so their difference does not depend on scroll position.
+      const layerRect = heroLayerRef.current?.getBoundingClientRect();
+      const slotRect = fanSlotRef.current?.getBoundingClientRect();
+      if (layerRect && slotRect) {
+        m.fanY =
+          slotRect.top +
+          slotRect.height / 2 -
+          (layerRect.top + layerRect.height / 2);
+      }
+
       const nextMobile = m.vw < 1024;
       if (nextMobile !== lastMobile) {
         lastMobile = nextMobile;
@@ -684,13 +700,14 @@ export default function Home() {
               {/* Left Column: Spacer for the fanned card stack on mobile & desktop */}
               <div className="flex flex-col justify-center lg:col-span-6 lg:min-h-[420px]">
                 <div
-                  className="h-[245px] sm:h-[280px] lg:h-[310px]"
+                  ref={fanSlotRef}
+                  className="mt-[clamp(4px,calc(17.8svh-106px),80px)] h-[230px] sm:h-[268px] lg:mt-0 lg:h-[310px]"
                   aria-hidden="true"
                 />
               </div>
 
               {/* Right Column: Massive Stacked Headline + Comic Burst + Subtitle + Yellow CTA */}
-              <div className="relative mt-[clamp(-0.5rem,calc(62.8svh-422px),9rem)] sm:mt-32 lg:col-span-6 lg:mt-0">
+              <div className="relative mt-[5px] lg:col-span-6 lg:mt-0">
                 <h1 className="text-[clamp(2.85rem,7.2vw,5.75rem)] leading-[0.9] font-semibold tracking-[-0.045em] uppercase select-none">
                   <BlurText
                     as="span"
@@ -775,7 +792,7 @@ export default function Home() {
                   </span>
                 </h1>
 
-                <p className="mt-5 max-w-md text-sm leading-relaxed text-white/75 max-sm:[@media(max-height:740px)]:mt-3 sm:text-[15px]">
+                <p className="mt-5 max-w-md text-sm leading-relaxed text-white/75 max-sm:[@media(max-height:740px)]:mt-1.5 sm:text-[15px]">
                   We craft motion-first websites, bold identities, and digital
                   flagships that make people feel something—and act on it.
                 </p>
