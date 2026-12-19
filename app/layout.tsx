@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Caveat, Inter, Shrikhand } from "next/font/google";
 import "./globals.css";
 import PageLoader from "./components/PageLoader";
 import { AuthProvider } from "./components/AuthProvider";
+import MusicPlayer from "./components/MusicPlayer";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -77,6 +79,9 @@ fbq('track', 'PageView');`,
         <AuthProvider>
           <PageLoader />
           {children}
+          <Suspense fallback={null}>
+            <MusicPlayer />
+          </Suspense>
         </AuthProvider>
       </body>
     </html>

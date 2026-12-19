@@ -690,7 +690,7 @@ export default function Home() {
               </div>
 
               {/* Right Column: Massive Stacked Headline + Comic Burst + Subtitle + Yellow CTA */}
-              <div className="relative mt-20 sm:mt-24 lg:col-span-6 lg:mt-0">
+              <div className="relative mt-[clamp(-0.5rem,calc(62.8svh-422px),9rem)] sm:mt-32 lg:col-span-6 lg:mt-0">
                 <h1 className="text-[clamp(2.85rem,7.2vw,5.75rem)] leading-[0.9] font-semibold tracking-[-0.045em] uppercase select-none">
                   <BlurText
                     as="span"
@@ -775,12 +775,12 @@ export default function Home() {
                   </span>
                 </h1>
 
-                <p className="mt-5 max-w-md text-sm leading-relaxed text-white/75 sm:text-[15px]">
+                <p className="mt-5 max-w-md text-sm leading-relaxed text-white/75 max-sm:[@media(max-height:740px)]:mt-3 sm:text-[15px]">
                   We craft motion-first websites, bold identities, and digital
                   flagships that make people feel something—and act on it.
                 </p>
 
-                <div className="mt-6">
+                <div className="mt-6 max-sm:[@media(max-height:740px)]:mt-2.5">
                   <Link
                     href="/contact"
                     className="inline-flex h-10 items-center gap-2 rounded-full bg-[#E8BD24] px-6 text-xs font-semibold tracking-tight text-slate-950 shadow-md transition hover:bg-[#F0C83B]"
@@ -796,68 +796,15 @@ export default function Home() {
               </div>
             </div>
 
-            {/* MOBILE: Bottom Horizontal Recent Work Carousel */}
-            <div className="relative z-20 -mx-5 mt-6 flex flex-col gap-2.5 sm:-mx-8 lg:hidden">
-              <div className="px-5 sm:px-8">
-                <p className="text-[11px] font-semibold tracking-[0.12em] text-white/75 uppercase">
-                  RECENT WORK
-                </p>
-              </div>
-
-              <div className="flex w-full gap-3 overflow-x-auto px-5 pb-1 sm:px-8">
-                {orderedCards.map((item) => (
-                  <button
-                    key={`mobile-work-${item.id}`}
-                    type="button"
-                    onClick={cycleWork}
-                    className="flex min-w-[78vw] max-w-[310px] shrink-0 cursor-pointer items-center gap-3 rounded-2xl bg-white p-2 text-left"
-                  >
-                    <span className="relative block aspect-[16/10] w-[104px] shrink-0 overflow-hidden rounded-xl bg-slate-950">
-                      {item.hasVideo ? (
-                        <video
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          preload="auto"
-                          poster="/herobg.webp"
-                          aria-label="DesignnCode showcase video"
-                          className="h-full w-full object-cover"
-                        >
-                          <source
-                            src="/DesignnCode-Ad-20s-1920x1080.mp4"
-                            type="video/mp4"
-                          />
-                        </video>
-                      ) : (
-                        <Image
-                          src={item.image}
-                          alt={item.client}
-                          fill
-                          sizes="110px"
-                          unoptimized={item.image.endsWith(".svg")}
-                          className="scale-[1.4] object-cover object-center"
-                        />
-                      )}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[10px] font-semibold tracking-[0.08em] text-slate-400 uppercase">
-                        {item.client}
-                      </span>
-                      <span className="mt-1 line-clamp-2 block text-xs leading-snug font-medium text-slate-900">
-                        {item.summary}
-                      </span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* DESKTOP: Bottom-Right Stacked Recent Work Cards + CTA */}
+            {/* Bottom-Right Stacked Recent Work Cards + CTA. On phones it sits beside
+                the cassette player, above the browser toolbar (lvh - svh). */}
             <div
-              onMouseEnter={() => setCardsHovered(true)}
-              onMouseLeave={() => setCardsHovered(false)}
-              className="hidden lg:absolute lg:right-6 lg:bottom-6 lg:z-20 lg:flex lg:w-[328px] lg:flex-col lg:gap-2.5"
+              onPointerEnter={(e) => {
+                // Touch taps only cycle the stack; fanning it out would cover the copy.
+                if (e.pointerType === "mouse") setCardsHovered(true);
+              }}
+              onPointerLeave={() => setCardsHovered(false)}
+              className="absolute right-3 bottom-[calc(100lvh-100svh+0.75rem)] z-20 flex w-[min(198px,calc(100vw-192px))] flex-col gap-2 sm:right-6 sm:w-[328px] sm:gap-2.5 lg:bottom-6"
             >
               {cardsHovered && (
                 <div
@@ -866,7 +813,7 @@ export default function Home() {
                 />
               )}
 
-              <div className="relative z-10 h-[94px]">
+              <div className="relative z-10 h-16 sm:h-[94px]">
                 {orderedCards
                   .slice()
                   .reverse()
@@ -896,10 +843,10 @@ export default function Home() {
                         style={{
                           transform: `translate3d(0, ${translateY}px, 0) scale(${scale})`,
                         }}
-                        className={`absolute inset-x-0 bottom-0 flex h-[94px] w-full origin-bottom cursor-pointer items-center gap-3.5 rounded-2xl p-2.5 text-left transition-[transform,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${zClass} ${cardBg}`}
+                        className={`absolute inset-x-0 bottom-0 flex h-16 w-full origin-bottom cursor-pointer items-center gap-2 rounded-xl p-2 sm:h-[94px] sm:gap-3.5 sm:rounded-2xl sm:p-2.5 text-left transition-[transform,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${zClass} ${cardBg}`}
                       >
                         <span
-                          className={`relative block aspect-[16/10] w-[116px] shrink-0 overflow-hidden rounded-xl bg-slate-950 transition-opacity duration-300 ${
+                          className={`relative block aspect-[16/10] w-[68px] shrink-0 overflow-hidden rounded-lg sm:w-[116px] sm:rounded-xl bg-slate-950 transition-opacity duration-300 ${
                             isFront || cardsHovered
                               ? "opacity-100"
                               : "opacity-0"
@@ -932,11 +879,17 @@ export default function Home() {
                             />
                           )}
                         </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[10px] font-semibold tracking-[0.08em] text-slate-400 uppercase">
+                        <span
+                          className={`min-w-0 flex-1 transition-opacity duration-300 ${
+                            isFront || cardsHovered
+                              ? "opacity-100"
+                              : "opacity-0"
+                          }`}
+                        >
+                          <span className="block truncate text-[9px] font-semibold tracking-[0.08em] text-slate-400 uppercase sm:text-[10px]">
                             {item.client}
                           </span>
-                          <span className="mt-1 line-clamp-3 block text-xs leading-snug font-medium text-slate-900">
+                          <span className="mt-0.5 line-clamp-2 text-[10px] leading-snug font-medium text-slate-900 sm:mt-1 sm:line-clamp-3 sm:text-xs">
                             {item.summary}
                           </span>
                         </span>
@@ -947,13 +900,15 @@ export default function Home() {
 
               <Link
                 href="/work"
-                className={`relative z-10 flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-[11px] font-semibold tracking-[0.06em] text-white uppercase shadow-md transition-colors duration-300 active:scale-[0.99] ${
+                className={`relative z-10 flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-[10px] max-sm:[@media(max-height:800px)]:hidden sm:px-4 sm:py-2.5 sm:text-[11px] font-semibold tracking-[0.06em] text-white uppercase shadow-md transition-colors duration-300 active:scale-[0.99] ${
                   cardsHovered
                     ? "bg-[#DC4A20] hover:bg-[#C63F18]"
                     : "bg-[#141619] hover:bg-black"
                 }`}
               >
-                <span>EXPLORE OUR RECENT WORK</span>
+                <span>
+                  EXPLORE <span className="hidden sm:inline">OUR </span>RECENT WORK
+                </span>
                 <HugeiconsIcon icon={ArrowRight02Icon} size={14} />
               </Link>
             </div>
