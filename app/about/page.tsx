@@ -346,7 +346,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="mt-5 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
-              No stiff agency suits, no snooze-worthy templates—just a creative
+              No stiff agency suits, no snooze-worthy templates, just a creative
               crew turning wild ideas into websites people actually love.
             </p>
 

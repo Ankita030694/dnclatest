@@ -30,9 +30,9 @@ const shrikhand = Shrikhand({
 });
 
 export const metadata: Metadata = {
-  title: "DesignnCode Studio — Where Brands Come Alive",
+  title: "DesignnCode Studio | Where Brands Come Alive",
   description:
-    "We craft unforgettable digital experiences, motion-first websites, and bold brand identities that make people feel something—and act on it.",
+    "We craft unforgettable digital experiences, motion-first websites, and bold brand identities that make people feel something, and act on it.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

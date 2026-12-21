@@ -45,7 +45,7 @@ const DEFAULT_FAQS: FaqItem[] = [
     num: "05",
     question: "How much input can I have in the design process?",
     answer:
-      "As much as you'd like. We treat every engagement as a close partnership—sharing live staging links, interactive previews, and open feedback loops at every milestone.",
+      "As much as you'd like. We treat every engagement as a close partnership, sharing live staging links, interactive previews, and open feedback loops at every milestone.",
   },
 ];
 

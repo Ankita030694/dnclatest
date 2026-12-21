@@ -4,7 +4,7 @@ import Footer from "./components/Footer";
 import NotFoundStage from "./components/NotFoundStage";
 
 export const metadata: Metadata = {
-  title: "404 — Page not found · DesignnCode Studio",
+  title: "404 | Page not found · DesignnCode Studio",
   description: "This page doesn't exist, but plenty of others do.",
 };
 

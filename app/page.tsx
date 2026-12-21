@@ -787,7 +787,7 @@ export default function Home() {
 
                 <p className="mt-5 max-w-md text-sm leading-relaxed text-white/75 max-sm:[@media(max-height:740px)]:mt-1.5 sm:text-[15px]">
                   We craft motion-first websites, bold identities, and digital
-                  flagships that make people feel something—and act on it.
+                  flagships that make people feel something, and act on it.
                 </p>
 
                 <div className="mt-6 max-sm:[@media(max-height:740px)]:mt-2.5">
@@ -1176,7 +1176,7 @@ export default function Home() {
                     />
                   </h2>
                   <p className="mt-4 max-w-[250px] text-sm leading-relaxed text-white/85">
-                    Four moments where brave founders handed us a blank canvas—and
+                    Four moments where brave founders handed us a blank canvas, and
                     watched everything shift.
                   </p>
                 </div>

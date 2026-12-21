@@ -1141,7 +1141,7 @@ export function CassettePlayer({
               fontStyle="italic"
               fontFamily="'Segoe Print','Bradley Hand','Marker Felt',cursive"
             >
-              mixtape — summer
+              mixtape · summer
             </text>
             <path d={`${stadium(CWX - 4, CWY - 4, CWW + 8, CWH + 8)}`} fill="none" stroke="#000" strokeOpacity={0.25} strokeWidth={0.8} />
 

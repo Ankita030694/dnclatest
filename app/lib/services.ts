@@ -54,7 +54,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       "Speed & Security",
     ],
     overview: [
-      "WordPress powers a huge share of the web—but bloated templates slow sites down and make editing painful. We build clean, custom WordPress websites that feel snappy to visitors and intuitive for your content team.",
+      "WordPress powers a huge share of the web, but bloated templates slow sites down and make editing painful. We build clean, custom WordPress websites that feel snappy to visitors and intuitive for your content team.",
       "Whether you're launching a corporate flagship, service business site, or content-rich publication, we structure custom post types and reusable blocks tailored to your exact workflow.",
     ],
     deliverablesTitle: "What's included in WordPress Websites",
@@ -82,7 +82,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     ],
     overview: [
       "When templates can't express your ambition, custom code removes every ceiling. We engineer bespoke digital flagships using Next.js, TypeScript, Tailwind CSS, and WebGL/motion choreography.",
-      "Every scroll transition, micro-interaction, and responsive layout is purpose-built around your story—delivering instant page loads, crisp typography, and unforgettable craft.",
+      "Every scroll transition, micro-interaction, and responsive layout is purpose-built around your story, delivering instant page loads, crisp typography, and unforgettable craft.",
     ],
     deliverablesTitle: "What's included in Custom Code Website",
     deliverables: [
@@ -135,7 +135,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
       "Art Direction",
     ],
     overview: [
-      "A great brand doesn't need to shout—it makes people recognize you instantly even before they read a single headline. We craft cohesive visual worlds where typography, color, motion language, and voice all pull in the same direction.",
+      "A great brand doesn't need to shout. It makes people recognize you instantly even before they read a single headline. We craft cohesive visual worlds where typography, color, motion language, and voice all pull in the same direction.",
       "From foundational positioning and logo marks to full art direction guidelines, we equip your team with a flexible identity system that scales effortlessly across web, product, and campaigns.",
     ],
     deliverablesTitle: "What's included in Branding",

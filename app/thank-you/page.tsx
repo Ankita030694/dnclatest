@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import ThankYouContent from "./ThankYouContent";
 
 export const metadata: Metadata = {
-  title: "Thank you — DesignnCode Studio",
+  title: "Thank you | DesignnCode Studio",
   description: "Your inquiry reached DesignnCode Studio.",
   robots: { index: false, follow: false },
 };

@@ -151,7 +151,7 @@ export default function AdminLeadsPage() {
                   month: "short",
                   year: "numeric",
                 })
-              : "—";
+              : "-";
 
           const topics: string[] = Array.isArray(d.topics)
             ? d.topics.map(String)
@@ -689,7 +689,7 @@ export default function AdminLeadsPage() {
                       </td>
                       <td className="max-w-[240px] px-4 py-3.5">
                         <p className="line-clamp-2 text-xs leading-relaxed text-slate-600">
-                          {lead.notes || "—"}
+                          {lead.notes || "-"}
                         </p>
                         {lead.history.length > 0 && (
                           <span className="mt-1 inline-block text-[10px] font-semibold text-[#DC4A20]">

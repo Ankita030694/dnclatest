@@ -207,7 +207,7 @@ export default function ServicesHero(props: PageHeroProps) {
       glow="rgba(96,125,255,0.26)"
       eyebrow="Services"
       title="We craft digital systems built to convert and scale."
-      description="Shopify stores, custom-coded flagships, UI/UX systems, and bold brand identities—built under one roof."
+      description="Shopify stores, custom-coded flagships, UI/UX systems, and bold brand identities, built under one roof."
       cta="Explore what we build"
       deal="drop"
       animate={animateServices}

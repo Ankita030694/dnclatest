@@ -7,7 +7,7 @@ const POLICY_SECTIONS = [
   {
     num: "01",
     heading: "Information We Collect",
-    body: "When you reach out through our contact form, book a discovery call, or subscribe to updates, we collect only the details you voluntarily share—such as your name, email address, phone number, company name, and project notes.",
+    body: "When you reach out through our contact form, book a discovery call, or subscribe to updates, we collect only the details you voluntarily share, such as your name, email address, phone number, company name, and project notes.",
   },
   {
     num: "02",

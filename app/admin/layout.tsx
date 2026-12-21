@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import AdminShell from "./AdminShell";
 
 export const metadata: Metadata = {
-  title: "Studio Admin — DesignnCode",
+  title: "Studio Admin | DesignnCode",
   robots: {
     index: false,
     follow: false,

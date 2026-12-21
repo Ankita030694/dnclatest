@@ -95,7 +95,7 @@ export default function MascotHero({
   badge = "Say hello to our studio buddy",
   title = "Design that moves",
   highlight = "with soul.",
-  subtitle = "We're DesignnCode — a tight-knit creative engineering studio turning bold ideas into motion-first websites, playful 3D, and unforgettable brand flagships.",
+  subtitle = "We're DesignnCode, a tight-knit creative engineering studio turning bold ideas into motion-first websites, playful 3D, and unforgettable brand flagships.",
   primaryCta = { label: "Start a project", href: "/contact" },
   secondaryCta = { label: "Explore our work", href: "/work" },
   hint = "Move your cursor, it's watching you. Click it to make it jump!",
