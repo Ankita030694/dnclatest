@@ -341,3 +341,69 @@ body {
     transition: none;
   }
 }
+
+/* Tape deck music player (components/ui/tape-deck.tsx) */
+.tape-deck .tape-cassette,
+.tape-deck .tape-reel,
+.tape-deck .tape-key-play {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.tape-deck .tape-cassette {
+  transform: rotate(-11deg);
+  transition: transform 560ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+.tape-deck:hover .tape-cassette {
+  transform: translateY(-5px) rotate(-14deg);
+}
+.tape-deck[data-playing="true"] .tape-cassette {
+  transform: translateY(44px) rotate(0deg);
+}
+.tape-deck .tape-bob {
+  animation: tape-bob 2.8s ease-in-out infinite;
+}
+.tape-deck[data-playing="true"] .tape-bob {
+  animation: none;
+}
+.tape-deck .tape-key-play {
+  transition: transform 120ms;
+}
+.tape-deck[data-playing="true"] .tape-key-play {
+  transform: translateY(2px) scaleY(0.8);
+}
+.tape-deck .tape-window {
+  opacity: 0;
+  transition: opacity 300ms 250ms;
+}
+.tape-deck[data-playing="true"] .tape-window {
+  opacity: 1;
+}
+.tape-deck .tape-idle-text {
+  animation: tape-blink 1.4s steps(2, jump-none) infinite;
+}
+.tape-deck[data-playing="true"] .tape-idle-text {
+  display: none;
+}
+.tape-deck[data-playing="true"] .tape-reel {
+  animation: tape-spin 1.8s linear infinite;
+}
+@keyframes tape-bob {
+  50% { transform: translateY(-3px); }
+}
+@keyframes tape-blink {
+  0% { opacity: 1; }
+  100% { opacity: 0.15; }
+}
+@keyframes tape-spin {
+  to { transform: rotate(-360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tape-deck .tape-bob,
+  .tape-deck .tape-idle-text,
+  .tape-deck[data-playing="true"] .tape-reel {
+    animation: none;
+  }
+  .tape-deck .tape-cassette {
+    transition: none;
+  }
+}
