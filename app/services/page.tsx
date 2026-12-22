@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -13,53 +12,15 @@ import Footer from "../components/Footer";
 
 import ServicesHero from "../components/ServicesHero";
 import ServiceVisual from "../components/ServiceVisual";
+import ProjectImage from "../components/ProjectImage";
+import {
+  fetchPublishedProjects,
+  type FullProjectDetail,
+} from "../lib/projects-service";
 import { type ServiceDetail, SERVICES_DATA } from "../lib/services";
 
-interface CarouselProject {
-  id: string;
-  title: string;
-  tag: string;
-  image: string;
-  imageClassName?: string;
-}
-
-const CAROUSEL_PROJECTS: CarouselProject[] = [
-  {
-    id: "p1",
-    title: "Periton Film",
-    tag: "Cinematic Web",
-    image: "/hero.webp",
-    imageClassName: "object-center",
-  },
-  {
-    id: "p2",
-    title: "Kove Studios",
-    tag: "3D Motion",
-    image: "/herobg.webp",
-    imageClassName: "object-center",
-  },
-  {
-    id: "p3",
-    title: "Atelier Nord",
-    tag: "Digital Flagship",
-    image: "/pexels-marek-piwnicki-3907296-13327776.webp",
-    imageClassName: "object-center",
-  },
-  {
-    id: "p4",
-    title: "Volta Tech",
-    tag: "Design System",
-    image: "/hero.webp",
-    imageClassName: "object-top contrast-105",
-  },
-  {
-    id: "p5",
-    title: "Lumina Labs",
-    tag: "AI Interface",
-    image: "/herobg.webp",
-    imageClassName: "object-bottom contrast-105",
-  },
-];
+/** How many recent projects the "Selected work" carousel shows. */
+const CAROUSEL_LIMIT = 6;
 
 // Site palette, one per service, repeated if there are more services than colours.
 // `title` is the colour the giant service name turns on hover (readable on white).
@@ -114,6 +75,18 @@ export default function ServicesPage() {
   const carouselRef = useRef<HTMLDivElement>(null);
   const [isLightBg, setIsLightBg] = useState(false);
   const [activeServiceIdx, setActiveServiceIdx] = useState<number | null>(null);
+  const [projects, setProjects] = useState<FullProjectDetail[] | null>(null);
+
+  // Same published projects as the Work page, newest first.
+  useEffect(() => {
+    let active = true;
+    fetchPublishedProjects().then((live) => {
+      if (active) setProjects(live.slice(0, CAROUSEL_LIMIT));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Opens a service card and, on desktop, places it right beside the service name.
   const showService = (idx: number, link: HTMLElement) => {
@@ -363,31 +336,39 @@ export default function ServicesPage() {
               ref={carouselRef}
               className="mt-5 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {CAROUSEL_PROJECTS.map((project) => (
-                <Link
-                  key={project.id}
-                  href="/work"
-                  className="group w-[82%] shrink-0 snap-start sm:w-[48%] lg:w-[36%]"
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100">
-                    <Image
-                      src={project.image}
-                      alt={project.title}
-                      fill
-                      sizes="(max-width: 640px) 82vw, (max-width: 1024px) 48vw, 36vw"
-                      className={`object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${project.imageClassName ?? "object-center"}`}
-                    />
-                  </div>
-                  <div className="mt-3.5 flex items-center justify-between px-1">
-                    <h3 className="text-base font-medium tracking-tight text-slate-950 transition-colors group-hover:text-[#DC4A20] sm:text-lg">
-                      {project.title}
-                    </h3>
-                    <span className="rounded-md bg-[#F3F1EC] px-2.5 py-1 text-[11px] font-medium tracking-[0.06em] text-slate-600 uppercase">
-                      {project.tag}
-                    </span>
-                  </div>
-                </Link>
-              ))}
+              {projects === null
+                ? Array.from({ length: 3 }, (_, i) => (
+                    <div key={`skeleton-${i}`} aria-hidden="true" className="w-[82%] shrink-0 sm:w-[48%] lg:w-[36%]">
+                      <div className="aspect-[16/10] w-full animate-pulse rounded-2xl bg-slate-100" />
+                      <div className="mt-3.5 h-5 w-1/2 animate-pulse rounded bg-slate-100" />
+                    </div>
+                  ))
+                : projects.map((project) => (
+                    <Link
+                      key={project.slug}
+                      href={`/work/${project.slug}`}
+                      className="group w-[82%] shrink-0 snap-start sm:w-[48%] lg:w-[36%]"
+                    >
+                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-slate-100">
+                        <ProjectImage
+                          trim
+                          src={project.image}
+                          alt={`${project.title} website design`}
+                          fill
+                          sizes="(max-width: 640px) 82vw, (max-width: 1024px) 48vw, 36vw"
+                          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="mt-3.5 flex items-center justify-between gap-3 px-1">
+                        <h3 className="truncate text-base font-medium tracking-tight text-slate-950 transition-colors group-hover:text-[#DC4A20] sm:text-lg">
+                          {project.title}
+                        </h3>
+                        <span className="shrink-0 rounded-md bg-[#F3F1EC] px-2.5 py-1 text-[11px] font-medium tracking-[0.06em] text-slate-600 uppercase">
+                          {project.tag}
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
             </div>
           </div>
         </div>
