@@ -407,3 +407,50 @@ body {
     transition: none;
   }
 }
+
+/* Service detail illustrations (ServiceVisual). */
+.svc-float {
+  animation: svc-float 5s ease-in-out infinite;
+}
+.svc-float-slow {
+  animation: svc-float 7s ease-in-out -2s infinite;
+}
+.svc-caret {
+  animation: tape-blink 0.9s steps(2, jump-none) infinite;
+}
+.svc-ping {
+  animation: svc-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.svc-cube {
+  animation: svc-cube 14s linear infinite;
+}
+.svc-progress {
+  animation: svc-progress 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes svc-float {
+  50% { transform: translateY(-0.8cqw); }
+}
+@keyframes svc-ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+@keyframes svc-cube {
+  from { transform: rotateX(-24deg) rotateY(0deg); }
+  to { transform: rotateX(-24deg) rotateY(360deg); }
+}
+@keyframes svc-progress {
+  from { max-width: 0; }
+  to { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-float,
+  .svc-float-slow,
+  .svc-caret,
+  .svc-ping,
+  .svc-progress {
+    animation: none;
+  }
+  .svc-cube {
+    animation: none;
+    transform: rotateX(-24deg) rotateY(35deg);
+  }
+}
