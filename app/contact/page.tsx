@@ -151,14 +151,7 @@ export default function ContactPage() {
       <section className="relative mx-auto w-full max-w-[1280px] px-4 pt-28 sm:px-6 sm:pt-32 lg:px-10">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-[#F9F8F6] px-3.5 py-1.5 text-xs font-semibold text-slate-700">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22C55E] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22C55E]" />
-              </span>
-              Say hello, we&apos;re listening
-            </span>
-            <h1 className="mt-5 text-[clamp(2.4rem,6vw,5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-slate-950">
+            <h1 className="text-[clamp(2.4rem,6vw,5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-slate-950">
               <BlurText
                 as="span"
                 text="Got an idea?"

@@ -12,6 +12,7 @@ import FaqSection from "../components/FaqSection";
 import Footer from "../components/Footer";
 
 import ServicesHero from "../components/ServicesHero";
+import ServiceVisual from "../components/ServiceVisual";
 import { type ServiceDetail, SERVICES_DATA } from "../lib/services";
 
 interface CarouselProject {
@@ -78,21 +79,7 @@ function ServiceCard({ service, idx }: { service: ServiceDetail; idx: number }) 
       className="overflow-hidden rounded-[22px] p-2"
       style={{ background: theme.bg, color: theme.fg }}
     >
-      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[16px]" style={{ background: theme.fg }}>
-        <Image
-          src={service.image}
-          alt=""
-          fill
-          sizes="(max-width: 768px) 92vw, 320px"
-          className="object-cover"
-        />
-        <span
-          className="absolute top-2.5 left-2.5 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[0.1em] uppercase"
-          style={{ background: theme.accent, color: theme.bg === "#FFFFFF" ? "#141619" : theme.bg }}
-        >
-          {service.timeline}
-        </span>
-      </div>
+      <ServiceVisual service={service} className="aspect-[16/10] rounded-[16px]" />
 
       <div className="px-3 pt-3.5 pb-3">
         <div className="flex items-baseline gap-2.5">

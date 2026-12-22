@@ -626,14 +626,21 @@ const ALT: Record<string, string> = {
     "Illustration of a logo construction grid, a typeface specimen and a brand colour palette",
 };
 
-export default function ServiceVisual({ service }: { service: ServiceDetail }) {
+export default function ServiceVisual({
+  service,
+  className = "aspect-[16/10] rounded-2xl sm:aspect-[25/10]",
+}: {
+  service: ServiceDetail;
+  /** Frame size and rounding. Defaults to the detail page banner. */
+  className?: string;
+}) {
   const Scene = SCENES[service.slug];
   const { bg, fg } = service.theme;
   return (
     <div
       role="img"
       aria-label={ALT[service.slug] ?? `${service.title} illustration`}
-      className="@container relative aspect-[16/10] w-full overflow-hidden rounded-2xl sm:aspect-[25/10]"
+      className={`@container relative w-full overflow-hidden ${className}`}
       style={{ background: bg, color: fg }}
     >
       {/* Dot grid backdrop */}

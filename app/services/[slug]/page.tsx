@@ -143,13 +143,7 @@ async function ServiceDetailContent({
         {/* Intro: sticky title + overview */}
         <div className="mt-10 grid grid-cols-1 gap-10 sm:mt-14 lg:grid-cols-12 lg:gap-14">
           <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-            <span
-              className="inline-block rounded-full px-3 py-1 text-[10px] font-bold tracking-[0.12em] uppercase"
-              style={{ background: theme.bg, color: theme.fg }}
-            >
-              {service.num} · {service.timeline}
-            </span>
-            <h1 className="mt-4 text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-[#263BBF] uppercase">
+            <h1 className="text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-[#263BBF] uppercase">
               <BlurText
                 as="span"
                 text={service.title}
